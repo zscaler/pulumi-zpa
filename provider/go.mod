@@ -7,7 +7,7 @@ replace github.com/hashicorp/terraform-plugin-sdk/v2 => github.com/pulumi/terraf
 require (
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.135.0
 	github.com/pulumi/pulumi/sdk/v3 v3.253.0
-	github.com/zscaler/terraform-provider-zpa/v4 v4.4.19
+	github.com/zscaler/terraform-provider-zpa/v4 v4.4.20
 )
 
 require (
