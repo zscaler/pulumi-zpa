@@ -9,7 +9,7 @@ The Zscaler Private Access (ZPA) provider must be configured with credentials to
 
 ## Example
 
-{{< chooser language "typescript,python,go,csharp" >}}
+{{< chooser language "typescript,python,go" >}}
 {{% choosable language typescript %}}
 
 ```typescript
@@ -68,24 +68,4 @@ func main() {
 ```
 
 {{% /choosable %}}
-{{% choosable language csharp %}}
-
-```csharp
-using Pulumi;
-using zscaler.PulumiPackage.Zpa;
-
-await Deployment.RunAsync(() =>
-{
-	var group = new Zpa.ZPASegmentGroup("segment-group-example", new()
-	{
-		  Name = "Pulumi Segment Group",
-        Description = "Pulumi Segment Group",
-        Enabled = true,
-        TcpKeepAliveEnabled = "1",
-	});
-});
-```
-
-{{% /choosable %}}
-
 {{< /chooser >}}

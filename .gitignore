@@ -3,7 +3,6 @@
 **/vendor/
 .pulumi
 **/bin/
-**/obj/
 Pulumi.*.yaml
 **/node_modules/
 .DS_Store
@@ -19,7 +18,6 @@ yarn.lock
 ci-scripts
 provider/**/schema-embed.json
 **/version.txt
-**/nuget
 **/dist
 zpa_all_together
 local_dev

@@ -1,3 +1,0 @@
-name: zpa_service_edge_group
-runtime: dotnet
-description: A minimal C# Pulumi program

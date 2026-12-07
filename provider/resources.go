@@ -220,8 +220,9 @@ func Provider() tfbridge.ProviderInfo {
 			"zpa_zia_cloud_config":                         {Tok: zpaResource(zpaMod, "ZIACloudConfig")},
 			"zpa_provisioning_key": {Tok: zpaResource(zpaMod, "ProvisioningKey"),
 				Fields: map[string]*tfbridge.SchemaInfo{
-					// Rename field to prevent this error in the DotNet SDK generation:
-					// sdk/dotnet/ProvisioningKey.cs(69,31): error CS0542: 'ProvisioningKey': member names cannot be the same as their enclosing type [sdk/dotnet/zscaler.Zpa.csproj]
+					// Renamed originally for the .NET SDK, where a member cannot share its
+					// enclosing type's name (CS0542). Kept so the property name stays stable
+					// in every SDK while .NET is temporarily removed.
 					"provisioning_key": {
 						Name: "ProvisioningKeyValue",
 					},
@@ -456,12 +457,6 @@ func Provider() tfbridge.ProviderInfo {
 				zpaPkg,
 			),
 			GenerateResourceContainerTypes: true,
-		},
-		CSharp: &tfbridge.CSharpInfo{
-			RootNamespace: "zscaler.PulumiPackage",
-			PackageReferences: map[string]string{
-				"Pulumi": "3.*",
-			},
 		},
 		MetadataInfo: tfbridge.NewProviderMetadata(metadata),
 	}

@@ -1,3 +1,0 @@
-name: cs_zpa_app_connector_group
-runtime: dotnet
-description: A minimal C# Pulumi program

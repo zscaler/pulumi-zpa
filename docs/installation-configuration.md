@@ -6,12 +6,13 @@ layout: package
 
 ## Installation
 
-The Pulumi ZPA provider is available as a package in all Pulumi languages:
+The Pulumi ZPA provider is available as a package in the following Pulumi languages:
 
 * JavaScript/TypeScript: [`@bdzscaler/pulumi-zpa`](https://www.npmjs.com/package/@bdzscaler/pulumi-zpa)
 * Python: [`zscaler_pulumi_zpa`](https://pypi.org/project/zscaler-pulumi-zpa/)
 * Go: [`github.com/zscaler/pulumi-zpa/sdk/go/zpa`](https://pkg.go.dev/github.com/zscaler/pulumi-zpa/sdk)
-* .NET: [`zscaler.PulumiPackage.Zpa`](https://www.nuget.org/packages/zscaler.Zpa)
+
+The .NET SDK is temporarily unavailable: new versions are not being published to NuGet while the publishing account is migrated.
 
 ### Provider Binary
 
