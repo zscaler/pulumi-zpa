@@ -110,6 +110,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHONVERSION }}
+      - name: Install Python build tools
+        run: python -m pip install --upgrade setuptools wheel
       - name: Set PROVIDER_VERSION from tag
         run: echo "PROVIDER_VERSION=$(pulumictl get version --language generic)" >> $GITHUB_ENV
       - name: Build SDK
