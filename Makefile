@@ -86,10 +86,11 @@ help::
 clean::
 	rm -rf sdk/{nodejs,go,python}
 
+install_plugins:: PULUMI_PATH := $$PATH:$$HOME/.pulumi/bin
 install_plugins::
-	[ -x $(shell which pulumi) ] || curl -fsSL https://get.pulumi.com | sh
-	pulumi plugin install resource random 4.8.2
-	pulumi plugin install resource aws 5.11.0
+	PATH="$(PULUMI_PATH)"; command -v pulumi >/dev/null 2>&1 || curl -fsSL https://get.pulumi.com | sh
+	PATH="$(PULUMI_PATH)" pulumi plugin install resource random 4.8.2
+	PATH="$(PULUMI_PATH)" pulumi plugin install resource aws 5.11.0
 
 install_python_sdk::
 
