@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.5 (December 7, 2026)
+
+### Maintenance
+
+- Release date: **(December 7, 2026)**
+
+- [PR #76](https://github.com/zscaler/pulumi-zpa/pull/76) - Temporarily removed the .NET SDK. Access to the NuGet account that publishes `zscaler.PulumiPackage.Zpa` was lost and is being migrated, so the release workflow can no longer publish it (1.0.1 through 1.0.4 were not published to NuGet). The `sdk/dotnet` SDK, the `examples/dotnet` examples and C# test helper, the C# language settings in the provider, the .NET CI and release steps, and the .NET Makefile targets were removed. Versions already on NuGet (up to 1.0.0) remain available. .NET support will return once publishing access is restored.
+
 ## 1.0.4 (June 28, 2026)
 
 ### Notes

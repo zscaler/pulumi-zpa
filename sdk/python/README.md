@@ -2,7 +2,6 @@
 
 [![NPM Version](https://badge.fury.io/js/@bdzscaler%2Fpulumi-zpa.svg)](https://badge.fury.io/js/@bdzscaler%2Fpulumi-zpa)
 [![Python Version](https://badge.fury.io/py/zscaler-pulumi-zpa.svg)](https://pypi.org/project/zscaler-pulumi-zpa/)
-[![NuGet version](https://badge.fury.io/nu/Zscaler.Zpa.svg)](https://badge.fury.io/nu/Zscaler.Zpa)
 [![PkgGoDev](https://pkg.go.dev/badge/github.com/pulumi/pulumi-pulumiservice/sdk/go/pulumiservice)](https://pkg.go.dev/github.com/zscaler/pulumi-zpa/sdk/go/zpa)
 [![Zscaler Community](https://img.shields.io/badge/zscaler-community-blue)](https://community.zscaler.com/)
 
@@ -50,11 +49,7 @@ go get github.com/zscaler/pulumi-zpa/sdk/go/...
 
 ### .NET
 
-To use from .NET, install using `dotnet add package`:
-
-```bash
-dotnet add package Zscaler.Zpa
-```
+The .NET SDK (`zscaler.PulumiPackage.Zpa`) is temporarily unavailable. New versions are not being published to NuGet while the publishing account is migrated. Versions already on NuGet (up to 1.0.0) remain available but will not receive updates.
 
 ## Configuration
 

@@ -1,3 +1,0 @@
-name: zpa_application_server
-runtime: dotnet
-description: A minimal C# Pulumi program
