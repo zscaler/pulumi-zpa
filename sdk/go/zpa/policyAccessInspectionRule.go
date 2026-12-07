@@ -36,15 +36,8 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Create Inspection Access Rule
 //			_, err := zpa.NewPolicyAccessInspectionRule(ctx, "this", &zpa.PolicyAccessInspectionRuleArgs{
-//				Name:                   pulumi.String("Example"),
-//				Description:            pulumi.String("Example"),
-//				Action:                 pulumi.String("INSPECT"),
-//				Operator:               pulumi.String("AND"),
-//				PolicySetId:            pulumi.Any(inspectionPolicy.Id),
-//				ZpnInspectionProfileId: pulumi.Any(thisZpaInspectionProfile.Id),
 //				Conditions: zpa.PolicyAccessInspectionRuleConditionArray{
 //					&zpa.PolicyAccessInspectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessInspectionRuleConditionOperandArray{
 //							&zpa.PolicyAccessInspectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("APP"),
@@ -52,8 +45,15 @@ import (
 //								Rhs:        pulumi.Any(thisZpaApplicationSegmentInspection.Id),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:                   pulumi.String("Example"),
+//				Description:            pulumi.String("Example"),
+//				Action:                 pulumi.String("INSPECT"),
+//				Operator:               pulumi.String("AND"),
+//				PolicySetId:            pulumi.Any(inspectionPolicy.Id),
+//				ZpnInspectionProfileId: pulumi.Any(thisZpaInspectionProfile.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -87,15 +87,8 @@ import (
 //			}
 //			// Create Inspection Access Rule
 //			_, err = zpa.NewPolicyAccessInspectionRule(ctx, "this", &zpa.PolicyAccessInspectionRuleArgs{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("BYPASS_INSPECT"),
-//				RuleOrder:   1,
-//				Operator:    pulumi.String("AND"),
-//				PolicySetId: pulumi.String(inspectionPolicy.Id),
 //				Conditions: zpa.PolicyAccessInspectionRuleConditionArray{
 //					&zpa.PolicyAccessInspectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessInspectionRuleConditionOperandArray{
 //							&zpa.PolicyAccessInspectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("APP"),
@@ -103,8 +96,15 @@ import (
 //								Rhs:        pulumi.Any(thisZpaApplicationSegmentInspection.Id),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("BYPASS_INSPECT"),
+//				RuleOrder:   1,
+//				Operator:    pulumi.String("AND"),
+//				PolicySetId: pulumi.String(inspectionPolicy.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -126,9 +126,7 @@ import (
 // | IDP | “"id"“ | “identityProviderId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
-// | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ / “"false"“ |
-// | MACHINE_GRP | “"id"“ | “machineGroupId“ |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 // | TRUSTED_NETWORK | “networkId“  | “"true"“ |
 //
@@ -222,6 +220,12 @@ type PolicyAccessInspectionRuleState struct {
 
 func (PolicyAccessInspectionRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessInspectionRuleState)(nil)).Elem()
+}
+
+// PolicyAccessInspectionRuleExists checks whether an existing PolicyAccessInspectionRule resource with the given ID exists.
+func PolicyAccessInspectionRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessInspectionRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessInspectionRule:PolicyAccessInspectionRule", id, state, "", opts...)
 }
 
 type policyAccessInspectionRuleArgs struct {

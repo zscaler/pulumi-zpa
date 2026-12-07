@@ -354,6 +354,12 @@ func (ProvisioningKeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*provisioningKeyState)(nil)).Elem()
 }
 
+// ProvisioningKeyExists checks whether an existing ProvisioningKey resource with the given ID exists.
+func ProvisioningKeyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProvisioningKeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/provisioningKey:ProvisioningKey", id, state, "", opts...)
+}
+
 type provisioningKeyArgs struct {
 	AppConnectorGroupId *string `pulumi:"appConnectorGroupId"`
 	// Specifies the provisioning key type for App Connectors or ZPA Private Service Edges. The supported values are CONNECTOR_GRP and SERVICE_EDGE_GRP.

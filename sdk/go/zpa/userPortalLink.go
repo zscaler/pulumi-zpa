@@ -37,13 +37,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewUserPortalLink(ctx, "this", &zpa.UserPortalLinkArgs{
-//				Name:          pulumi.String("server1.example.com"),
-//				Description:   pulumi.String("server1.example.com"),
-//				Enabled:       pulumi.Bool(true),
-//				Link:          pulumi.String("server1.example.com"),
-//				IconText:      pulumi.String(""),
-//				Protocol:      pulumi.String("https://"),
-//				ApplicationId: pulumi.String(this.Id),
 //				UserPortals: zpa.UserPortalLinkUserPortalArray{
 //					&zpa.UserPortalLinkUserPortalArgs{
 //						Ids: pulumi.StringArray{
@@ -51,6 +44,13 @@ import (
 //						},
 //					},
 //				},
+//				Name:          pulumi.String("server1.example.com"),
+//				Description:   pulumi.String("server1.example.com"),
+//				Enabled:       pulumi.Bool(true),
+//				Link:          pulumi.String("server1.example.com"),
+//				IconText:      pulumi.String(""),
+//				Protocol:      pulumi.String("https://"),
+//				ApplicationId: pulumi.String(this.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -181,6 +181,12 @@ type UserPortalLinkState struct {
 
 func (UserPortalLinkState) ElementType() reflect.Type {
 	return reflect.TypeOf((*userPortalLinkState)(nil)).Elem()
+}
+
+// UserPortalLinkExists checks whether an existing UserPortalLink resource with the given ID exists.
+func UserPortalLinkExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *UserPortalLinkState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/userPortalLink:UserPortalLink", id, state, "", opts...)
 }
 
 type userPortalLinkArgs struct {

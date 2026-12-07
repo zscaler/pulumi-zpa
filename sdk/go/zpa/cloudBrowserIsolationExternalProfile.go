@@ -59,15 +59,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewCloudBrowserIsolationExternalProfile(ctx, "this", &zpa.CloudBrowserIsolationExternalProfileArgs{
-//				Name:        pulumi.String("CBI_Profile_Example"),
-//				Description: pulumi.String("CBI_Profile_Example"),
-//				BannerId:    pulumi.String(this.Id),
-//				RegionIds: pulumi.StringArray{
-//					pulumi.String(singapore.Id),
-//				},
-//				CertificateIds: pulumi.StringArray{
-//					pulumi.String(thisGetCloudBrowserIsolationCertificate.Id),
-//				},
 //				UserExperience: &zpa.CloudBrowserIsolationExternalProfileUserExperienceArgs{
 //					ForwardToZia: &zpa.CloudBrowserIsolationExternalProfileUserExperienceForwardToZiaArgs{
 //						Enabled:        pulumi.Bool(true),
@@ -81,13 +72,6 @@ import (
 //					SessionPersistence:  pulumi.Bool(true),
 //				},
 //				SecurityControls: &zpa.CloudBrowserIsolationExternalProfileSecurityControlsArgs{
-//					CopyPaste:          pulumi.String("all"),
-//					UploadDownload:     pulumi.String("upstream"),
-//					DocumentViewer:     pulumi.Bool(true),
-//					LocalRender:        pulumi.Bool(true),
-//					AllowPrinting:      pulumi.Bool(true),
-//					RestrictKeystrokes: pulumi.Bool(true),
-//					FlattenedPdf:       pulumi.Bool(true),
 //					DeepLink: &zpa.CloudBrowserIsolationExternalProfileSecurityControlsDeepLinkArgs{
 //						Enabled: pulumi.Bool(true),
 //						Applications: pulumi.StringArray{
@@ -102,10 +86,26 @@ import (
 //						ShowMessage:   pulumi.Bool(true),
 //						Message:       pulumi.String("Zscaler CBI"),
 //					},
+//					CopyPaste:          pulumi.String("all"),
+//					UploadDownload:     pulumi.String("upstream"),
+//					DocumentViewer:     pulumi.Bool(true),
+//					LocalRender:        pulumi.Bool(true),
+//					AllowPrinting:      pulumi.Bool(true),
+//					RestrictKeystrokes: pulumi.Bool(true),
+//					FlattenedPdf:       pulumi.Bool(true),
 //				},
 //				DebugMode: &zpa.CloudBrowserIsolationExternalProfileDebugModeArgs{
 //					Allowed:      pulumi.Bool(true),
 //					FilePassword: pulumi.String("***********"),
+//				},
+//				Name:        pulumi.String("CBI_Profile_Example"),
+//				Description: pulumi.String("CBI_Profile_Example"),
+//				BannerId:    pulumi.String(this.Id),
+//				RegionIds: pulumi.StringArray{
+//					pulumi.String(singapore.Id),
+//				},
+//				CertificateIds: pulumi.StringArray{
+//					pulumi.String(thisGetCloudBrowserIsolationCertificate.Id),
 //				},
 //			})
 //			if err != nil {
@@ -191,6 +191,12 @@ type CloudBrowserIsolationExternalProfileState struct {
 
 func (CloudBrowserIsolationExternalProfileState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cloudBrowserIsolationExternalProfileState)(nil)).Elem()
+}
+
+// CloudBrowserIsolationExternalProfileExists checks whether an existing CloudBrowserIsolationExternalProfile resource with the given ID exists.
+func CloudBrowserIsolationExternalProfileExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CloudBrowserIsolationExternalProfileState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/cloudBrowserIsolationExternalProfile:CloudBrowserIsolationExternalProfile", id, state, "", opts...)
 }
 
 type cloudBrowserIsolationExternalProfileArgs struct {

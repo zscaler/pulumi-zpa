@@ -342,6 +342,12 @@ func (PrivateCloudGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*privateCloudGroupState)(nil)).Elem()
 }
 
+// PrivateCloudGroupExists checks whether an existing PrivateCloudGroup resource with the given ID exists.
+func PrivateCloudGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PrivateCloudGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/privateCloudGroup:PrivateCloudGroup", id, state, "", opts...)
+}
+
 type privateCloudGroupArgs struct {
 	// - City and country of the Private Cloud Group
 	CityCountry *string `pulumi:"cityCountry"`

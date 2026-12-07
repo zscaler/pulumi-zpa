@@ -151,7 +151,9 @@ func NewProvider(ctx *pulumi.Context,
 }
 
 type providerArgs struct {
-	// Use exponential back off strategy for rate limits.
+	// Deprecated and ignored. Retry back-off is handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute has never had any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically by the provider.
 	Backoff *bool `pulumi:"backoff"`
 	// zpa client id
 	ClientId *string `pulumi:"clientId"`
@@ -161,20 +163,28 @@ type providerArgs struct {
 	CustomerId *string `pulumi:"customerId"`
 	// Alternate HTTP proxy of scheme://hostname or scheme://hostname:port format
 	HttpProxy *string `pulumi:"httpProxy"`
-	// maximum number of retries to attempt before erroring out.
+	// Maximum number of times a rate-limited or transiently failing request is retried before the operation fails. Default and maximum: 100. Does not affect request throughput; lowering it only makes runs fail sooner under sustained rate limiting.
 	MaxRetries *int `pulumi:"maxRetries"`
-	// maximum seconds to wait when rate limit is hit. We use exponential backoffs when backoff is enabled.
+	// Deprecated and ignored. Previously set the maximum wait between retries of a rate-limited request. Retry back-off is now handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically: the provider honours the Retry-After interval returned by the API and grows the wait between retries on its own.
 	MaxWaitSeconds *int `pulumi:"maxWaitSeconds"`
 	// zpa microtenant ID
 	MicrotenantId *string `pulumi:"microtenantId"`
-	// minimum seconds to wait when rate limit is hit. We use exponential backoffs when backoff is enabled.
+	// Deprecated and ignored. Previously set the minimum wait between retries of a rate-limited request. Retry back-off is now handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically: the provider honours the Retry-After interval returned by the API and grows the wait between retries on its own.
 	MinWaitSeconds *int `pulumi:"minWaitSeconds"`
-	// Number of concurrent requests to make within a resource where bulk operations are not possible. Take note of https://help.zscaler.com/zpa/understanding-rate-limiting.
+	// Deprecated and ignored. Previously limited the number of concurrent API requests. Rate limiting is now handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. API rate limits are handled automatically: the provider honours the Retry-After header returned on a 429 response and retries transparently.
 	Parallelism *int `pulumi:"parallelism"`
 	// zpa private key
 	PrivateKey *string `pulumi:"privateKey"`
-	// Timeout for single request (in seconds) which is made to Zscaler, the default is `0` (means no limit is set). The maximum value can be `300`.
+	// Timeout in seconds for a single HTTP request to the Zscaler API. Default: 240. Accepted values: 0-300, where 0 selects the SDK's built-in 60-second timeout. Does not affect request throughput.
 	RequestTimeout *int `pulumi:"requestTimeout"`
+	// Skip credentials validation and API client initialization entirely. Intended for configurations where every zpa_* resource and data source is conditionally disabled (e.g., count = 0) and no API call will ever be made, such as multi-environment deployments where Zscaler is not present in every environment. Any resource or data source that does attempt an API call will fail with an explanatory error. Can also be sourced from the ZSCALER_SKIP_CREDENTIALS_VALIDATION environment variable.
+	SkipCredentialsValidation *bool `pulumi:"skipCredentialsValidation"`
 	// Enables interaction with the ZPA legacy API framework
 	UseLegacyClient *bool `pulumi:"useLegacyClient"`
 	// Zscaler Vanity Domain
@@ -193,7 +203,9 @@ type providerArgs struct {
 
 // The set of arguments for constructing a Provider resource.
 type ProviderArgs struct {
-	// Use exponential back off strategy for rate limits.
+	// Deprecated and ignored. Retry back-off is handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute has never had any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically by the provider.
 	Backoff pulumi.BoolPtrInput
 	// zpa client id
 	ClientId pulumi.StringPtrInput
@@ -203,20 +215,28 @@ type ProviderArgs struct {
 	CustomerId pulumi.StringPtrInput
 	// Alternate HTTP proxy of scheme://hostname or scheme://hostname:port format
 	HttpProxy pulumi.StringPtrInput
-	// maximum number of retries to attempt before erroring out.
+	// Maximum number of times a rate-limited or transiently failing request is retried before the operation fails. Default and maximum: 100. Does not affect request throughput; lowering it only makes runs fail sooner under sustained rate limiting.
 	MaxRetries pulumi.IntPtrInput
-	// maximum seconds to wait when rate limit is hit. We use exponential backoffs when backoff is enabled.
+	// Deprecated and ignored. Previously set the maximum wait between retries of a rate-limited request. Retry back-off is now handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically: the provider honours the Retry-After interval returned by the API and grows the wait between retries on its own.
 	MaxWaitSeconds pulumi.IntPtrInput
 	// zpa microtenant ID
 	MicrotenantId pulumi.StringPtrInput
-	// minimum seconds to wait when rate limit is hit. We use exponential backoffs when backoff is enabled.
+	// Deprecated and ignored. Previously set the minimum wait between retries of a rate-limited request. Retry back-off is now handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically: the provider honours the Retry-After interval returned by the API and grows the wait between retries on its own.
 	MinWaitSeconds pulumi.IntPtrInput
-	// Number of concurrent requests to make within a resource where bulk operations are not possible. Take note of https://help.zscaler.com/zpa/understanding-rate-limiting.
+	// Deprecated and ignored. Previously limited the number of concurrent API requests. Rate limiting is now handled automatically and this attribute has no effect.
+	//
+	// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. API rate limits are handled automatically: the provider honours the Retry-After header returned on a 429 response and retries transparently.
 	Parallelism pulumi.IntPtrInput
 	// zpa private key
 	PrivateKey pulumi.StringPtrInput
-	// Timeout for single request (in seconds) which is made to Zscaler, the default is `0` (means no limit is set). The maximum value can be `300`.
+	// Timeout in seconds for a single HTTP request to the Zscaler API. Default: 240. Accepted values: 0-300, where 0 selects the SDK's built-in 60-second timeout. Does not affect request throughput.
 	RequestTimeout pulumi.IntPtrInput
+	// Skip credentials validation and API client initialization entirely. Intended for configurations where every zpa_* resource and data source is conditionally disabled (e.g., count = 0) and no API call will ever be made, such as multi-environment deployments where Zscaler is not present in every environment. Any resource or data source that does attempt an API call will fail with an explanatory error. Can also be sourced from the ZSCALER_SKIP_CREDENTIALS_VALIDATION environment variable.
+	SkipCredentialsValidation pulumi.BoolPtrInput
 	// Enables interaction with the ZPA legacy API framework
 	UseLegacyClient pulumi.BoolPtrInput
 	// Zscaler Vanity Domain

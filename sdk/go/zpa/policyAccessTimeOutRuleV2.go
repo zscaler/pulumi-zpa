@@ -84,14 +84,8 @@ import (
 //			}
 //			// Create Policy Access Rule V2
 //			_, err = zpa.NewPolicyAccessTimeOutRuleV2(ctx, "this", &zpa.PolicyAccessTimeOutRuleV2Args{
-//				Name:              pulumi.String("Example"),
-//				Description:       pulumi.String("Example"),
-//				Action:            pulumi.String("RE_AUTH"),
-//				ReauthIdleTimeout: pulumi.String("10 Days"),
-//				ReauthTimeout:     pulumi.String("10 Days"),
 //				Conditions: zpa.PolicyAccessTimeOutRuleV2ConditionArray{
 //					&zpa.PolicyAccessTimeOutRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessTimeOutRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessTimeOutRuleV2ConditionOperandArgs{
 //								ObjectType: pulumi.String("APP_GROUP"),
@@ -100,12 +94,11 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessTimeOutRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessTimeOutRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessTimeOutRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyAccessTimeOutRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessTimeOutRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@acme.com"),
@@ -116,9 +109,9 @@ import (
 //										Lhs: pulumi.String(groupUser.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyAccessTimeOutRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyAccessTimeOutRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessTimeOutRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -129,14 +122,14 @@ import (
 //										Lhs: pulumi.String(this.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessTimeOutRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessTimeOutRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessTimeOutRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("PLATFORM"),
 //								EntryValues: zpa.PolicyAccessTimeOutRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessTimeOutRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("true"),
@@ -147,10 +140,17 @@ import (
 //										Lhs: pulumi.String("android"),
 //									},
 //								},
+//								ObjectType: pulumi.String("PLATFORM"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:              pulumi.String("Example"),
+//				Description:       pulumi.String("Example"),
+//				Action:            pulumi.String("RE_AUTH"),
+//				ReauthIdleTimeout: pulumi.String("10 Days"),
+//				ReauthTimeout:     pulumi.String("10 Days"),
 //			})
 //			if err != nil {
 //				return err
@@ -168,9 +168,10 @@ import (
 // | APP  |   |  | “applicationSegmentId“ |
 // | APP_GROUP  |   |  | “segmentGroupId“|
 // | CLIENT_TYPE  |   |  |  “zpnClientTypeZappl“, “zpnClientTypeExporter“, “zpnClientTypeBrowserIsolation“, “zpnClientTypeIpAnchoring“, “zpnClientTypeEdgeConnector“, “zpnClientTypeBranchConnector“,  “zpnClientTypeZappPartner“, “zpnClientTypeZapp“  |
+// | IDP  |   |  | “identityProviderId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ / “"false"“ |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 //
@@ -270,6 +271,12 @@ type PolicyAccessTimeOutRuleV2State struct {
 
 func (PolicyAccessTimeOutRuleV2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessTimeOutRuleV2State)(nil)).Elem()
+}
+
+// PolicyAccessTimeOutRuleV2Exists checks whether an existing PolicyAccessTimeOutRuleV2 resource with the given ID exists.
+func PolicyAccessTimeOutRuleV2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessTimeOutRuleV2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessTimeOutRuleV2:PolicyAccessTimeOutRuleV2", id, state, "", opts...)
 }
 
 type policyAccessTimeOutRuleV2Args struct {

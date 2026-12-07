@@ -86,12 +86,8 @@ type LookupServerGroupResult struct {
 }
 
 func LookupServerGroupOutput(ctx *pulumi.Context, args LookupServerGroupOutputArgs, opts ...pulumi.InvokeOption) LookupServerGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupServerGroupResultOutput, error) {
-			args := v.(LookupServerGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getServerGroup:getServerGroup", args, LookupServerGroupResultOutput{}, options).(LookupServerGroupResultOutput), nil
-		}).(LookupServerGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getServerGroup:getServerGroup", args, LookupServerGroupResultOutput{}, options).(LookupServerGroupResultOutput)
 }
 
 // A collection of arguments for invoking getServerGroup.

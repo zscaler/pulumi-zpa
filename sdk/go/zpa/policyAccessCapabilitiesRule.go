@@ -67,9 +67,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPolicyAccessCapabilitiesRule(ctx, "this", &zpa.PolicyAccessCapabilitiesRuleArgs{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("CHECK_CAPABILITIES"),
 //				PrivilegedCapabilities: &zpa.PolicyAccessCapabilitiesRulePrivilegedCapabilitiesArgs{
 //					FileUpload:        pulumi.Bool(true),
 //					FileDownload:      pulumi.Bool(true),
@@ -80,10 +77,8 @@ import (
 //				},
 //				Conditions: zpa.PolicyAccessCapabilitiesRuleConditionArray{
 //					&zpa.PolicyAccessCapabilitiesRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessCapabilitiesRuleConditionOperandArray{
 //							&zpa.PolicyAccessCapabilitiesRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyAccessCapabilitiesRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessCapabilitiesRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@example.com"),
@@ -94,9 +89,9 @@ import (
 //										Lhs: pulumi.String(groupUser.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyAccessCapabilitiesRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyAccessCapabilitiesRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessCapabilitiesRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -107,10 +102,15 @@ import (
 //										Lhs: pulumi.String(this.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("CHECK_CAPABILITIES"),
 //			})
 //			if err != nil {
 //				return err
@@ -129,7 +129,7 @@ import (
 // | APP_GROUP |   |  | “segmentGroupId“
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 //
 // ## Import
 //
@@ -218,6 +218,12 @@ type PolicyAccessCapabilitiesRuleState struct {
 
 func (PolicyAccessCapabilitiesRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessCapabilitiesRuleState)(nil)).Elem()
+}
+
+// PolicyAccessCapabilitiesRuleExists checks whether an existing PolicyAccessCapabilitiesRule resource with the given ID exists.
+func PolicyAccessCapabilitiesRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessCapabilitiesRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessCapabilitiesRule:PolicyAccessCapabilitiesRule", id, state, "", opts...)
 }
 
 type policyAccessCapabilitiesRuleArgs struct {

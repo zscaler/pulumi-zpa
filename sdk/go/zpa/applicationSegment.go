@@ -21,6 +21,8 @@ import (
 //
 // ![ZPA Terraform provider Video Series Ep7 - Application Segment](https://community.zscaler.com/zenith/s/question/0D54u00009evlEXCAY/video-zpa-terraform-provider-video-series-ep7-zpa-application-segment)
 //
+// > **NOTE: AppProtection and Active Directory Inspection are not supported by this resource.** Enabling **Auto App Protection** or **Active Directory Inspection** on an application segment — for example in the ZPA Admin Portal — converts it into an *inspection* application segment, which is only supported by the `ApplicationSegmentInspection` resource. A segment that has been converted must be imported into `ApplicationSegmentInspection` and removed from `ApplicationSegment`. Continuing to manage a converted segment with this resource is not supported: because this resource has no inspection attributes, any update it applies disables AppProtection or Active Directory Inspection and leaves the segment's per-domain inspection configuration in an invalid state.
+//
 // ## Example 1 Usage
 //
 // ```go
@@ -65,10 +67,6 @@ import (
 //			}
 //			// ZPA Server Group resource
 //			thisServerGroup, err := zpa.NewServerGroup(ctx, "this", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(false),
 //				AppConnectorGroups: zpa.ServerGroupAppConnectorGroupArray{
 //					&zpa.ServerGroupAppConnectorGroupArgs{
 //						Ids: pulumi.StringArray{
@@ -76,6 +74,10 @@ import (
 //						},
 //					},
 //				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(false),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				thisConnectorGroup,
 //			}))
@@ -84,6 +86,13 @@ import (
 //			}
 //			// ZPA Application Segment resource
 //			_, err = zpa.NewApplicationSegment(ctx, "this", &zpa.ApplicationSegmentArgs{
+//				ServerGroups: zpa.ApplicationSegmentServerGroupArray{
+//					&zpa.ApplicationSegmentServerGroupArgs{
+//						Ids: pulumi.StringArray{
+//							thisServerGroup.ID(),
+//						},
+//					},
+//				},
 //				Name:            pulumi.String("Example"),
 //				Description:     pulumi.String("Example"),
 //				Enabled:         pulumi.Bool(true),
@@ -98,13 +107,6 @@ import (
 //					pulumi.String("server.acme.com"),
 //				},
 //				SegmentGroupId: thisSegmentGroup.ID(),
-//				ServerGroups: zpa.ApplicationSegmentServerGroupArray{
-//					&zpa.ApplicationSegmentServerGroupArgs{
-//						Ids: pulumi.StringArray{
-//							thisServerGroup.ID(),
-//						},
-//					},
-//				},
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				thisServerGroup,
 //				thisSegmentGroup,
@@ -163,14 +165,8 @@ import (
 //				return err
 //			}
 //			thisServerGroup, err := zpa.NewServerGroup(ctx, "this", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(true),
-//				ExtranetEnabled:  pulumi.Bool(true),
 //				ExtranetDtos: zpa.ServerGroupExtranetDtoArray{
 //					&zpa.ServerGroupExtranetDtoArgs{
-//						ZpnErId: pulumi.String(thisGetExtranetResourcePartner.Id),
 //						LocationDtos: zpa.ServerGroupExtranetDtoLocationDtoArray{
 //							&zpa.ServerGroupExtranetDtoLocationDtoArgs{
 //								Id: pulumi.String(this.Id),
@@ -181,13 +177,33 @@ import (
 //								Id: pulumi.String(thisGetLocationGroupController.Id),
 //							},
 //						},
+//						ZpnErId: pulumi.String(thisGetExtranetResourcePartner.Id),
 //					},
 //				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(true),
+//				ExtranetEnabled:  pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = zpa.NewApplicationSegment(ctx, "this", &zpa.ApplicationSegmentArgs{
+//				ServerGroups: zpa.ApplicationSegmentServerGroupArray{
+//					&zpa.ApplicationSegmentServerGroupArgs{
+//						Ids: pulumi.StringArray{
+//							thisServerGroup.ID(),
+//						},
+//					},
+//				},
+//				ZpnErIds: zpa.ApplicationSegmentZpnErIdArray{
+//					&zpa.ApplicationSegmentZpnErIdArgs{
+//						Ids: pulumi.StringArray{
+//							pulumi.String(thisGetExtranetResourcePartner.Id),
+//						},
+//					},
+//				},
 //				Name:            pulumi.String("app01.acme.com"),
 //				Description:     pulumi.String("app01.acme.com"),
 //				Enabled:         pulumi.Bool(true),
@@ -203,20 +219,91 @@ import (
 //					pulumi.String("app01.acme.com"),
 //				},
 //				SegmentGroupId: thisSegmentGroup.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Example 4 Usage - Application Segment with Tags
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			this, err := zpa.NewTagNamespace(ctx, "this", &zpa.TagNamespaceArgs{
+//				Name:        pulumi.String("Example Namespace"),
+//				Description: pulumi.String("Example Namespace"),
+//				Enabled:     pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			thisTagKey, err := zpa.NewTagKey(ctx, "this", &zpa.TagKeyArgs{
+//				TagValues: zpa.TagKeyTagValueArray{
+//					&zpa.TagKeyTagValueArgs{
+//						Name: pulumi.String("Production"),
+//					},
+//					&zpa.TagKeyTagValueArgs{
+//						Name: pulumi.String("Staging"),
+//					},
+//				},
+//				Name:        pulumi.String("Environment"),
+//				Description: pulumi.String("Environment"),
+//				Enabled:     pulumi.Bool(true),
+//				NamespaceId: this.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = zpa.NewApplicationSegment(ctx, "this", &zpa.ApplicationSegmentArgs{
 //				ServerGroups: zpa.ApplicationSegmentServerGroupArray{
 //					&zpa.ApplicationSegmentServerGroupArgs{
 //						Ids: pulumi.StringArray{
-//							thisServerGroup.ID(),
+//							thisZpaServerGroup.Id,
 //						},
 //					},
 //				},
-//				ZpnErIds: zpa.ApplicationSegmentZpnErIdArray{
-//					&zpa.ApplicationSegmentZpnErIdArgs{
-//						Ids: pulumi.StringArray{
-//							pulumi.String(thisGetExtranetResourcePartner.Id),
-//						},
+//				Tags: zpa.ApplicationSegmentTagArray{
+//					&zpa.ApplicationSegmentTagArgs{
+//						TagKeyId: thisTagKey.ID(),
+//						TagValueId: thisTagKey.TagValues.ApplyT(func(tagValues []zpa.TagKeyTagValue) (*string, error) {
+//							return tagValues[0].Id, nil
+//						}).(pulumi.StringPtrOutput),
+//					},
+//					&zpa.ApplicationSegmentTagArgs{
+//						TagKeyId: thisTagKey.ID(),
+//						TagValueId: thisTagKey.TagValues.ApplyT(func(tagValues []zpa.TagKeyTagValue) (*string, error) {
+//							return tagValues[1].Id, nil
+//						}).(pulumi.StringPtrOutput),
 //					},
 //				},
+//				Name:            pulumi.String("app01.acme.com"),
+//				Description:     pulumi.String("app01.acme.com"),
+//				Enabled:         pulumi.Bool(true),
+//				HealthReporting: pulumi.String("ON_ACCESS"),
+//				BypassType:      pulumi.String("NEVER"),
+//				IsCnameEnabled:  pulumi.Bool(true),
+//				TcpPortRanges: pulumi.StringArray{
+//					pulumi.String("443"),
+//					pulumi.String("443"),
+//				},
+//				DomainNames: pulumi.StringArray{
+//					pulumi.String("app01.acme.com"),
+//				},
+//				SegmentGroupId: pulumi.Any(thisZpaSegmentGroup.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -248,7 +335,7 @@ type ApplicationSegment struct {
 
 	// If set to true, designates the application segment for API traffic inspection
 	ApiProtectionEnabled pulumi.BoolPtrOutput `pulumi:"apiProtectionEnabled"`
-	BypassOnReauth       pulumi.BoolOutput    `pulumi:"bypassOnReauth"`
+	BypassOnReauth       pulumi.BoolPtrOutput `pulumi:"bypassOnReauth"`
 	// Indicates whether users can bypass ZPA to access applications.
 	BypassType  pulumi.StringOutput    `pulumi:"bypassType"`
 	ConfigSpace pulumi.StringPtrOutput `pulumi:"configSpace"`
@@ -284,7 +371,9 @@ type ApplicationSegment struct {
 	ServerGroups              ApplicationSegmentServerGroupArrayOutput `pulumi:"serverGroups"`
 	// Share the Application Segment to microtenants
 	ShareToMicrotenants pulumi.StringArrayOutput `pulumi:"shareToMicrotenants"`
-	TcpKeepAlive        pulumi.StringOutput      `pulumi:"tcpKeepAlive"`
+	// Tags associated with the application segment. Each tag is a tag value of a tag key.
+	Tags         ApplicationSegmentTagArrayOutput `pulumi:"tags"`
+	TcpKeepAlive pulumi.StringOutput              `pulumi:"tcpKeepAlive"`
 	// tcp port range
 	TcpPortRange ApplicationSegmentTcpPortRangeArrayOutput `pulumi:"tcpPortRange"`
 	// TCP port ranges used to access the app.
@@ -370,7 +459,9 @@ type applicationSegmentState struct {
 	ServerGroups              []ApplicationSegmentServerGroup `pulumi:"serverGroups"`
 	// Share the Application Segment to microtenants
 	ShareToMicrotenants []string `pulumi:"shareToMicrotenants"`
-	TcpKeepAlive        *string  `pulumi:"tcpKeepAlive"`
+	// Tags associated with the application segment. Each tag is a tag value of a tag key.
+	Tags         []ApplicationSegmentTag `pulumi:"tags"`
+	TcpKeepAlive *string                 `pulumi:"tcpKeepAlive"`
 	// tcp port range
 	TcpPortRange []ApplicationSegmentTcpPortRange `pulumi:"tcpPortRange"`
 	// TCP port ranges used to access the app.
@@ -424,7 +515,9 @@ type ApplicationSegmentState struct {
 	ServerGroups              ApplicationSegmentServerGroupArrayInput
 	// Share the Application Segment to microtenants
 	ShareToMicrotenants pulumi.StringArrayInput
-	TcpKeepAlive        pulumi.StringPtrInput
+	// Tags associated with the application segment. Each tag is a tag value of a tag key.
+	Tags         ApplicationSegmentTagArrayInput
+	TcpKeepAlive pulumi.StringPtrInput
 	// tcp port range
 	TcpPortRange ApplicationSegmentTcpPortRangeArrayInput
 	// TCP port ranges used to access the app.
@@ -441,6 +534,12 @@ type ApplicationSegmentState struct {
 
 func (ApplicationSegmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationSegmentState)(nil)).Elem()
+}
+
+// ApplicationSegmentExists checks whether an existing ApplicationSegment resource with the given ID exists.
+func ApplicationSegmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationSegmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/applicationSegment:ApplicationSegment", id, state, "", opts...)
 }
 
 type applicationSegmentArgs struct {
@@ -482,7 +581,9 @@ type applicationSegmentArgs struct {
 	ServerGroups              []ApplicationSegmentServerGroup `pulumi:"serverGroups"`
 	// Share the Application Segment to microtenants
 	ShareToMicrotenants []string `pulumi:"shareToMicrotenants"`
-	TcpKeepAlive        *string  `pulumi:"tcpKeepAlive"`
+	// Tags associated with the application segment. Each tag is a tag value of a tag key.
+	Tags         []ApplicationSegmentTag `pulumi:"tags"`
+	TcpKeepAlive *string                 `pulumi:"tcpKeepAlive"`
 	// tcp port range
 	TcpPortRange []ApplicationSegmentTcpPortRange `pulumi:"tcpPortRange"`
 	// TCP port ranges used to access the app.
@@ -537,7 +638,9 @@ type ApplicationSegmentArgs struct {
 	ServerGroups              ApplicationSegmentServerGroupArrayInput
 	// Share the Application Segment to microtenants
 	ShareToMicrotenants pulumi.StringArrayInput
-	TcpKeepAlive        pulumi.StringPtrInput
+	// Tags associated with the application segment. Each tag is a tag value of a tag key.
+	Tags         ApplicationSegmentTagArrayInput
+	TcpKeepAlive pulumi.StringPtrInput
 	// tcp port range
 	TcpPortRange ApplicationSegmentTcpPortRangeArrayInput
 	// TCP port ranges used to access the app.
@@ -644,8 +747,8 @@ func (o ApplicationSegmentOutput) ApiProtectionEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ApplicationSegment) pulumi.BoolPtrOutput { return v.ApiProtectionEnabled }).(pulumi.BoolPtrOutput)
 }
 
-func (o ApplicationSegmentOutput) BypassOnReauth() pulumi.BoolOutput {
-	return o.ApplyT(func(v *ApplicationSegment) pulumi.BoolOutput { return v.BypassOnReauth }).(pulumi.BoolOutput)
+func (o ApplicationSegmentOutput) BypassOnReauth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ApplicationSegment) pulumi.BoolPtrOutput { return v.BypassOnReauth }).(pulumi.BoolPtrOutput)
 }
 
 // Indicates whether users can bypass ZPA to access applications.
@@ -753,6 +856,11 @@ func (o ApplicationSegmentOutput) ServerGroups() ApplicationSegmentServerGroupAr
 // Share the Application Segment to microtenants
 func (o ApplicationSegmentOutput) ShareToMicrotenants() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ApplicationSegment) pulumi.StringArrayOutput { return v.ShareToMicrotenants }).(pulumi.StringArrayOutput)
+}
+
+// Tags associated with the application segment. Each tag is a tag value of a tag key.
+func (o ApplicationSegmentOutput) Tags() ApplicationSegmentTagArrayOutput {
+	return o.ApplyT(func(v *ApplicationSegment) ApplicationSegmentTagArrayOutput { return v.Tags }).(ApplicationSegmentTagArrayOutput)
 }
 
 func (o ApplicationSegmentOutput) TcpKeepAlive() pulumi.StringOutput {

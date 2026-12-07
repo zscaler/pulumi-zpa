@@ -103,12 +103,8 @@ type LookupUserPortalAUPResult struct {
 }
 
 func LookupUserPortalAUPOutput(ctx *pulumi.Context, args LookupUserPortalAUPOutputArgs, opts ...pulumi.InvokeOption) LookupUserPortalAUPResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupUserPortalAUPResultOutput, error) {
-			args := v.(LookupUserPortalAUPArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getUserPortalAUP:getUserPortalAUP", args, LookupUserPortalAUPResultOutput{}, options).(LookupUserPortalAUPResultOutput), nil
-		}).(LookupUserPortalAUPResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getUserPortalAUP:getUserPortalAUP", args, LookupUserPortalAUPResultOutput{}, options).(LookupUserPortalAUPResultOutput)
 }
 
 // A collection of arguments for invoking getUserPortalAUP.

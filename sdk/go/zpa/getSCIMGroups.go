@@ -45,6 +45,44 @@ import (
 //	}
 //
 // ```
+//
+// ### Groups With The Same Name Under Different IAM IdPs
+//
+// With ZIdentity, several IAM IdPs can map to the same ZPA IdP, and each can provide a group with the same name. Use `iamIdpName` or `iamIdpId` to select the group from a specific IAM IdP:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := zpa.GetSCIMGroups(ctx, &zpa.GetSCIMGroupsArgs{
+//				Name:       pulumi.StringRef("Engineering"),
+//				IdpName:    pulumi.StringRef("idp_name"),
+//				IamIdpName: pulumi.StringRef("Okta"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = zpa.GetSCIMGroups(ctx, &zpa.GetSCIMGroupsArgs{
+//				Name:       pulumi.StringRef("Engineering"),
+//				IdpName:    pulumi.StringRef("idp_name"),
+//				IamIdpName: pulumi.StringRef("Entra ID"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func GetSCIMGroups(ctx *pulumi.Context, args *GetSCIMGroupsArgs, opts ...pulumi.InvokeOption) (*GetSCIMGroupsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetSCIMGroupsResult
@@ -57,15 +95,19 @@ func GetSCIMGroups(ctx *pulumi.Context, args *GetSCIMGroupsArgs, opts ...pulumi.
 
 // A collection of arguments for invoking getSCIMGroups.
 type GetSCIMGroupsArgs struct {
-	Id      *string `pulumi:"id"`
-	IdpId   *int    `pulumi:"idpId"`
-	IdpName *string `pulumi:"idpName"`
-	Name    *string `pulumi:"name"`
+	IamIdpId   *string `pulumi:"iamIdpId"`
+	IamIdpName *string `pulumi:"iamIdpName"`
+	Id         *string `pulumi:"id"`
+	IdpId      *int    `pulumi:"idpId"`
+	IdpName    *string `pulumi:"idpName"`
+	Name       *string `pulumi:"name"`
 }
 
 // A collection of values returned by getSCIMGroups.
 type GetSCIMGroupsResult struct {
 	CreationTime int     `pulumi:"creationTime"`
+	IamIdpId     string  `pulumi:"iamIdpId"`
+	IamIdpName   string  `pulumi:"iamIdpName"`
 	Id           *string `pulumi:"id"`
 	IdpGroupId   string  `pulumi:"idpGroupId"`
 	IdpId        *int    `pulumi:"idpId"`
@@ -75,20 +117,18 @@ type GetSCIMGroupsResult struct {
 }
 
 func GetSCIMGroupsOutput(ctx *pulumi.Context, args GetSCIMGroupsOutputArgs, opts ...pulumi.InvokeOption) GetSCIMGroupsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetSCIMGroupsResultOutput, error) {
-			args := v.(GetSCIMGroupsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getSCIMGroups:getSCIMGroups", args, GetSCIMGroupsResultOutput{}, options).(GetSCIMGroupsResultOutput), nil
-		}).(GetSCIMGroupsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getSCIMGroups:getSCIMGroups", args, GetSCIMGroupsResultOutput{}, options).(GetSCIMGroupsResultOutput)
 }
 
 // A collection of arguments for invoking getSCIMGroups.
 type GetSCIMGroupsOutputArgs struct {
-	Id      pulumi.StringPtrInput `pulumi:"id"`
-	IdpId   pulumi.IntPtrInput    `pulumi:"idpId"`
-	IdpName pulumi.StringPtrInput `pulumi:"idpName"`
-	Name    pulumi.StringPtrInput `pulumi:"name"`
+	IamIdpId   pulumi.StringPtrInput `pulumi:"iamIdpId"`
+	IamIdpName pulumi.StringPtrInput `pulumi:"iamIdpName"`
+	Id         pulumi.StringPtrInput `pulumi:"id"`
+	IdpId      pulumi.IntPtrInput    `pulumi:"idpId"`
+	IdpName    pulumi.StringPtrInput `pulumi:"idpName"`
+	Name       pulumi.StringPtrInput `pulumi:"name"`
 }
 
 func (GetSCIMGroupsOutputArgs) ElementType() reflect.Type {
@@ -112,6 +152,14 @@ func (o GetSCIMGroupsResultOutput) ToGetSCIMGroupsResultOutputWithContext(ctx co
 
 func (o GetSCIMGroupsResultOutput) CreationTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSCIMGroupsResult) int { return v.CreationTime }).(pulumi.IntOutput)
+}
+
+func (o GetSCIMGroupsResultOutput) IamIdpId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSCIMGroupsResult) string { return v.IamIdpId }).(pulumi.StringOutput)
+}
+
+func (o GetSCIMGroupsResultOutput) IamIdpName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSCIMGroupsResult) string { return v.IamIdpName }).(pulumi.StringOutput)
 }
 
 func (o GetSCIMGroupsResultOutput) Id() pulumi.StringPtrOutput {

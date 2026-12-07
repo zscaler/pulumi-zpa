@@ -41,14 +41,8 @@ import (
 //			}
 //			// Create Client Isolation Access Rule
 //			_, err = zpa.NewPolicyAccessIsolationRule(ctx, "this", &zpa.PolicyAccessIsolationRuleArgs{
-//				Name:                  pulumi.String("Example_Isolation_Policy"),
-//				Description:           pulumi.String("Example_Isolation_Policy"),
-//				Action:                pulumi.String("ISOLATE"),
-//				Operator:              pulumi.String("AND"),
-//				ZpnIsolationProfileId: pulumi.String(isolationProfile.Id),
 //				Conditions: zpa.PolicyAccessIsolationRuleConditionArray{
 //					&zpa.PolicyAccessIsolationRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessIsolationRuleConditionOperandArray{
 //							&zpa.PolicyAccessIsolationRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("CLIENT_TYPE"),
@@ -56,8 +50,14 @@ import (
 //								Rhs:        pulumi.String("zpn_client_type_exporter"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:                  pulumi.String("Example_Isolation_Policy"),
+//				Description:           pulumi.String("Example_Isolation_Policy"),
+//				Action:                pulumi.String("ISOLATE"),
+//				Operator:              pulumi.String("AND"),
+//				ZpnIsolationProfileId: pulumi.String(isolationProfile.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -82,10 +82,9 @@ import (
 // | IDP | “"id"“ | “identityProviderId“ |
 // | SAML | “samlAttributeId“  | <Attribute_value_to_match> |
 // | SCIM | “scimAttributeId“  | <Attribute_value_to_match>  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | <Attribute_value_to_match>  |
-// | MACHINE_GRP | “"id"“ | “machineGroupId“ |
-// | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
-// | TRUSTED_NETWORK | “networkId“  | “"true"“ |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
+// | CHROME_ENTERPRISE | “managed“  | “"true" / "false"“ |
+// | CHROME_POSTURE_PROFILE | “"id"“ | “managedBrowserProfileId“ |
 //
 // ## Import
 //
@@ -177,6 +176,12 @@ type PolicyAccessIsolationRuleState struct {
 
 func (PolicyAccessIsolationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessIsolationRuleState)(nil)).Elem()
+}
+
+// PolicyAccessIsolationRuleExists checks whether an existing PolicyAccessIsolationRule resource with the given ID exists.
+func PolicyAccessIsolationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessIsolationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessIsolationRule:PolicyAccessIsolationRule", id, state, "", opts...)
 }
 
 type policyAccessIsolationRuleArgs struct {

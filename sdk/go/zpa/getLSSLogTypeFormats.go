@@ -130,12 +130,8 @@ type GetLSSLogTypeFormatsResult struct {
 }
 
 func GetLSSLogTypeFormatsOutput(ctx *pulumi.Context, args GetLSSLogTypeFormatsOutputArgs, opts ...pulumi.InvokeOption) GetLSSLogTypeFormatsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetLSSLogTypeFormatsResultOutput, error) {
-			args := v.(GetLSSLogTypeFormatsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getLSSLogTypeFormats:getLSSLogTypeFormats", args, GetLSSLogTypeFormatsResultOutput{}, options).(GetLSSLogTypeFormatsResultOutput), nil
-		}).(GetLSSLogTypeFormatsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getLSSLogTypeFormats:getLSSLogTypeFormats", args, GetLSSLogTypeFormatsResultOutput{}, options).(GetLSSLogTypeFormatsResultOutput)
 }
 
 // A collection of arguments for invoking getLSSLogTypeFormats.

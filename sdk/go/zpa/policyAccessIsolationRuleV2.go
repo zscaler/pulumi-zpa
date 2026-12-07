@@ -82,13 +82,8 @@ import (
 //			}
 //			// Create Policy Access Isolation Rule V2
 //			_, err = zpa.NewPolicyAccessIsolationRuleV2(ctx, "this", &zpa.PolicyAccessIsolationRuleV2Args{
-//				Name:                  pulumi.String("Example"),
-//				Description:           pulumi.String("Example"),
-//				Action:                pulumi.String("ISOLATE"),
-//				ZpnIsolationProfileId: pulumi.String(this.Id),
 //				Conditions: zpa.PolicyAccessIsolationRuleV2ConditionArray{
 //					&zpa.PolicyAccessIsolationRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessIsolationRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessIsolationRuleV2ConditionOperandArgs{
 //								ObjectType: pulumi.String("CLIENT_TYPE"),
@@ -97,12 +92,11 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessIsolationRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessIsolationRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessIsolationRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyAccessIsolationRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessIsolationRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@acme.com"),
@@ -113,9 +107,9 @@ import (
 //										Lhs: pulumi.String(groupUser.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyAccessIsolationRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyAccessIsolationRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessIsolationRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -126,10 +120,16 @@ import (
 //										Lhs: pulumi.String(thisGetIdPController.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:                  pulumi.String("Example"),
+//				Description:           pulumi.String("Example"),
+//				Action:                pulumi.String("ISOLATE"),
+//				ZpnIsolationProfileId: pulumi.String(this.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -161,22 +161,17 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPolicyAccessIsolationRuleV2(ctx, "this", &zpa.PolicyAccessIsolationRuleV2Args{
-//				Name:                  pulumi.String("Example"),
-//				Description:           pulumi.String("Example"),
-//				Action:                pulumi.String("ISOLATE"),
-//				ZpnIsolationProfileId: pulumi.Any(thisZpaIsolationProfile.Id),
 //				Conditions: zpa.PolicyAccessIsolationRuleV2ConditionArray{
 //					&zpa.PolicyAccessIsolationRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessIsolationRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessIsolationRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("CHROME_ENTERPRISE"),
 //								EntryValues: zpa.PolicyAccessIsolationRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessIsolationRuleV2ConditionOperandEntryValueArgs{
 //										Lhs: pulumi.String("managed"),
 //										Rhs: pulumi.String("true"),
 //									},
 //								},
+//								ObjectType: pulumi.String("CHROME_ENTERPRISE"),
 //							},
 //							&zpa.PolicyAccessIsolationRuleV2ConditionOperandArgs{
 //								ObjectType: pulumi.String("CHROME_POSTURE_PROFILE"),
@@ -185,8 +180,13 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:                  pulumi.String("Example"),
+//				Description:           pulumi.String("Example"),
+//				Action:                pulumi.String("ISOLATE"),
+//				ZpnIsolationProfileId: pulumi.Any(thisZpaIsolationProfile.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -205,12 +205,13 @@ import (
 // | APP_GROUP  |   |  | “segmentGroupId“|
 // | CLIENT_TYPE  |   |  |  “zpnClientTypeZappl“, “zpnClientTypeExporter“, “zpnClientTypeBrowserIsolation“, “zpnClientTypeIpAnchoring“, “zpnClientTypeEdgeConnector“, “zpnClientTypeBranchConnector“,  “zpnClientTypeZappPartner“, “zpnClientTypeZapp“  |
 // | EDGE_CONNECTOR_GROUP  |   |  |  “<edge_connector_id>“ |
-// | MACHINE_GRP   |   |  | “machineGroupId“ |
+// | IDP   |   |  | “identityProviderId“ |
+// | CHROME_POSTURE_PROFILE   |   |  | “managedBrowserProfileId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ / “"false"“ |
-// | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
+// | CHROME_ENTERPRISE | “managed“  | “"true" / "false"“ |
 //
 // ## Import
 //
@@ -302,6 +303,12 @@ type PolicyAccessIsolationRuleV2State struct {
 
 func (PolicyAccessIsolationRuleV2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessIsolationRuleV2State)(nil)).Elem()
+}
+
+// PolicyAccessIsolationRuleV2Exists checks whether an existing PolicyAccessIsolationRuleV2 resource with the given ID exists.
+func PolicyAccessIsolationRuleV2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessIsolationRuleV2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessIsolationRuleV2:PolicyAccessIsolationRuleV2", id, state, "", opts...)
 }
 
 type policyAccessIsolationRuleV2Args struct {

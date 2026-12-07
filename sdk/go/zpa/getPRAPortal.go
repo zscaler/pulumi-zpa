@@ -92,12 +92,8 @@ type LookupPRAPortalResult struct {
 }
 
 func LookupPRAPortalOutput(ctx *pulumi.Context, args LookupPRAPortalOutputArgs, opts ...pulumi.InvokeOption) LookupPRAPortalResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupPRAPortalResultOutput, error) {
-			args := v.(LookupPRAPortalArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getPRAPortal:getPRAPortal", args, LookupPRAPortalResultOutput{}, options).(LookupPRAPortalResultOutput), nil
-		}).(LookupPRAPortalResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPRAPortal:getPRAPortal", args, LookupPRAPortalResultOutput{}, options).(LookupPRAPortalResultOutput)
 }
 
 // A collection of arguments for invoking getPRAPortal.

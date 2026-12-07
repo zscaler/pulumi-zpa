@@ -39,10 +39,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewTagKey(ctx, "this", &zpa.TagKeyArgs{
-//				Name:        pulumi.String("Environment"),
-//				Description: pulumi.String("Environment tag key"),
-//				Enabled:     pulumi.Bool(true),
-//				NamespaceId: this.ID(),
 //				TagValues: zpa.TagKeyTagValueArray{
 //					&zpa.TagKeyTagValueArgs{
 //						Name: pulumi.String("Production"),
@@ -51,6 +47,10 @@ import (
 //						Name: pulumi.String("Staging"),
 //					},
 //				},
+//				Name:        pulumi.String("Environment"),
+//				Description: pulumi.String("Environment tag key"),
+//				Enabled:     pulumi.Bool(true),
+//				NamespaceId: this.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -172,6 +172,12 @@ type TagKeyState struct {
 
 func (TagKeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*tagKeyState)(nil)).Elem()
+}
+
+// TagKeyExists checks whether an existing TagKey resource with the given ID exists.
+func TagKeyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TagKeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/tagKey:TagKey", id, state, "", opts...)
 }
 
 type tagKeyArgs struct {

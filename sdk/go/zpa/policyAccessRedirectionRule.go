@@ -35,22 +35,21 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := zpa.NewPolicyAccessRedirectionRule(ctx, "this", &zpa.PolicyAccessRedirectionRuleArgs{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("REDIRECT_DEFAULT"),
 //				Conditions: zpa.PolicyAccessRedirectionRuleConditionArray{
 //					&zpa.PolicyAccessRedirectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRedirectionRuleConditionOperandArray{
 //							&zpa.PolicyAccessRedirectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("CLIENT_TYPE"),
-//								Values: []string{
-//									"zpn_client_type_branch_connector",
-//								},
+//								Lhs:        pulumi.String("id"),
+//								Rhs:        pulumi.String("zpn_client_type_branch_connector"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("REDIRECT_DEFAULT"),
 //			})
 //			if err != nil {
 //				return err
@@ -61,12 +60,215 @@ import (
 //
 // ```
 //
+// ### REDIRECT_PREFERRED
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			this, err := zpa.GetServiceEdgeGroup(ctx, &zpa.LookupServiceEdgeGroupArgs{
+//				Name: pulumi.StringRef("Service_Edge_Group01"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = zpa.NewPolicyAccessRedirectionRule(ctx, "this", &zpa.PolicyAccessRedirectionRuleArgs{
+//				Conditions: zpa.PolicyAccessRedirectionRuleConditionArray{
+//					&zpa.PolicyAccessRedirectionRuleConditionArgs{
+//						Operands: zpa.PolicyAccessRedirectionRuleConditionOperandArray{
+//							&zpa.PolicyAccessRedirectionRuleConditionOperandArgs{
+//								ObjectType: pulumi.String("CLIENT_TYPE"),
+//								Lhs:        pulumi.String("id"),
+//								Rhs:        pulumi.String("zpn_client_type_branch_connector"),
+//							},
+//						},
+//						Operator: pulumi.String("OR"),
+//					},
+//				},
+//				ServiceEdgeGroups: zpa.PolicyAccessRedirectionRuleServiceEdgeGroupArray{
+//					&zpa.PolicyAccessRedirectionRuleServiceEdgeGroupArgs{
+//						Ids: pulumi.StringArray{
+//							pulumi.String(this.Id),
+//						},
+//					},
+//				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("REDIRECT_PREFERRED"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### REDIRECT_ALWAYS
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			this, err := zpa.GetServiceEdgeGroup(ctx, &zpa.LookupServiceEdgeGroupArgs{
+//				Name: pulumi.StringRef("Service_Edge_Group01"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = zpa.NewPolicyAccessRedirectionRule(ctx, "this", &zpa.PolicyAccessRedirectionRuleArgs{
+//				Conditions: zpa.PolicyAccessRedirectionRuleConditionArray{
+//					&zpa.PolicyAccessRedirectionRuleConditionArgs{
+//						Operands: zpa.PolicyAccessRedirectionRuleConditionOperandArray{
+//							&zpa.PolicyAccessRedirectionRuleConditionOperandArgs{
+//								ObjectType: pulumi.String("CLIENT_TYPE"),
+//								Lhs:        pulumi.String("id"),
+//								Rhs:        pulumi.String("zpn_client_type_branch_connector"),
+//							},
+//						},
+//						Operator: pulumi.String("OR"),
+//					},
+//				},
+//				ServiceEdgeGroups: zpa.PolicyAccessRedirectionRuleServiceEdgeGroupArray{
+//					&zpa.PolicyAccessRedirectionRuleServiceEdgeGroupArgs{
+//						Ids: pulumi.StringArray{
+//							pulumi.String(this.Id),
+//						},
+//					},
+//				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("REDIRECT_ALWAYS"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### IdP, SCIM Group And Country Conditions
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			this, err := zpa.GetIdPController(ctx, &zpa.GetIdPControllerArgs{
+//				Name: pulumi.StringRef("IdP_Name"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			engineering, err := zpa.GetSCIMGroups(ctx, &zpa.GetSCIMGroupsArgs{
+//				Name:    pulumi.StringRef("Engineering"),
+//				IdpName: pulumi.StringRef("IdP_Name"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			thisGetServiceEdgeGroup, err := zpa.GetServiceEdgeGroup(ctx, &zpa.LookupServiceEdgeGroupArgs{
+//				Name: pulumi.StringRef("Service_Edge_Group01"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = zpa.NewPolicyAccessRedirectionRule(ctx, "this", &zpa.PolicyAccessRedirectionRuleArgs{
+//				Conditions: zpa.PolicyAccessRedirectionRuleConditionArray{
+//					&zpa.PolicyAccessRedirectionRuleConditionArgs{
+//						Operands: zpa.PolicyAccessRedirectionRuleConditionOperandArray{
+//							&zpa.PolicyAccessRedirectionRuleConditionOperandArgs{
+//								ObjectType: pulumi.String("IDP"),
+//								Lhs:        pulumi.String("id"),
+//								Rhs:        pulumi.String(this.Id),
+//							},
+//						},
+//						Operator: pulumi.String("OR"),
+//					},
+//					&zpa.PolicyAccessRedirectionRuleConditionArgs{
+//						Operands: zpa.PolicyAccessRedirectionRuleConditionOperandArray{
+//							&zpa.PolicyAccessRedirectionRuleConditionOperandArgs{
+//								ObjectType: pulumi.String("SCIM_GROUP"),
+//								Lhs:        pulumi.String(this.Id),
+//								Rhs:        pulumi.String(engineering.Id),
+//							},
+//						},
+//						Operator: pulumi.String("OR"),
+//					},
+//					&zpa.PolicyAccessRedirectionRuleConditionArgs{
+//						Operands: zpa.PolicyAccessRedirectionRuleConditionOperandArray{
+//							&zpa.PolicyAccessRedirectionRuleConditionOperandArgs{
+//								ObjectType: pulumi.String("COUNTRY_CODE"),
+//								Lhs:        pulumi.String("US"),
+//								Rhs:        pulumi.String("true"),
+//							},
+//						},
+//						Operator: pulumi.String("OR"),
+//					},
+//				},
+//				ServiceEdgeGroups: zpa.PolicyAccessRedirectionRuleServiceEdgeGroupArray{
+//					&zpa.PolicyAccessRedirectionRuleServiceEdgeGroupArgs{
+//						Ids: pulumi.StringArray{
+//							pulumi.String(thisGetServiceEdgeGroup.Id),
+//						},
+//					},
+//				},
+//				Name:     pulumi.String("Example"),
+//				Action:   pulumi.String("REDIRECT_PREFERRED"),
+//				Operator: pulumi.String("AND"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## LHS and RHS Values
+//
+// | Object Type | LHS | RHS |
+// |----------|-----------|----------|
+// | CLIENT_TYPE | “"id"“ | “zpnClientTypeMachineTunnel“, “zpnClientTypeEdgeConnector“, “zpnClientTypeZapp“, “zpnClientTypeZappPartner“, “zpnClientTypeBranchConnector“ |
+// | IDP | “"id"“ | “identityProviderId“ |
+// | SAML | “samlAttributeId“ | “attributeValueToMatch“ |
+// | SCIM | “scimAttributeId“ (also set `idpId`) | “attributeValueToMatch“ |
+// | SCIM_GROUP | “idpId“ | “scimGroupId“ |
+// | [COUNTRY_CODE](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) | [2 Letter ISO3166 Alpha2](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) | “"true"“ |
+//
 // ## Import
 //
 // Zscaler offers a dedicated tool called Zscaler-Terraformer to allow the automated import of ZPA configurations into Terraform-compliant HashiCorp Configuration Language.
 // Visit
 //
-// Policy Access Isolation Rule can be imported by using `<POLICY REDIRECTION RULE ID>` as the import ID.
+// Policy redirection rule can be imported by using `<POLICY REDIRECTION RULE ID>` as the import ID.
 //
 // For example:
 //
@@ -88,9 +290,11 @@ type PolicyAccessRedirectionRule struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolOutput `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrOutput `pulumi:"description"`
-	LssDefaultRule pulumi.BoolPtrOutput   `pulumi:"lssDefaultRule"`
-	MicrotenantId  pulumi.StringOutput    `pulumi:"microtenantId"`
+	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrOutput `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          pulumi.BoolPtrOutput `pulumi:"lssDefaultRule"`
+	MicrotenantId                           pulumi.StringOutput  `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              pulumi.StringOutput    `pulumi:"name"`
 	Operator          pulumi.StringOutput    `pulumi:"operator"`
@@ -151,9 +355,11 @@ type policyAccessRedirectionRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              *string `pulumi:"name"`
 	Operator          *string `pulumi:"operator"`
@@ -185,9 +391,11 @@ type PolicyAccessRedirectionRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy.
 	Name              pulumi.StringPtrInput
 	Operator          pulumi.StringPtrInput
@@ -210,6 +418,12 @@ func (PolicyAccessRedirectionRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessRedirectionRuleState)(nil)).Elem()
 }
 
+// PolicyAccessRedirectionRuleExists checks whether an existing PolicyAccessRedirectionRule resource with the given ID exists.
+func PolicyAccessRedirectionRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessRedirectionRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessRedirectionRule:PolicyAccessRedirectionRule", id, state, "", opts...)
+}
+
 type policyAccessRedirectionRuleArgs struct {
 	// This is for providing the rule action.
 	Action *string `pulumi:"action"`
@@ -223,9 +437,11 @@ type policyAccessRedirectionRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              *string `pulumi:"name"`
 	Operator          *string `pulumi:"operator"`
@@ -258,9 +474,11 @@ type PolicyAccessRedirectionRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy.
 	Name              pulumi.StringPtrInput
 	Operator          pulumi.StringPtrInput
@@ -400,6 +618,13 @@ func (o PolicyAccessRedirectionRuleOutput) DefaultRule() pulumi.BoolOutput {
 // This is the description of the access policy.
 func (o PolicyAccessRedirectionRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyAccessRedirectionRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// This is for enabling device posture failure notification.
+func (o PolicyAccessRedirectionRuleOutput) DevicePostureFailureNotificationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyAccessRedirectionRule) pulumi.BoolPtrOutput {
+		return v.DevicePostureFailureNotificationEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 func (o PolicyAccessRedirectionRuleOutput) LssDefaultRule() pulumi.BoolPtrOutput {

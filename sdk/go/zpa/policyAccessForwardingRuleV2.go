@@ -84,12 +84,8 @@ import (
 //			}
 //			// Create Policy Access Rule V2
 //			_, err = zpa.NewPolicyAccessForwardingRuleV2(ctx, "this", &zpa.PolicyAccessForwardingRuleV2Args{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("BYPASS"),
 //				Conditions: zpa.PolicyAccessForwardingRuleV2ConditionArray{
 //					&zpa.PolicyAccessForwardingRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessForwardingRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessForwardingRuleV2ConditionOperandArgs{
 //								ObjectType: pulumi.String("APP_GROUP"),
@@ -98,12 +94,11 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessForwardingRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessForwardingRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessForwardingRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyAccessForwardingRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessForwardingRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@acme.com"),
@@ -114,9 +109,9 @@ import (
 //										Lhs: pulumi.String(groupUser.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyAccessForwardingRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyAccessForwardingRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessForwardingRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -127,14 +122,14 @@ import (
 //										Lhs: pulumi.String(this.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessForwardingRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessForwardingRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessForwardingRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("PLATFORM"),
 //								EntryValues: zpa.PolicyAccessForwardingRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessForwardingRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("true"),
@@ -145,10 +140,15 @@ import (
 //										Lhs: pulumi.String("android"),
 //									},
 //								},
+//								ObjectType: pulumi.String("PLATFORM"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("BYPASS"),
 //			})
 //			if err != nil {
 //				return err
@@ -166,9 +166,14 @@ import (
 // | APP  |   |  | “applicationSegmentId“ |
 // | APP_GROUP  |   |  | “segmentGroupId“|
 // | CLIENT_TYPE  |   |  |  “zpnClientTypeZappl“, “zpnClientTypeExporter“, “zpnClientTypeBrowserIsolation“, “zpnClientTypeIpAnchoring“, “zpnClientTypeEdgeConnector“, “zpnClientTypeBranchConnector“,  “zpnClientTypeZappPartner“, “zpnClientTypeZapp“  |
+// | BRANCH_CONNECTOR_GROUP  |   |  | “branchConnectorGroupId“ |
+// | EDGE_CONNECTOR_GROUP  |   |  | “edgeConnectorGroupId“ |
+// | IDP  |   |  | “identityProviderId“ |
+// | MACHINE_GRP  |   |  | “machineGroupId“ |
+// | TRUSTED_NETWORK | “networkId“  | “"true"“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ / “"false"“ |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 //
@@ -256,6 +261,12 @@ type PolicyAccessForwardingRuleV2State struct {
 
 func (PolicyAccessForwardingRuleV2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessForwardingRuleV2State)(nil)).Elem()
+}
+
+// PolicyAccessForwardingRuleV2Exists checks whether an existing PolicyAccessForwardingRuleV2 resource with the given ID exists.
+func PolicyAccessForwardingRuleV2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessForwardingRuleV2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessForwardingRuleV2:PolicyAccessForwardingRuleV2", id, state, "", opts...)
 }
 
 type policyAccessForwardingRuleV2Args struct {

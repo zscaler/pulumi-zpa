@@ -63,12 +63,8 @@ type GetRiskScoreValuesResult struct {
 }
 
 func GetRiskScoreValuesOutput(ctx *pulumi.Context, args GetRiskScoreValuesOutputArgs, opts ...pulumi.InvokeOption) GetRiskScoreValuesResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetRiskScoreValuesResultOutput, error) {
-			args := v.(GetRiskScoreValuesArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getRiskScoreValues:getRiskScoreValues", args, GetRiskScoreValuesResultOutput{}, options).(GetRiskScoreValuesResultOutput), nil
-		}).(GetRiskScoreValuesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getRiskScoreValues:getRiskScoreValues", args, GetRiskScoreValuesResultOutput{}, options).(GetRiskScoreValuesResultOutput)
 }
 
 // A collection of arguments for invoking getRiskScoreValues.

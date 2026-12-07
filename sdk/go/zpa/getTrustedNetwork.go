@@ -108,12 +108,8 @@ type GetTrustedNetworkResult struct {
 }
 
 func GetTrustedNetworkOutput(ctx *pulumi.Context, args GetTrustedNetworkOutputArgs, opts ...pulumi.InvokeOption) GetTrustedNetworkResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetTrustedNetworkResultOutput, error) {
-			args := v.(GetTrustedNetworkArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getTrustedNetwork:getTrustedNetwork", args, GetTrustedNetworkResultOutput{}, options).(GetTrustedNetworkResultOutput), nil
-		}).(GetTrustedNetworkResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getTrustedNetwork:getTrustedNetwork", args, GetTrustedNetworkResultOutput{}, options).(GetTrustedNetworkResultOutput)
 }
 
 // A collection of arguments for invoking getTrustedNetwork.

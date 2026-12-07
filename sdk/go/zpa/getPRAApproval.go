@@ -14,6 +14,35 @@ import (
 // Use the **zpa_pra_approval_controller** data source to get information about a privileged remote access approval created in the Zscaler Private Access cloud.
 //
 // **NOTE:** To ensure consistent search results across data sources, please avoid using multiple spaces or special characters in your search queries.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// ZPA PRA Portal Data Source
+//			_, err := zpa.GetPRAApproval(ctx, &zpa.LookupPRAApprovalArgs{
+//				EmailIds: []string{
+//					"jdoe@example.com",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupPRAApproval(ctx *pulumi.Context, args *LookupPRAApprovalArgs, opts ...pulumi.InvokeOption) (*LookupPRAApprovalResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupPRAApprovalResult
@@ -52,12 +81,8 @@ type LookupPRAApprovalResult struct {
 }
 
 func LookupPRAApprovalOutput(ctx *pulumi.Context, args LookupPRAApprovalOutputArgs, opts ...pulumi.InvokeOption) LookupPRAApprovalResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupPRAApprovalResultOutput, error) {
-			args := v.(LookupPRAApprovalArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getPRAApproval:getPRAApproval", args, LookupPRAApprovalResultOutput{}, options).(LookupPRAApprovalResultOutput), nil
-		}).(LookupPRAApprovalResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPRAApproval:getPRAApproval", args, LookupPRAApprovalResultOutput{}, options).(LookupPRAApprovalResultOutput)
 }
 
 // A collection of arguments for invoking getPRAApproval.

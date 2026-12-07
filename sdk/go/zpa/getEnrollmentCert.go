@@ -65,6 +65,32 @@ import (
 //	}
 //
 // ```
+//
+// ### Lookup by ID
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := zpa.GetEnrollmentCert(ctx, &zpa.GetEnrollmentCertArgs{
+//				Id: pulumi.StringRef("6573"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func GetEnrollmentCert(ctx *pulumi.Context, args *GetEnrollmentCertArgs, opts ...pulumi.InvokeOption) (*GetEnrollmentCertResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetEnrollmentCertResult
@@ -110,12 +136,8 @@ type GetEnrollmentCertResult struct {
 }
 
 func GetEnrollmentCertOutput(ctx *pulumi.Context, args GetEnrollmentCertOutputArgs, opts ...pulumi.InvokeOption) GetEnrollmentCertResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetEnrollmentCertResultOutput, error) {
-			args := v.(GetEnrollmentCertArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getEnrollmentCert:getEnrollmentCert", args, GetEnrollmentCertResultOutput{}, options).(GetEnrollmentCertResultOutput), nil
-		}).(GetEnrollmentCertResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getEnrollmentCert:getEnrollmentCert", args, GetEnrollmentCertResultOutput{}, options).(GetEnrollmentCertResultOutput)
 }
 
 // A collection of arguments for invoking getEnrollmentCert.

@@ -169,6 +169,12 @@ func (BrowserCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*browserCertificateState)(nil)).Elem()
 }
 
+// BrowserCertificateExists checks whether an existing BrowserCertificate resource with the given ID exists.
+func BrowserCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BrowserCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/browserCertificate:BrowserCertificate", id, state, "", opts...)
+}
+
 type browserCertificateArgs struct {
 	// The description of the certificate
 	CertBlob *string `pulumi:"certBlob"`

@@ -23,7 +23,7 @@ type ApplicationSegmentBrowserAccessClientlessApp struct {
 	ApplicationProtocol string `pulumi:"applicationProtocol"`
 	// ID of the BA certificate.
 	CertificateId *string `pulumi:"certificateId"`
-	// ID of the BA certificate.
+	// The CNAME ZPA generates for the BA app.
 	Cname       *string `pulumi:"cname"`
 	Description *string `pulumi:"description"`
 	// Domain name or IP address of the BA app.
@@ -31,9 +31,15 @@ type ApplicationSegmentBrowserAccessClientlessApp struct {
 	Enabled *bool   `pulumi:"enabled"`
 	// The external domain name prefix of the Browser Access application that is used for Zscaler-managed certificates when creating a privileged portal.
 	ExtDomain *string `pulumi:"extDomain"`
+	// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtDomainName *string `pulumi:"extDomainName"`
+	// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtId *string `pulumi:"extId"`
 	// The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
-	ExtLabel      *string `pulumi:"extLabel"`
-	Id            *string `pulumi:"id"`
+	ExtLabel *string `pulumi:"extLabel"`
+	Id       *string `pulumi:"id"`
+	// The local domain of the Browser Access application.
+	LocalDomain   *string `pulumi:"localDomain"`
 	MicrotenantId *string `pulumi:"microtenantId"`
 	Name          string  `pulumi:"name"`
 	// Indicates whether Use Untrusted Certificates is enabled or disabled for a BA app.
@@ -61,7 +67,7 @@ type ApplicationSegmentBrowserAccessClientlessAppArgs struct {
 	ApplicationProtocol pulumi.StringInput `pulumi:"applicationProtocol"`
 	// ID of the BA certificate.
 	CertificateId pulumi.StringPtrInput `pulumi:"certificateId"`
-	// ID of the BA certificate.
+	// The CNAME ZPA generates for the BA app.
 	Cname       pulumi.StringPtrInput `pulumi:"cname"`
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// Domain name or IP address of the BA app.
@@ -69,9 +75,15 @@ type ApplicationSegmentBrowserAccessClientlessAppArgs struct {
 	Enabled pulumi.BoolPtrInput   `pulumi:"enabled"`
 	// The external domain name prefix of the Browser Access application that is used for Zscaler-managed certificates when creating a privileged portal.
 	ExtDomain pulumi.StringPtrInput `pulumi:"extDomain"`
+	// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtDomainName pulumi.StringPtrInput `pulumi:"extDomainName"`
+	// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtId pulumi.StringPtrInput `pulumi:"extId"`
 	// The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
-	ExtLabel      pulumi.StringPtrInput `pulumi:"extLabel"`
-	Id            pulumi.StringPtrInput `pulumi:"id"`
+	ExtLabel pulumi.StringPtrInput `pulumi:"extLabel"`
+	Id       pulumi.StringPtrInput `pulumi:"id"`
+	// The local domain of the Browser Access application.
+	LocalDomain   pulumi.StringPtrInput `pulumi:"localDomain"`
 	MicrotenantId pulumi.StringPtrInput `pulumi:"microtenantId"`
 	Name          pulumi.StringInput    `pulumi:"name"`
 	// Indicates whether Use Untrusted Certificates is enabled or disabled for a BA app.
@@ -153,7 +165,7 @@ func (o ApplicationSegmentBrowserAccessClientlessAppOutput) CertificateId() pulu
 	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.CertificateId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the BA certificate.
+// The CNAME ZPA generates for the BA app.
 func (o ApplicationSegmentBrowserAccessClientlessAppOutput) Cname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.Cname }).(pulumi.StringPtrOutput)
 }
@@ -176,6 +188,16 @@ func (o ApplicationSegmentBrowserAccessClientlessAppOutput) ExtDomain() pulumi.S
 	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.ExtDomain }).(pulumi.StringPtrOutput)
 }
 
+// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+func (o ApplicationSegmentBrowserAccessClientlessAppOutput) ExtDomainName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.ExtDomainName }).(pulumi.StringPtrOutput)
+}
+
+// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+func (o ApplicationSegmentBrowserAccessClientlessAppOutput) ExtId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.ExtId }).(pulumi.StringPtrOutput)
+}
+
 // The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
 func (o ApplicationSegmentBrowserAccessClientlessAppOutput) ExtLabel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.ExtLabel }).(pulumi.StringPtrOutput)
@@ -183,6 +205,11 @@ func (o ApplicationSegmentBrowserAccessClientlessAppOutput) ExtLabel() pulumi.St
 
 func (o ApplicationSegmentBrowserAccessClientlessAppOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The local domain of the Browser Access application.
+func (o ApplicationSegmentBrowserAccessClientlessAppOutput) LocalDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApplicationSegmentBrowserAccessClientlessApp) *string { return v.LocalDomain }).(pulumi.StringPtrOutput)
 }
 
 func (o ApplicationSegmentBrowserAccessClientlessAppOutput) MicrotenantId() pulumi.StringPtrOutput {
@@ -703,16 +730,17 @@ func (o ApplicationSegmentInspectionCommonAppsDtoArrayOutput) Index(i pulumi.Int
 }
 
 type ApplicationSegmentInspectionCommonAppsDtoAppsConfig struct {
-	AppId               *string  `pulumi:"appId"`
-	AppTypes            []string `pulumi:"appTypes"`
-	ApplicationPort     *string  `pulumi:"applicationPort"`
-	ApplicationProtocol *string  `pulumi:"applicationProtocol"`
-	CertificateId       *string  `pulumi:"certificateId"`
-	Description         *string  `pulumi:"description"`
-	Domain              *string  `pulumi:"domain"`
-	InspectAppId        *string  `pulumi:"inspectAppId"`
-	Name                *string  `pulumi:"name"`
-	TrustUntrustedCert  *bool    `pulumi:"trustUntrustedCert"`
+	AppId           *string  `pulumi:"appId"`
+	AppTypes        []string `pulumi:"appTypes"`
+	ApplicationPort *string  `pulumi:"applicationPort"`
+	// Protocol for the inspection application. Supported values: HTTP, HTTPS. Required by the API on every write. When autoAppProtectEnabled is true the API manages the protocol itself and reports DYNAMIC; the provider keeps the configured value in state so the configuration does not drift.
+	ApplicationProtocol *string `pulumi:"applicationProtocol"`
+	CertificateId       *string `pulumi:"certificateId"`
+	Domain              *string `pulumi:"domain"`
+	InspectAppId        *string `pulumi:"inspectAppId"`
+	Name                *string `pulumi:"name"`
+	// Enables Use Untrusted Certificates for the inspection application, allowing inspection of applications that present self-signed or otherwise untrusted certificates. Equivalent to the Admin Portal's "Use Untrusted Certificates" option.
+	TrustUntrustedCert *bool `pulumi:"trustUntrustedCert"`
 }
 
 // ApplicationSegmentInspectionCommonAppsDtoAppsConfigInput is an input type that accepts ApplicationSegmentInspectionCommonAppsDtoAppsConfigArgs and ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput values.
@@ -727,16 +755,17 @@ type ApplicationSegmentInspectionCommonAppsDtoAppsConfigInput interface {
 }
 
 type ApplicationSegmentInspectionCommonAppsDtoAppsConfigArgs struct {
-	AppId               pulumi.StringPtrInput   `pulumi:"appId"`
-	AppTypes            pulumi.StringArrayInput `pulumi:"appTypes"`
-	ApplicationPort     pulumi.StringPtrInput   `pulumi:"applicationPort"`
-	ApplicationProtocol pulumi.StringPtrInput   `pulumi:"applicationProtocol"`
-	CertificateId       pulumi.StringPtrInput   `pulumi:"certificateId"`
-	Description         pulumi.StringPtrInput   `pulumi:"description"`
-	Domain              pulumi.StringPtrInput   `pulumi:"domain"`
-	InspectAppId        pulumi.StringPtrInput   `pulumi:"inspectAppId"`
-	Name                pulumi.StringPtrInput   `pulumi:"name"`
-	TrustUntrustedCert  pulumi.BoolPtrInput     `pulumi:"trustUntrustedCert"`
+	AppId           pulumi.StringPtrInput   `pulumi:"appId"`
+	AppTypes        pulumi.StringArrayInput `pulumi:"appTypes"`
+	ApplicationPort pulumi.StringPtrInput   `pulumi:"applicationPort"`
+	// Protocol for the inspection application. Supported values: HTTP, HTTPS. Required by the API on every write. When autoAppProtectEnabled is true the API manages the protocol itself and reports DYNAMIC; the provider keeps the configured value in state so the configuration does not drift.
+	ApplicationProtocol pulumi.StringPtrInput `pulumi:"applicationProtocol"`
+	CertificateId       pulumi.StringPtrInput `pulumi:"certificateId"`
+	Domain              pulumi.StringPtrInput `pulumi:"domain"`
+	InspectAppId        pulumi.StringPtrInput `pulumi:"inspectAppId"`
+	Name                pulumi.StringPtrInput `pulumi:"name"`
+	// Enables Use Untrusted Certificates for the inspection application, allowing inspection of applications that present self-signed or otherwise untrusted certificates. Equivalent to the Admin Portal's "Use Untrusted Certificates" option.
+	TrustUntrustedCert pulumi.BoolPtrInput `pulumi:"trustUntrustedCert"`
 }
 
 func (ApplicationSegmentInspectionCommonAppsDtoAppsConfigArgs) ElementType() reflect.Type {
@@ -802,16 +831,13 @@ func (o ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput) ApplicationPo
 	return o.ApplyT(func(v ApplicationSegmentInspectionCommonAppsDtoAppsConfig) *string { return v.ApplicationPort }).(pulumi.StringPtrOutput)
 }
 
+// Protocol for the inspection application. Supported values: HTTP, HTTPS. Required by the API on every write. When autoAppProtectEnabled is true the API manages the protocol itself and reports DYNAMIC; the provider keeps the configured value in state so the configuration does not drift.
 func (o ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput) ApplicationProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationSegmentInspectionCommonAppsDtoAppsConfig) *string { return v.ApplicationProtocol }).(pulumi.StringPtrOutput)
 }
 
 func (o ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput) CertificateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationSegmentInspectionCommonAppsDtoAppsConfig) *string { return v.CertificateId }).(pulumi.StringPtrOutput)
-}
-
-func (o ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ApplicationSegmentInspectionCommonAppsDtoAppsConfig) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
 func (o ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput) Domain() pulumi.StringPtrOutput {
@@ -826,6 +852,7 @@ func (o ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput) Name() pulumi
 	return o.ApplyT(func(v ApplicationSegmentInspectionCommonAppsDtoAppsConfig) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// Enables Use Untrusted Certificates for the inspection application, allowing inspection of applications that present self-signed or otherwise untrusted certificates. Equivalent to the Admin Portal's "Use Untrusted Certificates" option.
 func (o ApplicationSegmentInspectionCommonAppsDtoAppsConfigOutput) TrustUntrustedCert() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ApplicationSegmentInspectionCommonAppsDtoAppsConfig) *bool { return v.TrustUntrustedCert }).(pulumi.BoolPtrOutput)
 }
@@ -1858,6 +1885,112 @@ func (o ApplicationSegmentServerGroupArrayOutput) Index(i pulumi.IntInput) Appli
 	}).(ApplicationSegmentServerGroupOutput)
 }
 
+type ApplicationSegmentTag struct {
+	// ID of the tag key
+	TagKeyId string `pulumi:"tagKeyId"`
+	// ID of the tag value
+	TagValueId string `pulumi:"tagValueId"`
+}
+
+// ApplicationSegmentTagInput is an input type that accepts ApplicationSegmentTagArgs and ApplicationSegmentTagOutput values.
+// You can construct a concrete instance of `ApplicationSegmentTagInput` via:
+//
+//	ApplicationSegmentTagArgs{...}
+type ApplicationSegmentTagInput interface {
+	pulumi.Input
+
+	ToApplicationSegmentTagOutput() ApplicationSegmentTagOutput
+	ToApplicationSegmentTagOutputWithContext(context.Context) ApplicationSegmentTagOutput
+}
+
+type ApplicationSegmentTagArgs struct {
+	// ID of the tag key
+	TagKeyId pulumi.StringInput `pulumi:"tagKeyId"`
+	// ID of the tag value
+	TagValueId pulumi.StringInput `pulumi:"tagValueId"`
+}
+
+func (ApplicationSegmentTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApplicationSegmentTag)(nil)).Elem()
+}
+
+func (i ApplicationSegmentTagArgs) ToApplicationSegmentTagOutput() ApplicationSegmentTagOutput {
+	return i.ToApplicationSegmentTagOutputWithContext(context.Background())
+}
+
+func (i ApplicationSegmentTagArgs) ToApplicationSegmentTagOutputWithContext(ctx context.Context) ApplicationSegmentTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApplicationSegmentTagOutput)
+}
+
+// ApplicationSegmentTagArrayInput is an input type that accepts ApplicationSegmentTagArray and ApplicationSegmentTagArrayOutput values.
+// You can construct a concrete instance of `ApplicationSegmentTagArrayInput` via:
+//
+//	ApplicationSegmentTagArray{ ApplicationSegmentTagArgs{...} }
+type ApplicationSegmentTagArrayInput interface {
+	pulumi.Input
+
+	ToApplicationSegmentTagArrayOutput() ApplicationSegmentTagArrayOutput
+	ToApplicationSegmentTagArrayOutputWithContext(context.Context) ApplicationSegmentTagArrayOutput
+}
+
+type ApplicationSegmentTagArray []ApplicationSegmentTagInput
+
+func (ApplicationSegmentTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ApplicationSegmentTag)(nil)).Elem()
+}
+
+func (i ApplicationSegmentTagArray) ToApplicationSegmentTagArrayOutput() ApplicationSegmentTagArrayOutput {
+	return i.ToApplicationSegmentTagArrayOutputWithContext(context.Background())
+}
+
+func (i ApplicationSegmentTagArray) ToApplicationSegmentTagArrayOutputWithContext(ctx context.Context) ApplicationSegmentTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApplicationSegmentTagArrayOutput)
+}
+
+type ApplicationSegmentTagOutput struct{ *pulumi.OutputState }
+
+func (ApplicationSegmentTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApplicationSegmentTag)(nil)).Elem()
+}
+
+func (o ApplicationSegmentTagOutput) ToApplicationSegmentTagOutput() ApplicationSegmentTagOutput {
+	return o
+}
+
+func (o ApplicationSegmentTagOutput) ToApplicationSegmentTagOutputWithContext(ctx context.Context) ApplicationSegmentTagOutput {
+	return o
+}
+
+// ID of the tag key
+func (o ApplicationSegmentTagOutput) TagKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v ApplicationSegmentTag) string { return v.TagKeyId }).(pulumi.StringOutput)
+}
+
+// ID of the tag value
+func (o ApplicationSegmentTagOutput) TagValueId() pulumi.StringOutput {
+	return o.ApplyT(func(v ApplicationSegmentTag) string { return v.TagValueId }).(pulumi.StringOutput)
+}
+
+type ApplicationSegmentTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ApplicationSegmentTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ApplicationSegmentTag)(nil)).Elem()
+}
+
+func (o ApplicationSegmentTagArrayOutput) ToApplicationSegmentTagArrayOutput() ApplicationSegmentTagArrayOutput {
+	return o
+}
+
+func (o ApplicationSegmentTagArrayOutput) ToApplicationSegmentTagArrayOutputWithContext(ctx context.Context) ApplicationSegmentTagArrayOutput {
+	return o
+}
+
+func (o ApplicationSegmentTagArrayOutput) Index(i pulumi.IntInput) ApplicationSegmentTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ApplicationSegmentTag {
+		return vs[0].([]ApplicationSegmentTag)[vs[1].(int)]
+	}).(ApplicationSegmentTagOutput)
+}
+
 type ApplicationSegmentTcpPortRange struct {
 	From *string `pulumi:"from"`
 	To   *string `pulumi:"to"`
@@ -2286,7 +2419,7 @@ type BrowserAccessClientlessApp struct {
 	ApplicationProtocol string `pulumi:"applicationProtocol"`
 	// ID of the BA certificate.
 	CertificateId *string `pulumi:"certificateId"`
-	// ID of the BA certificate.
+	// The CNAME ZPA generates for the BA app.
 	Cname       *string `pulumi:"cname"`
 	Description *string `pulumi:"description"`
 	// Domain name or IP address of the BA app.
@@ -2294,9 +2427,15 @@ type BrowserAccessClientlessApp struct {
 	Enabled *bool   `pulumi:"enabled"`
 	// The external domain name prefix of the Browser Access application that is used for Zscaler-managed certificates when creating a privileged portal.
 	ExtDomain *string `pulumi:"extDomain"`
+	// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtDomainName *string `pulumi:"extDomainName"`
+	// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtId *string `pulumi:"extId"`
 	// The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
-	ExtLabel      *string `pulumi:"extLabel"`
-	Id            *string `pulumi:"id"`
+	ExtLabel *string `pulumi:"extLabel"`
+	Id       *string `pulumi:"id"`
+	// The local domain of the Browser Access application.
+	LocalDomain   *string `pulumi:"localDomain"`
 	MicrotenantId *string `pulumi:"microtenantId"`
 	Name          string  `pulumi:"name"`
 	// Indicates whether Use Untrusted Certificates is enabled or disabled for a BA app.
@@ -2324,7 +2463,7 @@ type BrowserAccessClientlessAppArgs struct {
 	ApplicationProtocol pulumi.StringInput `pulumi:"applicationProtocol"`
 	// ID of the BA certificate.
 	CertificateId pulumi.StringPtrInput `pulumi:"certificateId"`
-	// ID of the BA certificate.
+	// The CNAME ZPA generates for the BA app.
 	Cname       pulumi.StringPtrInput `pulumi:"cname"`
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// Domain name or IP address of the BA app.
@@ -2332,9 +2471,15 @@ type BrowserAccessClientlessAppArgs struct {
 	Enabled pulumi.BoolPtrInput   `pulumi:"enabled"`
 	// The external domain name prefix of the Browser Access application that is used for Zscaler-managed certificates when creating a privileged portal.
 	ExtDomain pulumi.StringPtrInput `pulumi:"extDomain"`
+	// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtDomainName pulumi.StringPtrInput `pulumi:"extDomainName"`
+	// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtId pulumi.StringPtrInput `pulumi:"extId"`
 	// The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
-	ExtLabel      pulumi.StringPtrInput `pulumi:"extLabel"`
-	Id            pulumi.StringPtrInput `pulumi:"id"`
+	ExtLabel pulumi.StringPtrInput `pulumi:"extLabel"`
+	Id       pulumi.StringPtrInput `pulumi:"id"`
+	// The local domain of the Browser Access application.
+	LocalDomain   pulumi.StringPtrInput `pulumi:"localDomain"`
 	MicrotenantId pulumi.StringPtrInput `pulumi:"microtenantId"`
 	Name          pulumi.StringInput    `pulumi:"name"`
 	// Indicates whether Use Untrusted Certificates is enabled or disabled for a BA app.
@@ -2416,7 +2561,7 @@ func (o BrowserAccessClientlessAppOutput) CertificateId() pulumi.StringPtrOutput
 	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.CertificateId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the BA certificate.
+// The CNAME ZPA generates for the BA app.
 func (o BrowserAccessClientlessAppOutput) Cname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.Cname }).(pulumi.StringPtrOutput)
 }
@@ -2439,6 +2584,16 @@ func (o BrowserAccessClientlessAppOutput) ExtDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.ExtDomain }).(pulumi.StringPtrOutput)
 }
 
+// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+func (o BrowserAccessClientlessAppOutput) ExtDomainName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.ExtDomainName }).(pulumi.StringPtrOutput)
+}
+
+// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+func (o BrowserAccessClientlessAppOutput) ExtId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.ExtId }).(pulumi.StringPtrOutput)
+}
+
 // The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
 func (o BrowserAccessClientlessAppOutput) ExtLabel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.ExtLabel }).(pulumi.StringPtrOutput)
@@ -2446,6 +2601,11 @@ func (o BrowserAccessClientlessAppOutput) ExtLabel() pulumi.StringPtrOutput {
 
 func (o BrowserAccessClientlessAppOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The local domain of the Browser Access application.
+func (o BrowserAccessClientlessAppOutput) LocalDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BrowserAccessClientlessApp) *string { return v.LocalDomain }).(pulumi.StringPtrOutput)
 }
 
 func (o BrowserAccessClientlessAppOutput) MicrotenantId() pulumi.StringPtrOutput {
@@ -5287,10 +5447,12 @@ type LSSConfigControllerPolicyRuleResource struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    *string `pulumi:"description"`
-	Id             *string `pulumi:"id"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	Id                                      *string `pulumi:"id"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              string  `pulumi:"name"`
 	Operator          *string `pulumi:"operator"`
@@ -5331,10 +5493,12 @@ type LSSConfigControllerPolicyRuleResourceArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrInput `pulumi:"description"`
-	Id             pulumi.StringPtrInput `pulumi:"id"`
-	LssDefaultRule pulumi.BoolPtrInput   `pulumi:"lssDefaultRule"`
-	MicrotenantId  pulumi.StringPtrInput `pulumi:"microtenantId"`
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput   `pulumi:"devicePostureFailureNotificationEnabled"`
+	Id                                      pulumi.StringPtrInput `pulumi:"id"`
+	LssDefaultRule                          pulumi.BoolPtrInput   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           pulumi.StringPtrInput `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              pulumi.StringInput    `pulumi:"name"`
 	Operator          pulumi.StringPtrInput `pulumi:"operator"`
@@ -5462,6 +5626,11 @@ func (o LSSConfigControllerPolicyRuleResourceOutput) DefaultRule() pulumi.BoolPt
 // This is the description of the access policy.
 func (o LSSConfigControllerPolicyRuleResourceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LSSConfigControllerPolicyRuleResource) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// This is for enabling device posture failure notification.
+func (o LSSConfigControllerPolicyRuleResourceOutput) DevicePostureFailureNotificationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LSSConfigControllerPolicyRuleResource) *bool { return v.DevicePostureFailureNotificationEnabled }).(pulumi.BoolPtrOutput)
 }
 
 func (o LSSConfigControllerPolicyRuleResourceOutput) Id() pulumi.StringPtrOutput {
@@ -5617,6 +5786,16 @@ func (o LSSConfigControllerPolicyRuleResourcePtrOutput) Description() pulumi.Str
 		}
 		return v.Description
 	}).(pulumi.StringPtrOutput)
+}
+
+// This is for enabling device posture failure notification.
+func (o LSSConfigControllerPolicyRuleResourcePtrOutput) DevicePostureFailureNotificationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LSSConfigControllerPolicyRuleResource) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureFailureNotificationEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 func (o LSSConfigControllerPolicyRuleResourcePtrOutput) Id() pulumi.StringPtrOutput {
@@ -6947,6 +7126,8 @@ type PolicyAccessCapabilitiesRulePrivilegedCapabilities struct {
 	ClipboardCopy *bool `pulumi:"clipboardCopy"`
 	// Indicates the PRA Clipboard Paste function
 	ClipboardPaste *bool `pulumi:"clipboardPaste"`
+	// Select Control to allow sharing and user control of live privileged sessions
+	ControlSession *bool `pulumi:"controlSession"`
 	// Indicates the PRA File Transfer capabilities that enables the File Download function
 	FileDownload *bool `pulumi:"fileDownload"`
 	// Indicates the PRA File Transfer capabilities that enables the File Upload function
@@ -6955,6 +7136,8 @@ type PolicyAccessCapabilitiesRulePrivilegedCapabilities struct {
 	InspectFileDownload *bool `pulumi:"inspectFileDownload"`
 	// Inspects the file via ZIA sandbox (if you have set up the ZIA cloud and the Integrations settings) and uploads the file following the inspection
 	InspectFileUpload *bool `pulumi:"inspectFileUpload"`
+	// Join Sessions is set to Disabled. Select Enable to allow users to join and view sessions that have been shared with them
+	JoinSession *bool `pulumi:"joinSession"`
 	// Indicates the PRA Monitoring Capabilities to enable the PRA Session Monitoring function
 	MonitorSession *bool `pulumi:"monitorSession"`
 	// Indicates the PRA Session Recording capabilities to enable PRA Session Recording
@@ -6979,6 +7162,8 @@ type PolicyAccessCapabilitiesRulePrivilegedCapabilitiesArgs struct {
 	ClipboardCopy pulumi.BoolPtrInput `pulumi:"clipboardCopy"`
 	// Indicates the PRA Clipboard Paste function
 	ClipboardPaste pulumi.BoolPtrInput `pulumi:"clipboardPaste"`
+	// Select Control to allow sharing and user control of live privileged sessions
+	ControlSession pulumi.BoolPtrInput `pulumi:"controlSession"`
 	// Indicates the PRA File Transfer capabilities that enables the File Download function
 	FileDownload pulumi.BoolPtrInput `pulumi:"fileDownload"`
 	// Indicates the PRA File Transfer capabilities that enables the File Upload function
@@ -6987,6 +7172,8 @@ type PolicyAccessCapabilitiesRulePrivilegedCapabilitiesArgs struct {
 	InspectFileDownload pulumi.BoolPtrInput `pulumi:"inspectFileDownload"`
 	// Inspects the file via ZIA sandbox (if you have set up the ZIA cloud and the Integrations settings) and uploads the file following the inspection
 	InspectFileUpload pulumi.BoolPtrInput `pulumi:"inspectFileUpload"`
+	// Join Sessions is set to Disabled. Select Enable to allow users to join and view sessions that have been shared with them
+	JoinSession pulumi.BoolPtrInput `pulumi:"joinSession"`
 	// Indicates the PRA Monitoring Capabilities to enable the PRA Session Monitoring function
 	MonitorSession pulumi.BoolPtrInput `pulumi:"monitorSession"`
 	// Indicates the PRA Session Recording capabilities to enable PRA Session Recording
@@ -7082,6 +7269,11 @@ func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesOutput) ClipboardPaste
 	return o.ApplyT(func(v PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool { return v.ClipboardPaste }).(pulumi.BoolPtrOutput)
 }
 
+// Select Control to allow sharing and user control of live privileged sessions
+func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesOutput) ControlSession() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool { return v.ControlSession }).(pulumi.BoolPtrOutput)
+}
+
 // Indicates the PRA File Transfer capabilities that enables the File Download function
 func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesOutput) FileDownload() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool { return v.FileDownload }).(pulumi.BoolPtrOutput)
@@ -7100,6 +7292,11 @@ func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesOutput) InspectFileDow
 // Inspects the file via ZIA sandbox (if you have set up the ZIA cloud and the Integrations settings) and uploads the file following the inspection
 func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesOutput) InspectFileUpload() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool { return v.InspectFileUpload }).(pulumi.BoolPtrOutput)
+}
+
+// Join Sessions is set to Disabled. Select Enable to allow users to join and view sessions that have been shared with them
+func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesOutput) JoinSession() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool { return v.JoinSession }).(pulumi.BoolPtrOutput)
 }
 
 // Indicates the PRA Monitoring Capabilities to enable the PRA Session Monitoring function
@@ -7161,6 +7358,16 @@ func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesPtrOutput) ClipboardPa
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Select Control to allow sharing and user control of live privileged sessions
+func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesPtrOutput) ControlSession() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ControlSession
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Indicates the PRA File Transfer capabilities that enables the File Download function
 func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesPtrOutput) FileDownload() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool {
@@ -7198,6 +7405,16 @@ func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesPtrOutput) InspectFile
 			return nil
 		}
 		return v.InspectFileUpload
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Join Sessions is set to Disabled. Select Enable to allow users to join and view sessions that have been shared with them
+func (o PolicyAccessCapabilitiesRulePrivilegedCapabilitiesPtrOutput) JoinSession() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyAccessCapabilitiesRulePrivilegedCapabilities) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.JoinSession
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -10637,7 +10854,8 @@ type PolicyAccessRuleV2Condition struct {
 	Id *string `pulumi:"id"`
 	// This signifies the various policy criteria.
 	Operands []PolicyAccessRuleV2ConditionOperand `pulumi:"operands"`
-	Operator *string                              `pulumi:"operator"`
+	// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
+	Operator *string `pulumi:"operator"`
 }
 
 // PolicyAccessRuleV2ConditionInput is an input type that accepts PolicyAccessRuleV2ConditionArgs and PolicyAccessRuleV2ConditionOutput values.
@@ -10655,7 +10873,8 @@ type PolicyAccessRuleV2ConditionArgs struct {
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// This signifies the various policy criteria.
 	Operands PolicyAccessRuleV2ConditionOperandArrayInput `pulumi:"operands"`
-	Operator pulumi.StringPtrInput                        `pulumi:"operator"`
+	// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
+	Operator pulumi.StringPtrInput `pulumi:"operator"`
 }
 
 func (PolicyAccessRuleV2ConditionArgs) ElementType() reflect.Type {
@@ -10718,6 +10937,7 @@ func (o PolicyAccessRuleV2ConditionOutput) Operands() PolicyAccessRuleV2Conditio
 	return o.ApplyT(func(v PolicyAccessRuleV2Condition) []PolicyAccessRuleV2ConditionOperand { return v.Operands }).(PolicyAccessRuleV2ConditionOperandArrayOutput)
 }
 
+// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
 func (o PolicyAccessRuleV2ConditionOutput) Operator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyAccessRuleV2Condition) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
@@ -12511,12 +12731,18 @@ func (o PolicyPortalAccessRuleConditionOperandEntryValueArrayOutput) Index(i pul
 type PolicyPortalAccessRulePrivilegedPortalCapabilities struct {
 	// Allows a User like an Admin to see all files marked Uninspected from other users in the tenant.
 	AccessUninspectedFile *bool `pulumi:"accessUninspectedFile"`
+	// Allows a User like an Admin to see all files marked Uninspected from other users in the tenant.
+	AccessUninspectedFileSandbox *bool `pulumi:"accessUninspectedFileSandbox"`
 	// Allows a User to delete files to reclaim space. Allowing deletion will prevent auditing of the file.
 	DeleteFile *bool `pulumi:"deleteFile"`
 	// Allows a User to request approvals
 	RequestApprovals *bool `pulumi:"requestApprovals"`
 	// Allows a User to review approvals
 	ReviewApprovals *bool `pulumi:"reviewApprovals"`
+	// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+	UploadInspectedSandbox *bool `pulumi:"uploadInspectedSandbox"`
+	// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+	UploadInspectedScan *bool `pulumi:"uploadInspectedScan"`
 }
 
 // PolicyPortalAccessRulePrivilegedPortalCapabilitiesInput is an input type that accepts PolicyPortalAccessRulePrivilegedPortalCapabilitiesArgs and PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput values.
@@ -12533,12 +12759,18 @@ type PolicyPortalAccessRulePrivilegedPortalCapabilitiesInput interface {
 type PolicyPortalAccessRulePrivilegedPortalCapabilitiesArgs struct {
 	// Allows a User like an Admin to see all files marked Uninspected from other users in the tenant.
 	AccessUninspectedFile pulumi.BoolPtrInput `pulumi:"accessUninspectedFile"`
+	// Allows a User like an Admin to see all files marked Uninspected from other users in the tenant.
+	AccessUninspectedFileSandbox pulumi.BoolPtrInput `pulumi:"accessUninspectedFileSandbox"`
 	// Allows a User to delete files to reclaim space. Allowing deletion will prevent auditing of the file.
 	DeleteFile pulumi.BoolPtrInput `pulumi:"deleteFile"`
 	// Allows a User to request approvals
 	RequestApprovals pulumi.BoolPtrInput `pulumi:"requestApprovals"`
 	// Allows a User to review approvals
 	ReviewApprovals pulumi.BoolPtrInput `pulumi:"reviewApprovals"`
+	// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+	UploadInspectedSandbox pulumi.BoolPtrInput `pulumi:"uploadInspectedSandbox"`
+	// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+	UploadInspectedScan pulumi.BoolPtrInput `pulumi:"uploadInspectedScan"`
 }
 
 func (PolicyPortalAccessRulePrivilegedPortalCapabilitiesArgs) ElementType() reflect.Type {
@@ -12623,6 +12855,13 @@ func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput) AccessUninspec
 	return o.ApplyT(func(v PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool { return v.AccessUninspectedFile }).(pulumi.BoolPtrOutput)
 }
 
+// Allows a User like an Admin to see all files marked Uninspected from other users in the tenant.
+func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput) AccessUninspectedFileSandbox() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool {
+		return v.AccessUninspectedFileSandbox
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Allows a User to delete files to reclaim space. Allowing deletion will prevent auditing of the file.
 func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput) DeleteFile() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool { return v.DeleteFile }).(pulumi.BoolPtrOutput)
@@ -12636,6 +12875,16 @@ func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput) RequestApprova
 // Allows a User to review approvals
 func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput) ReviewApprovals() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool { return v.ReviewApprovals }).(pulumi.BoolPtrOutput)
+}
+
+// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput) UploadInspectedSandbox() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool { return v.UploadInspectedSandbox }).(pulumi.BoolPtrOutput)
+}
+
+// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesOutput) UploadInspectedScan() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool { return v.UploadInspectedScan }).(pulumi.BoolPtrOutput)
 }
 
 type PolicyPortalAccessRulePrivilegedPortalCapabilitiesPtrOutput struct{ *pulumi.OutputState }
@@ -12672,6 +12921,16 @@ func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesPtrOutput) AccessUnins
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Allows a User like an Admin to see all files marked Uninspected from other users in the tenant.
+func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesPtrOutput) AccessUninspectedFileSandbox() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AccessUninspectedFileSandbox
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Allows a User to delete files to reclaim space. Allowing deletion will prevent auditing of the file.
 func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesPtrOutput) DeleteFile() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool {
@@ -12699,6 +12958,26 @@ func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesPtrOutput) ReviewAppro
 			return nil
 		}
 		return v.ReviewApprovals
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesPtrOutput) UploadInspectedSandbox() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UploadInspectedSandbox
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Sandbox to inspect the file via ZIA sandbox and Scan to inspect the file via ZIA Deep Inspection
+func (o PolicyPortalAccessRulePrivilegedPortalCapabilitiesPtrOutput) UploadInspectedScan() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyPortalAccessRulePrivilegedPortalCapabilities) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UploadInspectedScan
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -15439,6 +15718,10 @@ type GetApplicationSegmentBrowserAccessClientlessApp struct {
 	Enabled             bool   `pulumi:"enabled"`
 	// The external domain name prefix of the Browser Access application that is used for Zscaler-managed certificates when creating a privileged portal.
 	ExtDomain *string `pulumi:"extDomain"`
+	// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtDomainName string `pulumi:"extDomainName"`
+	// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtId string `pulumi:"extId"`
 	// The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
 	ExtLabel *string `pulumi:"extLabel"`
 	Hidden   bool    `pulumi:"hidden"`
@@ -15476,6 +15759,10 @@ type GetApplicationSegmentBrowserAccessClientlessAppArgs struct {
 	Enabled             pulumi.BoolInput   `pulumi:"enabled"`
 	// The external domain name prefix of the Browser Access application that is used for Zscaler-managed certificates when creating a privileged portal.
 	ExtDomain pulumi.StringPtrInput `pulumi:"extDomain"`
+	// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtDomainName pulumi.StringInput `pulumi:"extDomainName"`
+	// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+	ExtId pulumi.StringInput `pulumi:"extId"`
 	// The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
 	ExtLabel pulumi.StringPtrInput `pulumi:"extLabel"`
 	Hidden   pulumi.BoolInput      `pulumi:"hidden"`
@@ -15583,6 +15870,16 @@ func (o GetApplicationSegmentBrowserAccessClientlessAppOutput) Enabled() pulumi.
 // The external domain name prefix of the Browser Access application that is used for Zscaler-managed certificates when creating a privileged portal.
 func (o GetApplicationSegmentBrowserAccessClientlessAppOutput) ExtDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApplicationSegmentBrowserAccessClientlessApp) *string { return v.ExtDomain }).(pulumi.StringPtrOutput)
+}
+
+// The Zscaler domain ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+func (o GetApplicationSegmentBrowserAccessClientlessAppOutput) ExtDomainName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentBrowserAccessClientlessApp) string { return v.ExtDomainName }).(pulumi.StringOutput)
+}
+
+// The random part ZPA generates for the external URL of a Browser Access application that uses a Zscaler-managed certificate.
+func (o GetApplicationSegmentBrowserAccessClientlessAppOutput) ExtId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentBrowserAccessClientlessApp) string { return v.ExtId }).(pulumi.StringOutput)
 }
 
 // The domain prefix for the privileged portal URL. The supported string can include numbers, lower case characters, and only supports a hyphen (-).
@@ -17091,6 +17388,418 @@ func (o GetApplicationSegmentServerGroupArrayOutput) Index(i pulumi.IntInput) Ge
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationSegmentServerGroup {
 		return vs[0].([]GetApplicationSegmentServerGroup)[vs[1].(int)]
 	}).(GetApplicationSegmentServerGroupOutput)
+}
+
+type GetApplicationSegmentTag struct {
+	Namespaces []GetApplicationSegmentTagNamespace `pulumi:"namespaces"`
+	Origin     string                              `pulumi:"origin"`
+	TagKeys    []GetApplicationSegmentTagTagKey    `pulumi:"tagKeys"`
+	TagValues  []GetApplicationSegmentTagTagValue  `pulumi:"tagValues"`
+}
+
+// GetApplicationSegmentTagInput is an input type that accepts GetApplicationSegmentTagArgs and GetApplicationSegmentTagOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagInput` via:
+//
+//	GetApplicationSegmentTagArgs{...}
+type GetApplicationSegmentTagInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagOutput() GetApplicationSegmentTagOutput
+	ToGetApplicationSegmentTagOutputWithContext(context.Context) GetApplicationSegmentTagOutput
+}
+
+type GetApplicationSegmentTagArgs struct {
+	Namespaces GetApplicationSegmentTagNamespaceArrayInput `pulumi:"namespaces"`
+	Origin     pulumi.StringInput                          `pulumi:"origin"`
+	TagKeys    GetApplicationSegmentTagTagKeyArrayInput    `pulumi:"tagKeys"`
+	TagValues  GetApplicationSegmentTagTagValueArrayInput  `pulumi:"tagValues"`
+}
+
+func (GetApplicationSegmentTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTag)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagArgs) ToGetApplicationSegmentTagOutput() GetApplicationSegmentTagOutput {
+	return i.ToGetApplicationSegmentTagOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagArgs) ToGetApplicationSegmentTagOutputWithContext(ctx context.Context) GetApplicationSegmentTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagOutput)
+}
+
+// GetApplicationSegmentTagArrayInput is an input type that accepts GetApplicationSegmentTagArray and GetApplicationSegmentTagArrayOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagArrayInput` via:
+//
+//	GetApplicationSegmentTagArray{ GetApplicationSegmentTagArgs{...} }
+type GetApplicationSegmentTagArrayInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagArrayOutput() GetApplicationSegmentTagArrayOutput
+	ToGetApplicationSegmentTagArrayOutputWithContext(context.Context) GetApplicationSegmentTagArrayOutput
+}
+
+type GetApplicationSegmentTagArray []GetApplicationSegmentTagInput
+
+func (GetApplicationSegmentTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTag)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagArray) ToGetApplicationSegmentTagArrayOutput() GetApplicationSegmentTagArrayOutput {
+	return i.ToGetApplicationSegmentTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagArray) ToGetApplicationSegmentTagArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagArrayOutput)
+}
+
+type GetApplicationSegmentTagOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTag)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagOutput) ToGetApplicationSegmentTagOutput() GetApplicationSegmentTagOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagOutput) ToGetApplicationSegmentTagOutputWithContext(ctx context.Context) GetApplicationSegmentTagOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagOutput) Namespaces() GetApplicationSegmentTagNamespaceArrayOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTag) []GetApplicationSegmentTagNamespace { return v.Namespaces }).(GetApplicationSegmentTagNamespaceArrayOutput)
+}
+
+func (o GetApplicationSegmentTagOutput) Origin() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTag) string { return v.Origin }).(pulumi.StringOutput)
+}
+
+func (o GetApplicationSegmentTagOutput) TagKeys() GetApplicationSegmentTagTagKeyArrayOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTag) []GetApplicationSegmentTagTagKey { return v.TagKeys }).(GetApplicationSegmentTagTagKeyArrayOutput)
+}
+
+func (o GetApplicationSegmentTagOutput) TagValues() GetApplicationSegmentTagTagValueArrayOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTag) []GetApplicationSegmentTagTagValue { return v.TagValues }).(GetApplicationSegmentTagTagValueArrayOutput)
+}
+
+type GetApplicationSegmentTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTag)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagArrayOutput) ToGetApplicationSegmentTagArrayOutput() GetApplicationSegmentTagArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagArrayOutput) ToGetApplicationSegmentTagArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagArrayOutput) Index(i pulumi.IntInput) GetApplicationSegmentTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationSegmentTag {
+		return vs[0].([]GetApplicationSegmentTag)[vs[1].(int)]
+	}).(GetApplicationSegmentTagOutput)
+}
+
+type GetApplicationSegmentTagNamespace struct {
+	Id   string `pulumi:"id"`
+	Name string `pulumi:"name"`
+}
+
+// GetApplicationSegmentTagNamespaceInput is an input type that accepts GetApplicationSegmentTagNamespaceArgs and GetApplicationSegmentTagNamespaceOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagNamespaceInput` via:
+//
+//	GetApplicationSegmentTagNamespaceArgs{...}
+type GetApplicationSegmentTagNamespaceInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagNamespaceOutput() GetApplicationSegmentTagNamespaceOutput
+	ToGetApplicationSegmentTagNamespaceOutputWithContext(context.Context) GetApplicationSegmentTagNamespaceOutput
+}
+
+type GetApplicationSegmentTagNamespaceArgs struct {
+	Id   pulumi.StringInput `pulumi:"id"`
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetApplicationSegmentTagNamespaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTagNamespace)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagNamespaceArgs) ToGetApplicationSegmentTagNamespaceOutput() GetApplicationSegmentTagNamespaceOutput {
+	return i.ToGetApplicationSegmentTagNamespaceOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagNamespaceArgs) ToGetApplicationSegmentTagNamespaceOutputWithContext(ctx context.Context) GetApplicationSegmentTagNamespaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagNamespaceOutput)
+}
+
+// GetApplicationSegmentTagNamespaceArrayInput is an input type that accepts GetApplicationSegmentTagNamespaceArray and GetApplicationSegmentTagNamespaceArrayOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagNamespaceArrayInput` via:
+//
+//	GetApplicationSegmentTagNamespaceArray{ GetApplicationSegmentTagNamespaceArgs{...} }
+type GetApplicationSegmentTagNamespaceArrayInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagNamespaceArrayOutput() GetApplicationSegmentTagNamespaceArrayOutput
+	ToGetApplicationSegmentTagNamespaceArrayOutputWithContext(context.Context) GetApplicationSegmentTagNamespaceArrayOutput
+}
+
+type GetApplicationSegmentTagNamespaceArray []GetApplicationSegmentTagNamespaceInput
+
+func (GetApplicationSegmentTagNamespaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTagNamespace)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagNamespaceArray) ToGetApplicationSegmentTagNamespaceArrayOutput() GetApplicationSegmentTagNamespaceArrayOutput {
+	return i.ToGetApplicationSegmentTagNamespaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagNamespaceArray) ToGetApplicationSegmentTagNamespaceArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagNamespaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagNamespaceArrayOutput)
+}
+
+type GetApplicationSegmentTagNamespaceOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagNamespaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTagNamespace)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagNamespaceOutput) ToGetApplicationSegmentTagNamespaceOutput() GetApplicationSegmentTagNamespaceOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagNamespaceOutput) ToGetApplicationSegmentTagNamespaceOutputWithContext(ctx context.Context) GetApplicationSegmentTagNamespaceOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagNamespaceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTagNamespace) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetApplicationSegmentTagNamespaceOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTagNamespace) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetApplicationSegmentTagNamespaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagNamespaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTagNamespace)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagNamespaceArrayOutput) ToGetApplicationSegmentTagNamespaceArrayOutput() GetApplicationSegmentTagNamespaceArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagNamespaceArrayOutput) ToGetApplicationSegmentTagNamespaceArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagNamespaceArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagNamespaceArrayOutput) Index(i pulumi.IntInput) GetApplicationSegmentTagNamespaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationSegmentTagNamespace {
+		return vs[0].([]GetApplicationSegmentTagNamespace)[vs[1].(int)]
+	}).(GetApplicationSegmentTagNamespaceOutput)
+}
+
+type GetApplicationSegmentTagTagKey struct {
+	Id   string `pulumi:"id"`
+	Name string `pulumi:"name"`
+}
+
+// GetApplicationSegmentTagTagKeyInput is an input type that accepts GetApplicationSegmentTagTagKeyArgs and GetApplicationSegmentTagTagKeyOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagTagKeyInput` via:
+//
+//	GetApplicationSegmentTagTagKeyArgs{...}
+type GetApplicationSegmentTagTagKeyInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagTagKeyOutput() GetApplicationSegmentTagTagKeyOutput
+	ToGetApplicationSegmentTagTagKeyOutputWithContext(context.Context) GetApplicationSegmentTagTagKeyOutput
+}
+
+type GetApplicationSegmentTagTagKeyArgs struct {
+	Id   pulumi.StringInput `pulumi:"id"`
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetApplicationSegmentTagTagKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTagTagKey)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagTagKeyArgs) ToGetApplicationSegmentTagTagKeyOutput() GetApplicationSegmentTagTagKeyOutput {
+	return i.ToGetApplicationSegmentTagTagKeyOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagTagKeyArgs) ToGetApplicationSegmentTagTagKeyOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagTagKeyOutput)
+}
+
+// GetApplicationSegmentTagTagKeyArrayInput is an input type that accepts GetApplicationSegmentTagTagKeyArray and GetApplicationSegmentTagTagKeyArrayOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagTagKeyArrayInput` via:
+//
+//	GetApplicationSegmentTagTagKeyArray{ GetApplicationSegmentTagTagKeyArgs{...} }
+type GetApplicationSegmentTagTagKeyArrayInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagTagKeyArrayOutput() GetApplicationSegmentTagTagKeyArrayOutput
+	ToGetApplicationSegmentTagTagKeyArrayOutputWithContext(context.Context) GetApplicationSegmentTagTagKeyArrayOutput
+}
+
+type GetApplicationSegmentTagTagKeyArray []GetApplicationSegmentTagTagKeyInput
+
+func (GetApplicationSegmentTagTagKeyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTagTagKey)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagTagKeyArray) ToGetApplicationSegmentTagTagKeyArrayOutput() GetApplicationSegmentTagTagKeyArrayOutput {
+	return i.ToGetApplicationSegmentTagTagKeyArrayOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagTagKeyArray) ToGetApplicationSegmentTagTagKeyArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagKeyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagTagKeyArrayOutput)
+}
+
+type GetApplicationSegmentTagTagKeyOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagTagKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTagTagKey)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagTagKeyOutput) ToGetApplicationSegmentTagTagKeyOutput() GetApplicationSegmentTagTagKeyOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagKeyOutput) ToGetApplicationSegmentTagTagKeyOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagKeyOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagKeyOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTagTagKey) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetApplicationSegmentTagTagKeyOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTagTagKey) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetApplicationSegmentTagTagKeyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagTagKeyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTagTagKey)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagTagKeyArrayOutput) ToGetApplicationSegmentTagTagKeyArrayOutput() GetApplicationSegmentTagTagKeyArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagKeyArrayOutput) ToGetApplicationSegmentTagTagKeyArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagKeyArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagKeyArrayOutput) Index(i pulumi.IntInput) GetApplicationSegmentTagTagKeyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationSegmentTagTagKey {
+		return vs[0].([]GetApplicationSegmentTagTagKey)[vs[1].(int)]
+	}).(GetApplicationSegmentTagTagKeyOutput)
+}
+
+type GetApplicationSegmentTagTagValue struct {
+	Id   string `pulumi:"id"`
+	Name string `pulumi:"name"`
+}
+
+// GetApplicationSegmentTagTagValueInput is an input type that accepts GetApplicationSegmentTagTagValueArgs and GetApplicationSegmentTagTagValueOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagTagValueInput` via:
+//
+//	GetApplicationSegmentTagTagValueArgs{...}
+type GetApplicationSegmentTagTagValueInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagTagValueOutput() GetApplicationSegmentTagTagValueOutput
+	ToGetApplicationSegmentTagTagValueOutputWithContext(context.Context) GetApplicationSegmentTagTagValueOutput
+}
+
+type GetApplicationSegmentTagTagValueArgs struct {
+	Id   pulumi.StringInput `pulumi:"id"`
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetApplicationSegmentTagTagValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTagTagValue)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagTagValueArgs) ToGetApplicationSegmentTagTagValueOutput() GetApplicationSegmentTagTagValueOutput {
+	return i.ToGetApplicationSegmentTagTagValueOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagTagValueArgs) ToGetApplicationSegmentTagTagValueOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagTagValueOutput)
+}
+
+// GetApplicationSegmentTagTagValueArrayInput is an input type that accepts GetApplicationSegmentTagTagValueArray and GetApplicationSegmentTagTagValueArrayOutput values.
+// You can construct a concrete instance of `GetApplicationSegmentTagTagValueArrayInput` via:
+//
+//	GetApplicationSegmentTagTagValueArray{ GetApplicationSegmentTagTagValueArgs{...} }
+type GetApplicationSegmentTagTagValueArrayInput interface {
+	pulumi.Input
+
+	ToGetApplicationSegmentTagTagValueArrayOutput() GetApplicationSegmentTagTagValueArrayOutput
+	ToGetApplicationSegmentTagTagValueArrayOutputWithContext(context.Context) GetApplicationSegmentTagTagValueArrayOutput
+}
+
+type GetApplicationSegmentTagTagValueArray []GetApplicationSegmentTagTagValueInput
+
+func (GetApplicationSegmentTagTagValueArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTagTagValue)(nil)).Elem()
+}
+
+func (i GetApplicationSegmentTagTagValueArray) ToGetApplicationSegmentTagTagValueArrayOutput() GetApplicationSegmentTagTagValueArrayOutput {
+	return i.ToGetApplicationSegmentTagTagValueArrayOutputWithContext(context.Background())
+}
+
+func (i GetApplicationSegmentTagTagValueArray) ToGetApplicationSegmentTagTagValueArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagValueArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApplicationSegmentTagTagValueArrayOutput)
+}
+
+type GetApplicationSegmentTagTagValueOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagTagValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApplicationSegmentTagTagValue)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagTagValueOutput) ToGetApplicationSegmentTagTagValueOutput() GetApplicationSegmentTagTagValueOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagValueOutput) ToGetApplicationSegmentTagTagValueOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagValueOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagValueOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTagTagValue) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetApplicationSegmentTagTagValueOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApplicationSegmentTagTagValue) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetApplicationSegmentTagTagValueArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApplicationSegmentTagTagValueArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApplicationSegmentTagTagValue)(nil)).Elem()
+}
+
+func (o GetApplicationSegmentTagTagValueArrayOutput) ToGetApplicationSegmentTagTagValueArrayOutput() GetApplicationSegmentTagTagValueArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagValueArrayOutput) ToGetApplicationSegmentTagTagValueArrayOutputWithContext(ctx context.Context) GetApplicationSegmentTagTagValueArrayOutput {
+	return o
+}
+
+func (o GetApplicationSegmentTagTagValueArrayOutput) Index(i pulumi.IntInput) GetApplicationSegmentTagTagValueOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApplicationSegmentTagTagValue {
+		return vs[0].([]GetApplicationSegmentTagTagValue)[vs[1].(int)]
+	}).(GetApplicationSegmentTagTagValueOutput)
 }
 
 type GetApplicationSegmentTcpPortRange struct {
@@ -22863,16 +23572,17 @@ type GetMicrotenantUser struct {
 	LocalLoginDisabled bool     `pulumi:"localLoginDisabled"`
 	MicrotenantId      string   `pulumi:"microtenantId"`
 	MicrotenantName    string   `pulumi:"microtenantName"`
-	ModifiedTime       int      `pulumi:"modifiedTime"`
+	ModifiedBy         string   `pulumi:"modifiedBy"`
+	ModifiedTime       string   `pulumi:"modifiedTime"`
 	Modifiedby         int      `pulumi:"modifiedby"`
 	// - (Required) Name of the microtenant controller.
 	Name                 string `pulumi:"name"`
 	OneIdentityUser      bool   `pulumi:"oneIdentityUser"`
 	OperationType        string `pulumi:"operationType"`
 	Password             string `pulumi:"password"`
-	PhoneNumber          bool   `pulumi:"phoneNumber"`
-	PinSession           string `pulumi:"pinSession"`
-	RoleId               bool   `pulumi:"roleId"`
+	PhoneNumber          string `pulumi:"phoneNumber"`
+	PinSession           bool   `pulumi:"pinSession"`
+	RoleId               string `pulumi:"roleId"`
 	SyncVersion          string `pulumi:"syncVersion"`
 	Timezone             string `pulumi:"timezone"`
 	TmpPassword          string `pulumi:"tmpPassword"`
@@ -22913,16 +23623,17 @@ type GetMicrotenantUserArgs struct {
 	LocalLoginDisabled pulumi.BoolInput        `pulumi:"localLoginDisabled"`
 	MicrotenantId      pulumi.StringInput      `pulumi:"microtenantId"`
 	MicrotenantName    pulumi.StringInput      `pulumi:"microtenantName"`
-	ModifiedTime       pulumi.IntInput         `pulumi:"modifiedTime"`
+	ModifiedBy         pulumi.StringInput      `pulumi:"modifiedBy"`
+	ModifiedTime       pulumi.StringInput      `pulumi:"modifiedTime"`
 	Modifiedby         pulumi.IntInput         `pulumi:"modifiedby"`
 	// - (Required) Name of the microtenant controller.
 	Name                 pulumi.StringInput `pulumi:"name"`
 	OneIdentityUser      pulumi.BoolInput   `pulumi:"oneIdentityUser"`
 	OperationType        pulumi.StringInput `pulumi:"operationType"`
 	Password             pulumi.StringInput `pulumi:"password"`
-	PhoneNumber          pulumi.BoolInput   `pulumi:"phoneNumber"`
-	PinSession           pulumi.StringInput `pulumi:"pinSession"`
-	RoleId               pulumi.BoolInput   `pulumi:"roleId"`
+	PhoneNumber          pulumi.StringInput `pulumi:"phoneNumber"`
+	PinSession           pulumi.BoolInput   `pulumi:"pinSession"`
+	RoleId               pulumi.StringInput `pulumi:"roleId"`
 	SyncVersion          pulumi.StringInput `pulumi:"syncVersion"`
 	Timezone             pulumi.StringInput `pulumi:"timezone"`
 	TmpPassword          pulumi.StringInput `pulumi:"tmpPassword"`
@@ -23059,8 +23770,12 @@ func (o GetMicrotenantUserOutput) MicrotenantName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrotenantUser) string { return v.MicrotenantName }).(pulumi.StringOutput)
 }
 
-func (o GetMicrotenantUserOutput) ModifiedTime() pulumi.IntOutput {
-	return o.ApplyT(func(v GetMicrotenantUser) int { return v.ModifiedTime }).(pulumi.IntOutput)
+func (o GetMicrotenantUserOutput) ModifiedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrotenantUser) string { return v.ModifiedBy }).(pulumi.StringOutput)
+}
+
+func (o GetMicrotenantUserOutput) ModifiedTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrotenantUser) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
 
 func (o GetMicrotenantUserOutput) Modifiedby() pulumi.IntOutput {
@@ -23084,16 +23799,16 @@ func (o GetMicrotenantUserOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrotenantUser) string { return v.Password }).(pulumi.StringOutput)
 }
 
-func (o GetMicrotenantUserOutput) PhoneNumber() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetMicrotenantUser) bool { return v.PhoneNumber }).(pulumi.BoolOutput)
+func (o GetMicrotenantUserOutput) PhoneNumber() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrotenantUser) string { return v.PhoneNumber }).(pulumi.StringOutput)
 }
 
-func (o GetMicrotenantUserOutput) PinSession() pulumi.StringOutput {
-	return o.ApplyT(func(v GetMicrotenantUser) string { return v.PinSession }).(pulumi.StringOutput)
+func (o GetMicrotenantUserOutput) PinSession() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetMicrotenantUser) bool { return v.PinSession }).(pulumi.BoolOutput)
 }
 
-func (o GetMicrotenantUserOutput) RoleId() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetMicrotenantUser) bool { return v.RoleId }).(pulumi.BoolOutput)
+func (o GetMicrotenantUserOutput) RoleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrotenantUser) string { return v.RoleId }).(pulumi.StringOutput)
 }
 
 func (o GetMicrotenantUserOutput) SyncVersion() pulumi.StringOutput {
@@ -23605,28 +24320,32 @@ func (o GetPRAConsolePraPortalArrayOutput) Index(i pulumi.IntInput) GetPRAConsol
 }
 
 type GetPolicyTypeRule struct {
-	Action                 string                       `pulumi:"action"`
-	ActionId               string                       `pulumi:"actionId"`
-	BypassDefaultRule      bool                         `pulumi:"bypassDefaultRule"`
-	Conditions             []GetPolicyTypeRuleCondition `pulumi:"conditions"`
-	CreationTime           string                       `pulumi:"creationTime"`
-	CustomMsg              string                       `pulumi:"customMsg"`
-	Description            string                       `pulumi:"description"`
-	Id                     string                       `pulumi:"id"`
-	IsolationDefaultRule   bool                         `pulumi:"isolationDefaultRule"`
-	ModifiedBy             string                       `pulumi:"modifiedBy"`
-	ModifiedTime           string                       `pulumi:"modifiedTime"`
-	Name                   string                       `pulumi:"name"`
-	Operator               string                       `pulumi:"operator"`
-	PolicySetId            string                       `pulumi:"policySetId"`
-	PolicyType             string                       `pulumi:"policyType"`
-	Priority               string                       `pulumi:"priority"`
-	ReauthDefaultRule      bool                         `pulumi:"reauthDefaultRule"`
-	ReauthIdleTimeout      string                       `pulumi:"reauthIdleTimeout"`
-	ReauthTimeout          string                       `pulumi:"reauthTimeout"`
-	RuleOrder              string                       `pulumi:"ruleOrder"`
-	ZpnCbiProfileId        string                       `pulumi:"zpnCbiProfileId"`
-	ZpnInspectionProfileId string                       `pulumi:"zpnInspectionProfileId"`
+	Action                   string                       `pulumi:"action"`
+	ActionId                 string                       `pulumi:"actionId"`
+	BypassDefaultRule        bool                         `pulumi:"bypassDefaultRule"`
+	Conditions               []GetPolicyTypeRuleCondition `pulumi:"conditions"`
+	CreationTime             string                       `pulumi:"creationTime"`
+	CustomMsg                string                       `pulumi:"customMsg"`
+	Description              string                       `pulumi:"description"`
+	Id                       string                       `pulumi:"id"`
+	IsolationDefaultRule     bool                         `pulumi:"isolationDefaultRule"`
+	MicrotenantId            string                       `pulumi:"microtenantId"`
+	MicrotenantName          string                       `pulumi:"microtenantName"`
+	ModifiedBy               string                       `pulumi:"modifiedBy"`
+	ModifiedTime             string                       `pulumi:"modifiedTime"`
+	Name                     string                       `pulumi:"name"`
+	Operator                 string                       `pulumi:"operator"`
+	PolicySetId              string                       `pulumi:"policySetId"`
+	PolicyType               string                       `pulumi:"policyType"`
+	Priority                 string                       `pulumi:"priority"`
+	ReauthDefaultRule        bool                         `pulumi:"reauthDefaultRule"`
+	ReauthIdleTimeout        string                       `pulumi:"reauthIdleTimeout"`
+	ReauthTimeout            string                       `pulumi:"reauthTimeout"`
+	RuleOrder                string                       `pulumi:"ruleOrder"`
+	ZpnCbiProfileId          string                       `pulumi:"zpnCbiProfileId"`
+	ZpnInspectionProfileId   string                       `pulumi:"zpnInspectionProfileId"`
+	ZpnInspectionProfileName string                       `pulumi:"zpnInspectionProfileName"`
+	ZpnIsolationProfileId    string                       `pulumi:"zpnIsolationProfileId"`
 }
 
 // GetPolicyTypeRuleInput is an input type that accepts GetPolicyTypeRuleArgs and GetPolicyTypeRuleOutput values.
@@ -23641,28 +24360,32 @@ type GetPolicyTypeRuleInput interface {
 }
 
 type GetPolicyTypeRuleArgs struct {
-	Action                 pulumi.StringInput                   `pulumi:"action"`
-	ActionId               pulumi.StringInput                   `pulumi:"actionId"`
-	BypassDefaultRule      pulumi.BoolInput                     `pulumi:"bypassDefaultRule"`
-	Conditions             GetPolicyTypeRuleConditionArrayInput `pulumi:"conditions"`
-	CreationTime           pulumi.StringInput                   `pulumi:"creationTime"`
-	CustomMsg              pulumi.StringInput                   `pulumi:"customMsg"`
-	Description            pulumi.StringInput                   `pulumi:"description"`
-	Id                     pulumi.StringInput                   `pulumi:"id"`
-	IsolationDefaultRule   pulumi.BoolInput                     `pulumi:"isolationDefaultRule"`
-	ModifiedBy             pulumi.StringInput                   `pulumi:"modifiedBy"`
-	ModifiedTime           pulumi.StringInput                   `pulumi:"modifiedTime"`
-	Name                   pulumi.StringInput                   `pulumi:"name"`
-	Operator               pulumi.StringInput                   `pulumi:"operator"`
-	PolicySetId            pulumi.StringInput                   `pulumi:"policySetId"`
-	PolicyType             pulumi.StringInput                   `pulumi:"policyType"`
-	Priority               pulumi.StringInput                   `pulumi:"priority"`
-	ReauthDefaultRule      pulumi.BoolInput                     `pulumi:"reauthDefaultRule"`
-	ReauthIdleTimeout      pulumi.StringInput                   `pulumi:"reauthIdleTimeout"`
-	ReauthTimeout          pulumi.StringInput                   `pulumi:"reauthTimeout"`
-	RuleOrder              pulumi.StringInput                   `pulumi:"ruleOrder"`
-	ZpnCbiProfileId        pulumi.StringInput                   `pulumi:"zpnCbiProfileId"`
-	ZpnInspectionProfileId pulumi.StringInput                   `pulumi:"zpnInspectionProfileId"`
+	Action                   pulumi.StringInput                   `pulumi:"action"`
+	ActionId                 pulumi.StringInput                   `pulumi:"actionId"`
+	BypassDefaultRule        pulumi.BoolInput                     `pulumi:"bypassDefaultRule"`
+	Conditions               GetPolicyTypeRuleConditionArrayInput `pulumi:"conditions"`
+	CreationTime             pulumi.StringInput                   `pulumi:"creationTime"`
+	CustomMsg                pulumi.StringInput                   `pulumi:"customMsg"`
+	Description              pulumi.StringInput                   `pulumi:"description"`
+	Id                       pulumi.StringInput                   `pulumi:"id"`
+	IsolationDefaultRule     pulumi.BoolInput                     `pulumi:"isolationDefaultRule"`
+	MicrotenantId            pulumi.StringInput                   `pulumi:"microtenantId"`
+	MicrotenantName          pulumi.StringInput                   `pulumi:"microtenantName"`
+	ModifiedBy               pulumi.StringInput                   `pulumi:"modifiedBy"`
+	ModifiedTime             pulumi.StringInput                   `pulumi:"modifiedTime"`
+	Name                     pulumi.StringInput                   `pulumi:"name"`
+	Operator                 pulumi.StringInput                   `pulumi:"operator"`
+	PolicySetId              pulumi.StringInput                   `pulumi:"policySetId"`
+	PolicyType               pulumi.StringInput                   `pulumi:"policyType"`
+	Priority                 pulumi.StringInput                   `pulumi:"priority"`
+	ReauthDefaultRule        pulumi.BoolInput                     `pulumi:"reauthDefaultRule"`
+	ReauthIdleTimeout        pulumi.StringInput                   `pulumi:"reauthIdleTimeout"`
+	ReauthTimeout            pulumi.StringInput                   `pulumi:"reauthTimeout"`
+	RuleOrder                pulumi.StringInput                   `pulumi:"ruleOrder"`
+	ZpnCbiProfileId          pulumi.StringInput                   `pulumi:"zpnCbiProfileId"`
+	ZpnInspectionProfileId   pulumi.StringInput                   `pulumi:"zpnInspectionProfileId"`
+	ZpnInspectionProfileName pulumi.StringInput                   `pulumi:"zpnInspectionProfileName"`
+	ZpnIsolationProfileId    pulumi.StringInput                   `pulumi:"zpnIsolationProfileId"`
 }
 
 func (GetPolicyTypeRuleArgs) ElementType() reflect.Type {
@@ -23752,6 +24475,14 @@ func (o GetPolicyTypeRuleOutput) IsolationDefaultRule() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetPolicyTypeRule) bool { return v.IsolationDefaultRule }).(pulumi.BoolOutput)
 }
 
+func (o GetPolicyTypeRuleOutput) MicrotenantId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyTypeRule) string { return v.MicrotenantId }).(pulumi.StringOutput)
+}
+
+func (o GetPolicyTypeRuleOutput) MicrotenantName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyTypeRule) string { return v.MicrotenantName }).(pulumi.StringOutput)
+}
+
 func (o GetPolicyTypeRuleOutput) ModifiedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyTypeRule) string { return v.ModifiedBy }).(pulumi.StringOutput)
 }
@@ -23804,6 +24535,14 @@ func (o GetPolicyTypeRuleOutput) ZpnInspectionProfileId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyTypeRule) string { return v.ZpnInspectionProfileId }).(pulumi.StringOutput)
 }
 
+func (o GetPolicyTypeRuleOutput) ZpnInspectionProfileName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyTypeRule) string { return v.ZpnInspectionProfileName }).(pulumi.StringOutput)
+}
+
+func (o GetPolicyTypeRuleOutput) ZpnIsolationProfileId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyTypeRule) string { return v.ZpnIsolationProfileId }).(pulumi.StringOutput)
+}
+
 type GetPolicyTypeRuleArrayOutput struct{ *pulumi.OutputState }
 
 func (GetPolicyTypeRuleArrayOutput) ElementType() reflect.Type {
@@ -23825,12 +24564,13 @@ func (o GetPolicyTypeRuleArrayOutput) Index(i pulumi.IntInput) GetPolicyTypeRule
 }
 
 type GetPolicyTypeRuleCondition struct {
-	CreationTime string                              `pulumi:"creationTime"`
-	Id           string                              `pulumi:"id"`
-	ModifiedBy   string                              `pulumi:"modifiedBy"`
-	ModifiedTime string                              `pulumi:"modifiedTime"`
-	Operands     []GetPolicyTypeRuleConditionOperand `pulumi:"operands"`
-	Operator     string                              `pulumi:"operator"`
+	CreationTime  string                              `pulumi:"creationTime"`
+	Id            string                              `pulumi:"id"`
+	MicrotenantId string                              `pulumi:"microtenantId"`
+	ModifiedBy    string                              `pulumi:"modifiedBy"`
+	ModifiedTime  string                              `pulumi:"modifiedTime"`
+	Operands      []GetPolicyTypeRuleConditionOperand `pulumi:"operands"`
+	Operator      string                              `pulumi:"operator"`
 }
 
 // GetPolicyTypeRuleConditionInput is an input type that accepts GetPolicyTypeRuleConditionArgs and GetPolicyTypeRuleConditionOutput values.
@@ -23845,12 +24585,13 @@ type GetPolicyTypeRuleConditionInput interface {
 }
 
 type GetPolicyTypeRuleConditionArgs struct {
-	CreationTime pulumi.StringInput                          `pulumi:"creationTime"`
-	Id           pulumi.StringInput                          `pulumi:"id"`
-	ModifiedBy   pulumi.StringInput                          `pulumi:"modifiedBy"`
-	ModifiedTime pulumi.StringInput                          `pulumi:"modifiedTime"`
-	Operands     GetPolicyTypeRuleConditionOperandArrayInput `pulumi:"operands"`
-	Operator     pulumi.StringInput                          `pulumi:"operator"`
+	CreationTime  pulumi.StringInput                          `pulumi:"creationTime"`
+	Id            pulumi.StringInput                          `pulumi:"id"`
+	MicrotenantId pulumi.StringInput                          `pulumi:"microtenantId"`
+	ModifiedBy    pulumi.StringInput                          `pulumi:"modifiedBy"`
+	ModifiedTime  pulumi.StringInput                          `pulumi:"modifiedTime"`
+	Operands      GetPolicyTypeRuleConditionOperandArrayInput `pulumi:"operands"`
+	Operator      pulumi.StringInput                          `pulumi:"operator"`
 }
 
 func (GetPolicyTypeRuleConditionArgs) ElementType() reflect.Type {
@@ -23912,6 +24653,10 @@ func (o GetPolicyTypeRuleConditionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyTypeRuleCondition) string { return v.Id }).(pulumi.StringOutput)
 }
 
+func (o GetPolicyTypeRuleConditionOutput) MicrotenantId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyTypeRuleCondition) string { return v.MicrotenantId }).(pulumi.StringOutput)
+}
+
 func (o GetPolicyTypeRuleConditionOutput) ModifiedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyTypeRuleCondition) string { return v.ModifiedBy }).(pulumi.StringOutput)
 }
@@ -23949,16 +24694,17 @@ func (o GetPolicyTypeRuleConditionArrayOutput) Index(i pulumi.IntInput) GetPolic
 }
 
 type GetPolicyTypeRuleConditionOperand struct {
-	CreationTime string `pulumi:"creationTime"`
-	Id           string `pulumi:"id"`
-	IdpId        string `pulumi:"idpId"`
-	Lhs          string `pulumi:"lhs"`
-	ModifiedBy   string `pulumi:"modifiedBy"`
-	ModifiedTime string `pulumi:"modifiedTime"`
-	Name         string `pulumi:"name"`
-	ObjectType   string `pulumi:"objectType"`
-	Operator     string `pulumi:"operator"`
-	Rhs          string `pulumi:"rhs"`
+	CreationTime  string `pulumi:"creationTime"`
+	Id            string `pulumi:"id"`
+	IdpId         string `pulumi:"idpId"`
+	Lhs           string `pulumi:"lhs"`
+	MicrotenantId string `pulumi:"microtenantId"`
+	ModifiedBy    string `pulumi:"modifiedBy"`
+	ModifiedTime  string `pulumi:"modifiedTime"`
+	Name          string `pulumi:"name"`
+	ObjectType    string `pulumi:"objectType"`
+	Operator      string `pulumi:"operator"`
+	Rhs           string `pulumi:"rhs"`
 }
 
 // GetPolicyTypeRuleConditionOperandInput is an input type that accepts GetPolicyTypeRuleConditionOperandArgs and GetPolicyTypeRuleConditionOperandOutput values.
@@ -23973,16 +24719,17 @@ type GetPolicyTypeRuleConditionOperandInput interface {
 }
 
 type GetPolicyTypeRuleConditionOperandArgs struct {
-	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	Id           pulumi.StringInput `pulumi:"id"`
-	IdpId        pulumi.StringInput `pulumi:"idpId"`
-	Lhs          pulumi.StringInput `pulumi:"lhs"`
-	ModifiedBy   pulumi.StringInput `pulumi:"modifiedBy"`
-	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
-	Name         pulumi.StringInput `pulumi:"name"`
-	ObjectType   pulumi.StringInput `pulumi:"objectType"`
-	Operator     pulumi.StringInput `pulumi:"operator"`
-	Rhs          pulumi.StringInput `pulumi:"rhs"`
+	CreationTime  pulumi.StringInput `pulumi:"creationTime"`
+	Id            pulumi.StringInput `pulumi:"id"`
+	IdpId         pulumi.StringInput `pulumi:"idpId"`
+	Lhs           pulumi.StringInput `pulumi:"lhs"`
+	MicrotenantId pulumi.StringInput `pulumi:"microtenantId"`
+	ModifiedBy    pulumi.StringInput `pulumi:"modifiedBy"`
+	ModifiedTime  pulumi.StringInput `pulumi:"modifiedTime"`
+	Name          pulumi.StringInput `pulumi:"name"`
+	ObjectType    pulumi.StringInput `pulumi:"objectType"`
+	Operator      pulumi.StringInput `pulumi:"operator"`
+	Rhs           pulumi.StringInput `pulumi:"rhs"`
 }
 
 func (GetPolicyTypeRuleConditionOperandArgs) ElementType() reflect.Type {
@@ -24050,6 +24797,10 @@ func (o GetPolicyTypeRuleConditionOperandOutput) IdpId() pulumi.StringOutput {
 
 func (o GetPolicyTypeRuleConditionOperandOutput) Lhs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyTypeRuleConditionOperand) string { return v.Lhs }).(pulumi.StringOutput)
+}
+
+func (o GetPolicyTypeRuleConditionOperandOutput) MicrotenantId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyTypeRuleConditionOperand) string { return v.MicrotenantId }).(pulumi.StringOutput)
 }
 
 func (o GetPolicyTypeRuleConditionOperandOutput) ModifiedBy() pulumi.StringOutput {
@@ -27489,6 +28240,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentPRAZpnErIdArrayInput)(nil)).Elem(), ApplicationSegmentPRAZpnErIdArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentServerGroupInput)(nil)).Elem(), ApplicationSegmentServerGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentServerGroupArrayInput)(nil)).Elem(), ApplicationSegmentServerGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentTagInput)(nil)).Elem(), ApplicationSegmentTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentTagArrayInput)(nil)).Elem(), ApplicationSegmentTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentTcpPortRangeInput)(nil)).Elem(), ApplicationSegmentTcpPortRangeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentTcpPortRangeArrayInput)(nil)).Elem(), ApplicationSegmentTcpPortRangeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationSegmentUdpPortRangeInput)(nil)).Elem(), ApplicationSegmentUdpPortRangeArgs{})
@@ -27731,6 +28484,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentPRAUdpPortRangeArrayInput)(nil)).Elem(), GetApplicationSegmentPRAUdpPortRangeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentServerGroupInput)(nil)).Elem(), GetApplicationSegmentServerGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentServerGroupArrayInput)(nil)).Elem(), GetApplicationSegmentServerGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagInput)(nil)).Elem(), GetApplicationSegmentTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagArrayInput)(nil)).Elem(), GetApplicationSegmentTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagNamespaceInput)(nil)).Elem(), GetApplicationSegmentTagNamespaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagNamespaceArrayInput)(nil)).Elem(), GetApplicationSegmentTagNamespaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagTagKeyInput)(nil)).Elem(), GetApplicationSegmentTagTagKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagTagKeyArrayInput)(nil)).Elem(), GetApplicationSegmentTagTagKeyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagTagValueInput)(nil)).Elem(), GetApplicationSegmentTagTagValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTagTagValueArrayInput)(nil)).Elem(), GetApplicationSegmentTagTagValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTcpPortRangeInput)(nil)).Elem(), GetApplicationSegmentTcpPortRangeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentTcpPortRangeArrayInput)(nil)).Elem(), GetApplicationSegmentTcpPortRangeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationSegmentUdpPortRangeInput)(nil)).Elem(), GetApplicationSegmentUdpPortRangeArgs{})
@@ -27917,6 +28678,8 @@ func init() {
 	pulumi.RegisterOutputType(ApplicationSegmentPRAZpnErIdArrayOutput{})
 	pulumi.RegisterOutputType(ApplicationSegmentServerGroupOutput{})
 	pulumi.RegisterOutputType(ApplicationSegmentServerGroupArrayOutput{})
+	pulumi.RegisterOutputType(ApplicationSegmentTagOutput{})
+	pulumi.RegisterOutputType(ApplicationSegmentTagArrayOutput{})
 	pulumi.RegisterOutputType(ApplicationSegmentTcpPortRangeOutput{})
 	pulumi.RegisterOutputType(ApplicationSegmentTcpPortRangeArrayOutput{})
 	pulumi.RegisterOutputType(ApplicationSegmentUdpPortRangeOutput{})
@@ -28159,6 +28922,14 @@ func init() {
 	pulumi.RegisterOutputType(GetApplicationSegmentPRAUdpPortRangeArrayOutput{})
 	pulumi.RegisterOutputType(GetApplicationSegmentServerGroupOutput{})
 	pulumi.RegisterOutputType(GetApplicationSegmentServerGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagArrayOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagNamespaceOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagNamespaceArrayOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagTagKeyOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagTagKeyArrayOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagTagValueOutput{})
+	pulumi.RegisterOutputType(GetApplicationSegmentTagTagValueArrayOutput{})
 	pulumi.RegisterOutputType(GetApplicationSegmentTcpPortRangeOutput{})
 	pulumi.RegisterOutputType(GetApplicationSegmentTcpPortRangeArrayOutput{})
 	pulumi.RegisterOutputType(GetApplicationSegmentUdpPortRangeOutput{})

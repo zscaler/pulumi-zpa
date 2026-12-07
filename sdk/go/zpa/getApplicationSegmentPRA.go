@@ -117,12 +117,8 @@ type LookupApplicationSegmentPRAResult struct {
 }
 
 func LookupApplicationSegmentPRAOutput(ctx *pulumi.Context, args LookupApplicationSegmentPRAOutputArgs, opts ...pulumi.InvokeOption) LookupApplicationSegmentPRAResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupApplicationSegmentPRAResultOutput, error) {
-			args := v.(LookupApplicationSegmentPRAArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationSegmentPRA:getApplicationSegmentPRA", args, LookupApplicationSegmentPRAResultOutput{}, options).(LookupApplicationSegmentPRAResultOutput), nil
-		}).(LookupApplicationSegmentPRAResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationSegmentPRA:getApplicationSegmentPRA", args, LookupApplicationSegmentPRAResultOutput{}, options).(LookupApplicationSegmentPRAResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationSegmentPRA.

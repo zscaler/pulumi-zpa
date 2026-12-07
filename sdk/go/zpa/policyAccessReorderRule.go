@@ -87,6 +87,12 @@ func (PolicyAccessReorderRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessReorderRuleState)(nil)).Elem()
 }
 
+// PolicyAccessReorderRuleExists checks whether an existing PolicyAccessReorderRule resource with the given ID exists.
+func PolicyAccessReorderRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessReorderRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessReorderRule:PolicyAccessReorderRule", id, state, "", opts...)
+}
+
 type policyAccessReorderRuleArgs struct {
 	PolicyType string `pulumi:"policyType"`
 	// List of rules and their orders

@@ -85,12 +85,8 @@ import (
 //			}
 //			// Create Policy Access Rule V2
 //			_, err = zpa.NewPolicyAccessRuleV2(ctx, "this", &zpa.PolicyAccessRuleV2Args{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("ALLOW"),
 //				Conditions: zpa.PolicyAccessRuleV2ConditionArray{
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
 //								ObjectType: pulumi.String("APP_GROUP"),
@@ -99,12 +95,11 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@acme.com"),
@@ -115,9 +110,9 @@ import (
 //										Lhs: pulumi.String(groupUser.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -128,14 +123,14 @@ import (
 //										Lhs: pulumi.String(this.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("PLATFORM"),
 //								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("true"),
@@ -146,14 +141,14 @@ import (
 //										Lhs: pulumi.String("android"),
 //									},
 //								},
+//								ObjectType: pulumi.String("PLATFORM"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("COUNTRY_CODE"),
 //								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
 //										Lhs: pulumi.String("CA"),
@@ -164,14 +159,14 @@ import (
 //										Rhs: pulumi.String("true"),
 //									},
 //								},
+//								ObjectType: pulumi.String("COUNTRY_CODE"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("RISK_FACTOR_TYPE"),
 //								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
 //										Lhs: pulumi.String("ZIA"),
@@ -194,14 +189,14 @@ import (
 //										Rhs: pulumi.String("CRITICAL"),
 //									},
 //								},
+//								ObjectType: pulumi.String("RISK_FACTOR_TYPE"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("CHROME_ENTERPRISE"),
 //								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
 //										Lhs: pulumi.String("managed"),
@@ -212,10 +207,15 @@ import (
 //										Rhs: pulumi.String("false"),
 //									},
 //								},
+//								ObjectType: pulumi.String("CHROME_ENTERPRISE"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("ALLOW"),
 //			})
 //			if err != nil {
 //				return err
@@ -261,15 +261,8 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPolicyAccessRuleV2(ctx, "this", &zpa.PolicyAccessRuleV2Args{
-//				Name:            pulumi.String("Extranet_Rule01"),
-//				Description:     pulumi.String("Extranet_Rule01"),
-//				Action:          pulumi.String("ALLOW"),
-//				CustomMsg:       pulumi.String("Test"),
-//				Operator:        pulumi.String("AND"),
-//				ExtranetEnabled: pulumi.Bool(true),
 //				ExtranetDtos: zpa.PolicyAccessRuleV2ExtranetDtoArray{
 //					&zpa.PolicyAccessRuleV2ExtranetDtoArgs{
-//						ZpnErId: pulumi.String(thisGetExtranetResourcePartner.Id),
 //						LocationDtos: zpa.PolicyAccessRuleV2ExtranetDtoLocationDtoArray{
 //							&zpa.PolicyAccessRuleV2ExtranetDtoLocationDtoArgs{
 //								Id: pulumi.String(this.Id),
@@ -280,8 +273,15 @@ import (
 //								Id: pulumi.String(thisGetLocationGroupController.Id),
 //							},
 //						},
+//						ZpnErId: pulumi.String(thisGetExtranetResourcePartner.Id),
 //					},
 //				},
+//				Name:            pulumi.String("Extranet_Rule01"),
+//				Description:     pulumi.String("Extranet_Rule01"),
+//				Action:          pulumi.String("ALLOW"),
+//				CustomMsg:       pulumi.String("Test"),
+//				Operator:        pulumi.String("AND"),
+//				ExtranetEnabled: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -313,12 +313,8 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPolicyAccessRuleV2(ctx, "this", &zpa.PolicyAccessRuleV2Args{
-//				Name:        pulumi.String("ExampleLocationRule"),
-//				Description: pulumi.String("ExampleLocationRule"),
-//				Action:      pulumi.String("ALLOW"),
 //				Conditions: zpa.PolicyAccessRuleV2ConditionArray{
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
 //								ObjectType: pulumi.String("LOCATION"),
@@ -327,8 +323,12 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("ExampleLocationRule"),
+//				Description: pulumi.String("ExampleLocationRule"),
+//				Action:      pulumi.String("ALLOW"),
 //			})
 //			if err != nil {
 //				return err
@@ -360,23 +360,17 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPolicyAccessRuleV2(ctx, "this", &zpa.PolicyAccessRuleV2Args{
-//				Name:        pulumi.String("Example_v2_100_test"),
-//				Description: pulumi.String("Example_v2_100_test"),
-//				Action:      pulumi.String("ALLOW"),
-//				CustomMsg:   pulumi.String("Test"),
-//				Operator:    pulumi.String("AND"),
 //				Conditions: zpa.PolicyAccessRuleV2ConditionArray{
 //					&zpa.PolicyAccessRuleV2ConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
-//								ObjectType: pulumi.String("CHROME_ENTERPRISE"),
 //								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
 //									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
 //										Lhs: pulumi.String("managed"),
 //										Rhs: pulumi.String("true"),
 //									},
 //								},
+//								ObjectType: pulumi.String("CHROME_ENTERPRISE"),
 //							},
 //							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
 //								ObjectType: pulumi.String("CHROME_POSTURE_PROFILE"),
@@ -385,8 +379,14 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example_v2_100_test"),
+//				Description: pulumi.String("Example_v2_100_test"),
+//				Action:      pulumi.String("ALLOW"),
+//				CustomMsg:   pulumi.String("Test"),
+//				Operator:    pulumi.String("AND"),
 //			})
 //			if err != nil {
 //				return err
@@ -396,6 +396,120 @@ import (
 //	}
 //
 // ```
+//
+// ### Multiple POSTURE Groups (Separate Condition Blocks)
+//
+// The API does **not** allow the same `objectType` to appear more than once within a
+// single `conditions` block (it returns `duplicate.operand.found`). To evaluate more
+// than one group of the same criteria type — for example two independent groups of
+// posture profiles, each with its own operator — declare a **separate `conditions`
+// block per group**. Every block is joined to the others with `AND` (see
+// Operator and Condition Behavior), while the
+// operator *inside* each block (`AND`/`OR`) controls how that group's profiles combine.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := zpa.NewPolicyAccessRuleV2(ctx, "this", &zpa.PolicyAccessRuleV2Args{
+//				Conditions: zpa.PolicyAccessRuleV2ConditionArray{
+//					&zpa.PolicyAccessRuleV2ConditionArgs{
+//						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
+//							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
+//								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
+//									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
+//										Lhs: pulumi.String("cfab2ee9-9bf4-4482-9dcc-dadf7311c49b"),
+//										Rhs: pulumi.String("true"),
+//									},
+//									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
+//										Lhs: pulumi.String("c6e095ef-9fba-49b9-98b3-f6a7add2faff"),
+//										Rhs: pulumi.String("true"),
+//									},
+//								},
+//								ObjectType: pulumi.String("POSTURE"),
+//							},
+//						},
+//						Operator: pulumi.String("AND"),
+//					},
+//					&zpa.PolicyAccessRuleV2ConditionArgs{
+//						Operands: zpa.PolicyAccessRuleV2ConditionOperandArray{
+//							&zpa.PolicyAccessRuleV2ConditionOperandArgs{
+//								EntryValues: zpa.PolicyAccessRuleV2ConditionOperandEntryValueArray{
+//									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
+//										Lhs: pulumi.String("661f8a33-2b4d-440f-be66-be4fad12e285"),
+//										Rhs: pulumi.String("true"),
+//									},
+//									&zpa.PolicyAccessRuleV2ConditionOperandEntryValueArgs{
+//										Lhs: pulumi.String("3c3aae3c-cd1d-452d-a58c-7e8ccc429e8e"),
+//										Rhs: pulumi.String("true"),
+//									},
+//								},
+//								ObjectType: pulumi.String("POSTURE"),
+//							},
+//						},
+//						Operator: pulumi.String("OR"),
+//					},
+//				},
+//				Name:        pulumi.String("Example_Posture_Groups"),
+//				Description: pulumi.String("Example_Posture_Groups"),
+//				Action:      pulumi.String("ALLOW"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Operator and Condition Behavior
+//
+// A policy rule evaluates its criteria at three levels. Understanding these levels
+// explains which operators are allowed where, and why some structures that Terraform
+// and the API accept cannot be edited in the ZPA Admin GUI.
+//
+// 1. **Rule level — the top-level `operator` argument.** This joins the separate
+// `conditions` blocks to each other. **Only `AND` is supported at this level**;
+// sending `OR` returns the API error `operator.or.not.supported.policy.rule`
+// (`"Operator:OR is not supported at policy rule level."`). The argument is
+// optional and computed — if you omit it, ZPA sets it to `AND` automatically, so
+// there is no need to set it explicitly. This is why the GUI shows a fixed `AND`
+// between criteria groups with no toggle.
+//
+// 2. **Block level — the `operator` inside each `conditions` block.** This joins the
+// `operands` *within that one block* and may be `AND` or `OR`. It is managed per
+// block, so different blocks can use different operators.
+//
+// 3. **Operand level — multiple `entryValues` (or `values`) inside one operand.**
+// Entries within a single operand are **always OR'd** together (any matching value
+// satisfies the operand), regardless of the block-level operator.
+//
+// ### Rules and constraints
+//
+//   - **No duplicate `objectType` inside one block.** The same `objectType` may not
+//     appear in more than one `operands` block within a single `conditions` block; the
+//     API rejects it with `duplicate.operand.found`. Aggregate all `entryValues`/`values`
+//     under one operand, or, when you need two independent groups of the same type with
+//     different operators, split them into separate `conditions` blocks (see
+//     Multiple POSTURE Groups).
+//   - **Different `objectType` values may share a block.** A single `conditions` block
+//     can contain operands of different object types (e.g. `SAML` + `SCIM_GROUP`, or
+//     `CHROME_ENTERPRISE` + `CHROME_POSTURE_PROFILE`) combined by the block-level operator.
+//   - **GUI compatibility.** Rules that combine *different* object types within one block
+//     using the `OR` operator are valid via Terraform and the API, but the ZPA Admin GUI's
+//     criteria builder cannot always represent them. If such a rule is opened and re-saved
+//     in the GUI, the GUI may silently drop the operands it cannot render. When you manage
+//     a rule with Terraform, continue managing it with Terraform and avoid re-saving it in
+//     the GUI.
 //
 // ## LHS and RHS Values
 //
@@ -408,9 +522,14 @@ import (
 // | BRANCH_CONNECTOR_GROUP  | `NA` | `NA` |  “<branch_connector_id>“ |
 // | LOCATION   | `NA` | `NA` | “locationId“ |
 // | MACHINE_GRP   | `NA` | `NA` | “machineGroupId“ |
+// | IDP   | `NA` | `NA` | “identityProviderId“ |
+// | CHROME_POSTURE_PROFILE   | `NA` | `NA` | “managedBrowserProfileId“ |
+// | WORKLOAD_TAG_GROUP   | `NA` | `NA` | “workloadTagGroupId“ |
+// | ENTITY_TAG_GRP   | `NA` | `NA` | “tagGroupId“ |
+// | ENTITY_TAG_VAL   | `NA` | `NA` | “tagValueId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 // | TRUSTED_NETWORK | “networkId“  | “"true"“ |
@@ -444,12 +563,15 @@ type PolicyAccessRuleV2 struct {
 	CustomMsg pulumi.StringOutput `pulumi:"customMsg"`
 	// This is the description of the access policy rule.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// Enable Device Posture notification on failure.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrOutput `pulumi:"devicePostureFailureNotificationEnabled"`
 	// Extranet configuration for the policy rule.
 	ExtranetDtos PolicyAccessRuleV2ExtranetDtoArrayOutput `pulumi:"extranetDtos"`
 	// Indiciates if the application is designated for Extranet Application Support (true) or not (false). Extranet applications connect to a partner site or offshore development center that is not directly available on your organization’s network.
 	ExtranetEnabled pulumi.BoolPtrOutput `pulumi:"extranetEnabled"`
 	// This is the name of the policy rule.
-	Name        pulumi.StringOutput `pulumi:"name"`
+	Name pulumi.StringOutput `pulumi:"name"`
+	// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
 	Operator    pulumi.StringOutput `pulumi:"operator"`
 	PolicySetId pulumi.StringOutput `pulumi:"policySetId"`
 }
@@ -495,12 +617,15 @@ type policyAccessRuleV2State struct {
 	CustomMsg *string `pulumi:"customMsg"`
 	// This is the description of the access policy rule.
 	Description *string `pulumi:"description"`
+	// Enable Device Posture notification on failure.
+	DevicePostureFailureNotificationEnabled *bool `pulumi:"devicePostureFailureNotificationEnabled"`
 	// Extranet configuration for the policy rule.
 	ExtranetDtos []PolicyAccessRuleV2ExtranetDto `pulumi:"extranetDtos"`
 	// Indiciates if the application is designated for Extranet Application Support (true) or not (false). Extranet applications connect to a partner site or offshore development center that is not directly available on your organization’s network.
 	ExtranetEnabled *bool `pulumi:"extranetEnabled"`
 	// This is the name of the policy rule.
-	Name        *string `pulumi:"name"`
+	Name *string `pulumi:"name"`
+	// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
 	Operator    *string `pulumi:"operator"`
 	PolicySetId *string `pulumi:"policySetId"`
 }
@@ -517,18 +642,27 @@ type PolicyAccessRuleV2State struct {
 	CustomMsg pulumi.StringPtrInput
 	// This is the description of the access policy rule.
 	Description pulumi.StringPtrInput
+	// Enable Device Posture notification on failure.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
 	// Extranet configuration for the policy rule.
 	ExtranetDtos PolicyAccessRuleV2ExtranetDtoArrayInput
 	// Indiciates if the application is designated for Extranet Application Support (true) or not (false). Extranet applications connect to a partner site or offshore development center that is not directly available on your organization’s network.
 	ExtranetEnabled pulumi.BoolPtrInput
 	// This is the name of the policy rule.
-	Name        pulumi.StringPtrInput
+	Name pulumi.StringPtrInput
+	// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
 	Operator    pulumi.StringPtrInput
 	PolicySetId pulumi.StringPtrInput
 }
 
 func (PolicyAccessRuleV2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessRuleV2State)(nil)).Elem()
+}
+
+// PolicyAccessRuleV2Exists checks whether an existing PolicyAccessRuleV2 resource with the given ID exists.
+func PolicyAccessRuleV2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessRuleV2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessRuleV2:PolicyAccessRuleV2", id, state, "", opts...)
 }
 
 type policyAccessRuleV2Args struct {
@@ -543,12 +677,15 @@ type policyAccessRuleV2Args struct {
 	CustomMsg *string `pulumi:"customMsg"`
 	// This is the description of the access policy rule.
 	Description *string `pulumi:"description"`
+	// Enable Device Posture notification on failure.
+	DevicePostureFailureNotificationEnabled *bool `pulumi:"devicePostureFailureNotificationEnabled"`
 	// Extranet configuration for the policy rule.
 	ExtranetDtos []PolicyAccessRuleV2ExtranetDto `pulumi:"extranetDtos"`
 	// Indiciates if the application is designated for Extranet Application Support (true) or not (false). Extranet applications connect to a partner site or offshore development center that is not directly available on your organization’s network.
 	ExtranetEnabled *bool `pulumi:"extranetEnabled"`
 	// This is the name of the policy rule.
-	Name     *string `pulumi:"name"`
+	Name *string `pulumi:"name"`
+	// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
 	Operator *string `pulumi:"operator"`
 }
 
@@ -565,12 +702,15 @@ type PolicyAccessRuleV2Args struct {
 	CustomMsg pulumi.StringPtrInput
 	// This is the description of the access policy rule.
 	Description pulumi.StringPtrInput
+	// Enable Device Posture notification on failure.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
 	// Extranet configuration for the policy rule.
 	ExtranetDtos PolicyAccessRuleV2ExtranetDtoArrayInput
 	// Indiciates if the application is designated for Extranet Application Support (true) or not (false). Extranet applications connect to a partner site or offshore development center that is not directly available on your organization’s network.
 	ExtranetEnabled pulumi.BoolPtrInput
 	// This is the name of the policy rule.
-	Name     pulumi.StringPtrInput
+	Name pulumi.StringPtrInput
+	// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
 	Operator pulumi.StringPtrInput
 }
 
@@ -692,6 +832,11 @@ func (o PolicyAccessRuleV2Output) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyAccessRuleV2) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
+// Enable Device Posture notification on failure.
+func (o PolicyAccessRuleV2Output) DevicePostureFailureNotificationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyAccessRuleV2) pulumi.BoolPtrOutput { return v.DevicePostureFailureNotificationEnabled }).(pulumi.BoolPtrOutput)
+}
+
 // Extranet configuration for the policy rule.
 func (o PolicyAccessRuleV2Output) ExtranetDtos() PolicyAccessRuleV2ExtranetDtoArrayOutput {
 	return o.ApplyT(func(v *PolicyAccessRuleV2) PolicyAccessRuleV2ExtranetDtoArrayOutput { return v.ExtranetDtos }).(PolicyAccessRuleV2ExtranetDtoArrayOutput)
@@ -707,6 +852,7 @@ func (o PolicyAccessRuleV2Output) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyAccessRuleV2) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
+// The rule-level operator that joins the separate `conditions` blocks. **Only `AND` is supported**; `OR` is rejected by the API (`operator.or.not.supported.policy.rule`). This argument is optional and computed — if omitted, it defaults to `AND`. See Operator and Condition Behavior.
 func (o PolicyAccessRuleV2Output) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyAccessRuleV2) pulumi.StringOutput { return v.Operator }).(pulumi.StringOutput)
 }

@@ -80,13 +80,8 @@ import (
 //			ctx.Export("displayNameValues", displayName.Values)
 //			// Use in policy access rule
 //			_, err = zpa.NewPolicyAccessRule(ctx, "scim_rule", &zpa.PolicyAccessRuleArgs{
-//				Name:        pulumi.String("SCIM-based Access Rule"),
-//				Description: pulumi.String("Allow access based on SCIM DisplayName attribute"),
-//				Action:      pulumi.String("ALLOW"),
-//				Operator:    pulumi.String("AND"),
 //				Conditions: zpa.PolicyAccessRuleConditionArray{
 //					&zpa.PolicyAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleConditionOperandArray{
 //							&zpa.PolicyAccessRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("SCIM"),
@@ -95,8 +90,13 @@ import (
 //								Rhs:        pulumi.String("John Smith"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("SCIM-based Access Rule"),
+//				Description: pulumi.String("Allow access based on SCIM DisplayName attribute"),
+//				Action:      pulumi.String("ALLOW"),
+//				Operator:    pulumi.String("AND"),
 //			})
 //			if err != nil {
 //				return err
@@ -149,12 +149,8 @@ type GetSCIMAttributeHeaderResult struct {
 }
 
 func GetSCIMAttributeHeaderOutput(ctx *pulumi.Context, args GetSCIMAttributeHeaderOutputArgs, opts ...pulumi.InvokeOption) GetSCIMAttributeHeaderResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetSCIMAttributeHeaderResultOutput, error) {
-			args := v.(GetSCIMAttributeHeaderArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getSCIMAttributeHeader:getSCIMAttributeHeader", args, GetSCIMAttributeHeaderResultOutput{}, options).(GetSCIMAttributeHeaderResultOutput), nil
-		}).(GetSCIMAttributeHeaderResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getSCIMAttributeHeader:getSCIMAttributeHeader", args, GetSCIMAttributeHeaderResultOutput{}, options).(GetSCIMAttributeHeaderResultOutput)
 }
 
 // A collection of arguments for invoking getSCIMAttributeHeader.

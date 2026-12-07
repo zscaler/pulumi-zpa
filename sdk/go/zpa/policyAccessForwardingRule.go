@@ -30,13 +30,15 @@ import (
 // | APP_GROUP | “"id"“ | “segmentGroupId“|
 // | CLIENT_TYPE | “"id"“ | “zpnClientTypeExporter“, “zpnClientTypeBrowserIsolation“, “zpnClientTypeIpAnchoring“, “zpnClientTypeEdgeConnector“, “zpnClientTypeBranchConnector“, “zpnClientTypeZappPartner“,  “zpnClientTypeMachineTunnel“, “zpnClientTypeZapp“  |
 // | EDGE_CONNECTOR_GROUP | “"id"“ | “edgeConnectorId“ |
+// | BRANCH_CONNECTOR_GROUP | “"id"“ | “branchConnectorGroupId“ |
 // | MACHINE_GRP | “"id"“ | “machineGroupId“ |
+// | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 // | TRUSTED_NETWORK | “networkId“  | “"true"“ |
 // | IDP | “"id"“ | “identityProviderId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 //
 // ## Import
 //
@@ -65,9 +67,11 @@ type PolicyAccessForwardingRule struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolOutput `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrOutput `pulumi:"description"`
-	LssDefaultRule pulumi.BoolPtrOutput   `pulumi:"lssDefaultRule"`
-	MicrotenantId  pulumi.StringOutput    `pulumi:"microtenantId"`
+	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrOutput `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          pulumi.BoolPtrOutput `pulumi:"lssDefaultRule"`
+	MicrotenantId                           pulumi.StringOutput  `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              pulumi.StringOutput    `pulumi:"name"`
 	Operator          pulumi.StringOutput    `pulumi:"operator"`
@@ -126,9 +130,11 @@ type policyAccessForwardingRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              *string `pulumi:"name"`
 	Operator          *string `pulumi:"operator"`
@@ -158,9 +164,11 @@ type PolicyAccessForwardingRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy.
 	Name              pulumi.StringPtrInput
 	Operator          pulumi.StringPtrInput
@@ -181,6 +189,12 @@ func (PolicyAccessForwardingRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessForwardingRuleState)(nil)).Elem()
 }
 
+// PolicyAccessForwardingRuleExists checks whether an existing PolicyAccessForwardingRule resource with the given ID exists.
+func PolicyAccessForwardingRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessForwardingRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessForwardingRule:PolicyAccessForwardingRule", id, state, "", opts...)
+}
+
 type policyAccessForwardingRuleArgs struct {
 	// This is for providing the rule action.
 	Action *string `pulumi:"action"`
@@ -194,9 +208,11 @@ type policyAccessForwardingRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              *string `pulumi:"name"`
 	Operator          *string `pulumi:"operator"`
@@ -227,9 +243,11 @@ type PolicyAccessForwardingRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy.
 	Name              pulumi.StringPtrInput
 	Operator          pulumi.StringPtrInput
@@ -367,6 +385,13 @@ func (o PolicyAccessForwardingRuleOutput) DefaultRule() pulumi.BoolOutput {
 // This is the description of the access policy.
 func (o PolicyAccessForwardingRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyAccessForwardingRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// This is for enabling device posture failure notification.
+func (o PolicyAccessForwardingRuleOutput) DevicePostureFailureNotificationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyAccessForwardingRule) pulumi.BoolPtrOutput {
+		return v.DevicePostureFailureNotificationEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 func (o PolicyAccessForwardingRuleOutput) LssDefaultRule() pulumi.BoolPtrOutput {

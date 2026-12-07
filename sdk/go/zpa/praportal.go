@@ -308,6 +308,12 @@ func (PRAPortalState) ElementType() reflect.Type {
 	return reflect.TypeOf((*praportalState)(nil)).Elem()
 }
 
+// PRAPortalExists checks whether an existing PRAPortal resource with the given ID exists.
+func PRAPortalExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PRAPortalState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/pRAPortal:PRAPortal", id, state, "", opts...)
+}
+
 type praportalArgs struct {
 	ApprovalReviewers []string `pulumi:"approvalReviewers"`
 	// The unique identifier of the certificate

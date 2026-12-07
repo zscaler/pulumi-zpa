@@ -75,12 +75,8 @@ type LookupCloudBrowserIsolationExternalProfileResult struct {
 }
 
 func LookupCloudBrowserIsolationExternalProfileOutput(ctx *pulumi.Context, args LookupCloudBrowserIsolationExternalProfileOutputArgs, opts ...pulumi.InvokeOption) LookupCloudBrowserIsolationExternalProfileResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupCloudBrowserIsolationExternalProfileResultOutput, error) {
-			args := v.(LookupCloudBrowserIsolationExternalProfileArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationExternalProfile:getCloudBrowserIsolationExternalProfile", args, LookupCloudBrowserIsolationExternalProfileResultOutput{}, options).(LookupCloudBrowserIsolationExternalProfileResultOutput), nil
-		}).(LookupCloudBrowserIsolationExternalProfileResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationExternalProfile:getCloudBrowserIsolationExternalProfile", args, LookupCloudBrowserIsolationExternalProfileResultOutput{}, options).(LookupCloudBrowserIsolationExternalProfileResultOutput)
 }
 
 // A collection of arguments for invoking getCloudBrowserIsolationExternalProfile.

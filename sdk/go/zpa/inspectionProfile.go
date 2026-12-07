@@ -55,16 +55,16 @@ import (
 //						Action: pulumi.String("BLOCK"),
 //					},
 //				},
-//				Name:                      pulumi.String("Example"),
-//				Description:               pulumi.String("Example"),
-//				ParanoiaLevel:             pulumi.String("1"),
-//				PredefinedControlsVersion: pulumi.String("OWASP_CRS/3.3.0"),
-//				IncarnationNumber:         "6",
 //				ControlsInfos: zpa.InspectionProfileControlsInfoArray{
 //					&zpa.InspectionProfileControlsInfoArgs{
 //						ControlType: pulumi.String("PREDEFINED"),
 //					},
 //				},
+//				Name:                      pulumi.String("Example"),
+//				Description:               pulumi.String("Example"),
+//				ParanoiaLevel:             pulumi.String("1"),
+//				PredefinedControlsVersion: pulumi.String("OWASP_CRS/3.3.0"),
+//				IncarnationNumber:         "6",
 //				GlobalControlActions: pulumi.StringArray{
 //					pulumi.String("PREDEFINED:PASS"),
 //					pulumi.String("CUSTOM:NONE"),
@@ -212,6 +212,12 @@ type InspectionProfileState struct {
 
 func (InspectionProfileState) ElementType() reflect.Type {
 	return reflect.TypeOf((*inspectionProfileState)(nil)).Elem()
+}
+
+// InspectionProfileExists checks whether an existing InspectionProfile resource with the given ID exists.
+func InspectionProfileExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *InspectionProfileState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/inspectionProfile:InspectionProfile", id, state, "", opts...)
 }
 
 type inspectionProfileArgs struct {

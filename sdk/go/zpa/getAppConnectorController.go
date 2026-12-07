@@ -108,12 +108,8 @@ type GetAppConnectorControllerResult struct {
 }
 
 func GetAppConnectorControllerOutput(ctx *pulumi.Context, args GetAppConnectorControllerOutputArgs, opts ...pulumi.InvokeOption) GetAppConnectorControllerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetAppConnectorControllerResultOutput, error) {
-			args := v.(GetAppConnectorControllerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getAppConnectorController:getAppConnectorController", args, GetAppConnectorControllerResultOutput{}, options).(GetAppConnectorControllerResultOutput), nil
-		}).(GetAppConnectorControllerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getAppConnectorController:getAppConnectorController", args, GetAppConnectorControllerResultOutput{}, options).(GetAppConnectorControllerResultOutput)
 }
 
 // A collection of arguments for invoking getAppConnectorController.

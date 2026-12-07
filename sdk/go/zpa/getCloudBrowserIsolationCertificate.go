@@ -68,12 +68,8 @@ type LookupCloudBrowserIsolationCertificateResult struct {
 }
 
 func LookupCloudBrowserIsolationCertificateOutput(ctx *pulumi.Context, args LookupCloudBrowserIsolationCertificateOutputArgs, opts ...pulumi.InvokeOption) LookupCloudBrowserIsolationCertificateResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupCloudBrowserIsolationCertificateResultOutput, error) {
-			args := v.(LookupCloudBrowserIsolationCertificateArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationCertificate:getCloudBrowserIsolationCertificate", args, LookupCloudBrowserIsolationCertificateResultOutput{}, options).(LookupCloudBrowserIsolationCertificateResultOutput), nil
-		}).(LookupCloudBrowserIsolationCertificateResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationCertificate:getCloudBrowserIsolationCertificate", args, LookupCloudBrowserIsolationCertificateResultOutput{}, options).(LookupCloudBrowserIsolationCertificateResultOutput)
 }
 
 // A collection of arguments for invoking getCloudBrowserIsolationCertificate.

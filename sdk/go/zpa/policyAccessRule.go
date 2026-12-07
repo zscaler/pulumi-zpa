@@ -51,13 +51,8 @@ import (
 //			}
 //			// Create Policy Access Rule
 //			_, err = zpa.NewPolicyAccessRule(ctx, "this", &zpa.PolicyAccessRuleArgs{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("ALLOW"),
-//				Operator:    pulumi.String("AND"),
 //				Conditions: zpa.PolicyAccessRuleConditionArray{
 //					&zpa.PolicyAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleConditionOperandArray{
 //							&zpa.PolicyAccessRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("APP"),
@@ -65,9 +60,9 @@ import (
 //								Rhs:        pulumi.Any(thisZpaApplicationSegment.Id),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleConditionOperandArray{
 //							&zpa.PolicyAccessRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("SCIM_GROUP"),
@@ -75,26 +70,23 @@ import (
 //								Rhs:        pulumi.String(engineering.Id),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleConditionOperandArray{
 //							&zpa.PolicyAccessRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("CHROME_ENTERPRISE"),
-//								EntryValues: []map[string]interface{}{
-//									map[string]interface{}{
-//										"lhs": "managed",
-//										"rhs": "true",
-//									},
-//									map[string]interface{}{
-//										"lhs": "managed",
-//										"rhs": "false",
-//									},
-//								},
+//								Lhs:        pulumi.String("managed"),
+//								Rhs:        pulumi.String("true"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("ALLOW"),
+//				Operator:    pulumi.String("AND"),
 //			})
 //			if err != nil {
 //				return err
@@ -130,13 +122,8 @@ import (
 //			ctx.Export("availableValues", displayName.Values)
 //			// Create Policy Access Rule using SCIM attribute value
 //			_, err = zpa.NewPolicyAccessRule(ctx, "scim_example", &zpa.PolicyAccessRuleArgs{
-//				Name:        pulumi.String("SCIM Attribute Example"),
-//				Description: pulumi.String("Policy rule filtering by SCIM attribute value"),
-//				Action:      pulumi.String("ALLOW"),
-//				Operator:    pulumi.String("AND"),
 //				Conditions: zpa.PolicyAccessRuleConditionArray{
 //					&zpa.PolicyAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyAccessRuleConditionOperandArray{
 //							&zpa.PolicyAccessRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("SCIM"),
@@ -145,8 +132,13 @@ import (
 //								Rhs:        pulumi.String("John Smith"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("SCIM Attribute Example"),
+//				Description: pulumi.String("Policy rule filtering by SCIM attribute value"),
+//				Action:      pulumi.String("ALLOW"),
+//				Operator:    pulumi.String("AND"),
 //			})
 //			if err != nil {
 //				return err
@@ -161,23 +153,29 @@ import (
 //
 // ## LHS and RHS Values
 //
-// | Object Type | LHS| RHS
-// |----------|-----------|----------
+// | Object Type | LHS | RHS |
+// |----------|-----------|----------|
 // | APP | “"id"“ | “applicationSegmentId“ |
 // | APP_GROUP | “"id"“ | “segmentGroupId“|
-// | CLIENT_TYPE | “"id"“ | “zpnClientTypeZappl“, “zpnClientTypeExporter“, “zpnClientTypeBrowserIsolation“, “zpnClientTypeIpAnchoring“, “zpnClientTypeEdgeConnector“, “zpnClientTypeBranchConnector“,  “zpnClientTypeZappPartner“, “zpnClientTypeZapp“  |
+// | CLIENT_TYPE | “"id"“ | “zpnClientTypeZapp“, “zpnClientTypeExporter“, “zpnClientTypeExporterNoauth“, “zpnClientTypeIpAnchoring“, “zpnClientTypeBrowserIsolation“, “zpnClientTypeMachineTunnel“, “zpnClientTypeEdgeConnector“, “zpnClientTypeSlogger“, “zpnClientTypeBranchConnector“, “zpnClientTypeZappPartner“, “zpnClientTypeVdi“ |
 // | EDGE_CONNECTOR_GROUP | “"id"“ | “<edge_connector_id>“ |
+// | BRANCH_CONNECTOR_GROUP | “"id"“ | “branchConnectorGroupId“ |
+// | LOCATION | “"id"“ | “locationId“ |
 // | IDP | “"id"“ | “identityProviderId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
-// | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
-// | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ / “"false"“ |
+// | SCIM | “scimAttributeId“ (also set `idpId`) | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
+// | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ |
 // | MACHINE_GRP | “"id"“ | “machineGroupId“ |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 // | TRUSTED_NETWORK | “networkId“  | “"true"“ |
-// | COUNTRY_CODE | [2 Letter ISO3166 Alpha2](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)  | “"true"“ / “"false"“ |
+// | [COUNTRY_CODE](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) | [2 Letter ISO3166 Alpha2](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)  | “"true"“ / “"false"“ |
 // | RISK_FACTOR_TYPE | “ZIA“  | “"UNKNOWN", "LOW", "MEDIUM", "HIGH", "CRITICAL"“ |
 // | CHROME_ENTERPRISE | “managed“  | “"true" / "false"“ |
+// | CHROME_POSTURE_PROFILE | “"id"“ | “managedBrowserProfileId“ |
+// | WORKLOAD_TAG_GROUP | “"id"“ | “workloadTagGroupId“ |
+// | ENTITY_TAG_GRP | “"id"“ | “tagGroupId“ |
+// | ENTITY_TAG_VAL | “"id"“ | “tagValueId“ |
 //
 // ## Import
 //
@@ -209,9 +207,11 @@ type PolicyAccessRule struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolOutput `pulumi:"defaultRule"`
 	// This is the description of the access policy rule.
-	Description    pulumi.StringPtrOutput `pulumi:"description"`
-	LssDefaultRule pulumi.BoolPtrOutput   `pulumi:"lssDefaultRule"`
-	MicrotenantId  pulumi.StringOutput    `pulumi:"microtenantId"`
+	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrOutput `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          pulumi.BoolPtrOutput `pulumi:"lssDefaultRule"`
+	MicrotenantId                           pulumi.StringOutput  `pulumi:"microtenantId"`
 	// This is the name of the policy rule.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Supported values: `AND`, `OR`
@@ -276,9 +276,11 @@ type policyAccessRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy rule.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy rule.
 	Name *string `pulumi:"name"`
 	// Supported values: `AND`, `OR`
@@ -314,9 +316,11 @@ type PolicyAccessRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy rule.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy rule.
 	Name pulumi.StringPtrInput
 	// Supported values: `AND`, `OR`
@@ -340,6 +344,12 @@ func (PolicyAccessRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessRuleState)(nil)).Elem()
 }
 
+// PolicyAccessRuleExists checks whether an existing PolicyAccessRule resource with the given ID exists.
+func PolicyAccessRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessRule:PolicyAccessRule", id, state, "", opts...)
+}
+
 type policyAccessRuleArgs struct {
 	// This is for providing the rule action. Supported values: `ALLOW`, `DENY`, and `REQUIRE_APPROVAL`
 	Action *string `pulumi:"action"`
@@ -356,9 +366,11 @@ type policyAccessRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy rule.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy rule.
 	Name *string `pulumi:"name"`
 	// Supported values: `AND`, `OR`
@@ -395,9 +407,11 @@ type PolicyAccessRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy rule.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy rule.
 	Name pulumi.StringPtrInput
 	// Supported values: `AND`, `OR`
@@ -545,6 +559,11 @@ func (o PolicyAccessRuleOutput) DefaultRule() pulumi.BoolOutput {
 // This is the description of the access policy rule.
 func (o PolicyAccessRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyAccessRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// This is for enabling device posture failure notification.
+func (o PolicyAccessRuleOutput) DevicePostureFailureNotificationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyAccessRule) pulumi.BoolPtrOutput { return v.DevicePostureFailureNotificationEnabled }).(pulumi.BoolPtrOutput)
 }
 
 func (o PolicyAccessRuleOutput) LssDefaultRule() pulumi.BoolPtrOutput {

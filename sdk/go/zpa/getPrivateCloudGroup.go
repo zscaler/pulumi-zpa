@@ -111,12 +111,8 @@ type LookupPrivateCloudGroupResult struct {
 }
 
 func LookupPrivateCloudGroupOutput(ctx *pulumi.Context, args LookupPrivateCloudGroupOutputArgs, opts ...pulumi.InvokeOption) LookupPrivateCloudGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupPrivateCloudGroupResultOutput, error) {
-			args := v.(LookupPrivateCloudGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getPrivateCloudGroup:getPrivateCloudGroup", args, LookupPrivateCloudGroupResultOutput{}, options).(LookupPrivateCloudGroupResultOutput), nil
-		}).(LookupPrivateCloudGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPrivateCloudGroup:getPrivateCloudGroup", args, LookupPrivateCloudGroupResultOutput{}, options).(LookupPrivateCloudGroupResultOutput)
 }
 
 // A collection of arguments for invoking getPrivateCloudGroup.

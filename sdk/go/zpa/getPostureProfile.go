@@ -181,12 +181,8 @@ type GetPostureProfileResult struct {
 }
 
 func GetPostureProfileOutput(ctx *pulumi.Context, args GetPostureProfileOutputArgs, opts ...pulumi.InvokeOption) GetPostureProfileResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetPostureProfileResultOutput, error) {
-			args := v.(GetPostureProfileArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getPostureProfile:getPostureProfile", args, GetPostureProfileResultOutput{}, options).(GetPostureProfileResultOutput), nil
-		}).(GetPostureProfileResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPostureProfile:getPostureProfile", args, GetPostureProfileResultOutput{}, options).(GetPostureProfileResultOutput)
 }
 
 // A collection of arguments for invoking getPostureProfile.

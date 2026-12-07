@@ -103,12 +103,8 @@ type GetCloudConnectorGroupResult struct {
 }
 
 func GetCloudConnectorGroupOutput(ctx *pulumi.Context, args GetCloudConnectorGroupOutputArgs, opts ...pulumi.InvokeOption) GetCloudConnectorGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetCloudConnectorGroupResultOutput, error) {
-			args := v.(GetCloudConnectorGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getCloudConnectorGroup:getCloudConnectorGroup", args, GetCloudConnectorGroupResultOutput{}, options).(GetCloudConnectorGroupResultOutput), nil
-		}).(GetCloudConnectorGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getCloudConnectorGroup:getCloudConnectorGroup", args, GetCloudConnectorGroupResultOutput{}, options).(GetCloudConnectorGroupResultOutput)
 }
 
 // A collection of arguments for invoking getCloudConnectorGroup.

@@ -60,9 +60,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPolicyPortalAccessRule(ctx, "example", &zpa.PolicyPortalAccessRuleArgs{
-//				Name:        pulumi.String("Portal Access Rule"),
-//				Description: pulumi.String("Allow portal access with specific capabilities"),
-//				Action:      pulumi.String("CHECK_PRIVILEGED_PORTAL_CAPABILITIES"),
 //				PrivilegedPortalCapabilities: &zpa.PolicyPortalAccessRulePrivilegedPortalCapabilitiesArgs{
 //					DeleteFile:            pulumi.Bool(true),
 //					AccessUninspectedFile: pulumi.Bool(true),
@@ -71,7 +68,6 @@ import (
 //				},
 //				Conditions: zpa.PolicyPortalAccessRuleConditionArray{
 //					&zpa.PolicyPortalAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyPortalAccessRuleConditionOperandArray{
 //							&zpa.PolicyPortalAccessRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("PRIVILEGE_PORTAL"),
@@ -80,12 +76,11 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyPortalAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyPortalAccessRuleConditionOperandArray{
 //							&zpa.PolicyPortalAccessRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("COUNTRY_CODE"),
 //								EntryValues: zpa.PolicyPortalAccessRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyPortalAccessRuleConditionOperandEntryValueArgs{
 //										Lhs: pulumi.String("BR"),
@@ -96,23 +91,23 @@ import (
 //										Rhs: pulumi.String("true"),
 //									},
 //								},
+//								ObjectType: pulumi.String("COUNTRY_CODE"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyPortalAccessRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyPortalAccessRuleConditionOperandArray{
 //							&zpa.PolicyPortalAccessRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyPortalAccessRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyPortalAccessRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@acme.com"),
 //										Lhs: pulumi.String(emailUserSso.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyPortalAccessRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyPortalAccessRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyPortalAccessRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -123,10 +118,15 @@ import (
 //										Lhs: pulumi.String(this.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Portal Access Rule"),
+//				Description: pulumi.String("Allow portal access with specific capabilities"),
+//				Action:      pulumi.String("CHECK_PRIVILEGED_PORTAL_CAPABILITIES"),
 //			})
 //			if err != nil {
 //				return err
@@ -144,7 +144,7 @@ import (
 // | PRIVILEGE_PORTAL  | `NA` | `NA` | “userPortalId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | COUNTRY_CODE | [2 Letter ISO3166 Alpha2](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)  | “"true"“ |
 //
 // ## Import
@@ -234,6 +234,12 @@ type PolicyPortalAccessRuleState struct {
 
 func (PolicyPortalAccessRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyPortalAccessRuleState)(nil)).Elem()
+}
+
+// PolicyPortalAccessRuleExists checks whether an existing PolicyPortalAccessRule resource with the given ID exists.
+func PolicyPortalAccessRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyPortalAccessRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyPortalAccessRule:PolicyPortalAccessRule", id, state, "", opts...)
 }
 
 type policyPortalAccessRuleArgs struct {

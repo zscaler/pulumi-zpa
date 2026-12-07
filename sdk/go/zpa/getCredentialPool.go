@@ -103,12 +103,8 @@ type GetCredentialPoolResult struct {
 }
 
 func GetCredentialPoolOutput(ctx *pulumi.Context, args GetCredentialPoolOutputArgs, opts ...pulumi.InvokeOption) GetCredentialPoolResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetCredentialPoolResultOutput, error) {
-			args := v.(GetCredentialPoolArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getCredentialPool:getCredentialPool", args, GetCredentialPoolResultOutput{}, options).(GetCredentialPoolResultOutput), nil
-		}).(GetCredentialPoolResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getCredentialPool:getCredentialPool", args, GetCredentialPoolResultOutput{}, options).(GetCredentialPoolResultOutput)
 }
 
 // A collection of arguments for invoking getCredentialPool.

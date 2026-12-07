@@ -182,6 +182,12 @@ func (BrowserAccessState) ElementType() reflect.Type {
 	return reflect.TypeOf((*browserAccessState)(nil)).Elem()
 }
 
+// BrowserAccessExists checks whether an existing BrowserAccess resource with the given ID exists.
+func BrowserAccessExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BrowserAccessState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/browserAccess:BrowserAccess", id, state, "", opts...)
+}
+
 type browserAccessArgs struct {
 	// Indicates whether users can bypass ZPA to access applications. Default: NEVER. Supported values: ALWAYS, NEVER, ON_NET. The value NEVER indicates the use of the client forwarding policy.
 	BypassType     *string                      `pulumi:"bypassType"`

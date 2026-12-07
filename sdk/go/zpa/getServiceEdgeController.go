@@ -110,12 +110,8 @@ type GetServiceEdgeControllerResult struct {
 }
 
 func GetServiceEdgeControllerOutput(ctx *pulumi.Context, args GetServiceEdgeControllerOutputArgs, opts ...pulumi.InvokeOption) GetServiceEdgeControllerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetServiceEdgeControllerResultOutput, error) {
-			args := v.(GetServiceEdgeControllerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getServiceEdgeController:getServiceEdgeController", args, GetServiceEdgeControllerResultOutput{}, options).(GetServiceEdgeControllerResultOutput), nil
-		}).(GetServiceEdgeControllerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getServiceEdgeController:getServiceEdgeController", args, GetServiceEdgeControllerResultOutput{}, options).(GetServiceEdgeControllerResultOutput)
 }
 
 // A collection of arguments for invoking getServiceEdgeController.

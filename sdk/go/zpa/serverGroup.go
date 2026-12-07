@@ -56,10 +56,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewServerGroup(ctx, "example", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(true),
 //				AppConnectorGroups: zpa.ServerGroupAppConnectorGroupArray{
 //					&zpa.ServerGroupAppConnectorGroupArgs{
 //						Ids: pulumi.StringArray{
@@ -67,6 +63,10 @@ import (
 //						},
 //					},
 //				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(true),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleConnectorGroup,
 //			}))
@@ -123,17 +123,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewServerGroup(ctx, "example", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(false),
-//				Servers: zpa.ServerGroupServerArray{
-//					&zpa.ServerGroupServerArgs{
-//						Ids: pulumi.StringArray{
-//							exampleApplicationServer.ID(),
-//						},
-//					},
-//				},
 //				AppConnectorGroups: zpa.ServerGroupAppConnectorGroupArray{
 //					&zpa.ServerGroupAppConnectorGroupArgs{
 //						Ids: pulumi.StringArray{
@@ -141,6 +130,17 @@ import (
 //						},
 //					},
 //				},
+//				Servers: zpa.ServerGroupServerArray{
+//					&zpa.ServerGroupServerArgs{
+//						Ids: pulumi.StringArray{
+//							exampleApplicationServer.ID(),
+//						},
+//					},
+//				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(false),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleConnectorGroup,
 //				server,
@@ -188,14 +188,8 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewServerGroup(ctx, "example", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(true),
-//				ExtranetEnabled:  pulumi.Bool(true),
 //				ExtranetDtos: zpa.ServerGroupExtranetDtoArray{
 //					&zpa.ServerGroupExtranetDtoArgs{
-//						ZpnErId: pulumi.String(thisGetExtranetResourcePartner.Id),
 //						LocationDtos: zpa.ServerGroupExtranetDtoLocationDtoArray{
 //							&zpa.ServerGroupExtranetDtoLocationDtoArgs{
 //								Id: pulumi.String(this.Id),
@@ -206,8 +200,14 @@ import (
 //								Id: pulumi.String(thisGetLocationGroupController.Id),
 //							},
 //						},
+//						ZpnErId: pulumi.String(thisGetExtranetResourcePartner.Id),
 //					},
 //				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(true),
+//				ExtranetEnabled:  pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -338,6 +338,12 @@ type ServerGroupState struct {
 
 func (ServerGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverGroupState)(nil)).Elem()
+}
+
+// ServerGroupExists checks whether an existing ServerGroup resource with the given ID exists.
+func ServerGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/serverGroup:ServerGroup", id, state, "", opts...)
 }
 
 type serverGroupArgs struct {

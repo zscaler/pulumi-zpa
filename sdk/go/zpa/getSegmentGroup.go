@@ -82,12 +82,8 @@ type LookupSegmentGroupResult struct {
 }
 
 func LookupSegmentGroupOutput(ctx *pulumi.Context, args LookupSegmentGroupOutputArgs, opts ...pulumi.InvokeOption) LookupSegmentGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupSegmentGroupResultOutput, error) {
-			args := v.(LookupSegmentGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getSegmentGroup:getSegmentGroup", args, LookupSegmentGroupResultOutput{}, options).(LookupSegmentGroupResultOutput), nil
-		}).(LookupSegmentGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getSegmentGroup:getSegmentGroup", args, LookupSegmentGroupResultOutput{}, options).(LookupSegmentGroupResultOutput)
 }
 
 // A collection of arguments for invoking getSegmentGroup.

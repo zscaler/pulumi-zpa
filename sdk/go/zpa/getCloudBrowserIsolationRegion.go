@@ -64,12 +64,8 @@ type GetCloudBrowserIsolationRegionResult struct {
 }
 
 func GetCloudBrowserIsolationRegionOutput(ctx *pulumi.Context, args GetCloudBrowserIsolationRegionOutputArgs, opts ...pulumi.InvokeOption) GetCloudBrowserIsolationRegionResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetCloudBrowserIsolationRegionResultOutput, error) {
-			args := v.(GetCloudBrowserIsolationRegionArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationRegion:getCloudBrowserIsolationRegion", args, GetCloudBrowserIsolationRegionResultOutput{}, options).(GetCloudBrowserIsolationRegionResultOutput), nil
-		}).(GetCloudBrowserIsolationRegionResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationRegion:getCloudBrowserIsolationRegion", args, GetCloudBrowserIsolationRegionResultOutput{}, options).(GetCloudBrowserIsolationRegionResultOutput)
 }
 
 // A collection of arguments for invoking getCloudBrowserIsolationRegion.

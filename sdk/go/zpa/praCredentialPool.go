@@ -42,8 +42,6 @@ import (
 //			}
 //			// Creates Credential Pool of Type "USERNAME_PASSWORD"
 //			_, err = zpa.NewPraCredentialPool(ctx, "this", &zpa.PraCredentialPoolArgs{
-//				Name:           pulumi.String("PRACredentialPool01"),
-//				CredentialType: pulumi.String("USERNAME_PASSWORD"),
 //				Credentials: zpa.PraCredentialPoolCredentialArray{
 //					&zpa.PraCredentialPoolCredentialArgs{
 //						Ids: pulumi.StringArray{
@@ -51,6 +49,8 @@ import (
 //						},
 //					},
 //				},
+//				Name:           pulumi.String("PRACredentialPool01"),
+//				CredentialType: pulumi.String("USERNAME_PASSWORD"),
 //			})
 //			if err != nil {
 //				return err
@@ -145,6 +145,12 @@ type PraCredentialPoolState struct {
 
 func (PraCredentialPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*praCredentialPoolState)(nil)).Elem()
+}
+
+// PraCredentialPoolExists checks whether an existing PraCredentialPool resource with the given ID exists.
+func PraCredentialPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PraCredentialPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/praCredentialPool:PraCredentialPool", id, state, "", opts...)
 }
 
 type praCredentialPoolArgs struct {

@@ -17,6 +17,8 @@ import (
 //
 // The **zpa_application_segment_inspection** resource creates an inspection application segment in the Zscaler Private Access cloud. This resource can then be referenced in an access policy inspection rule. This resource supports Inspection for both `HTTP` and `HTTPS`.
 //
+// > **NOTE: This is the only resource that supports AppProtection and Active Directory Inspection.** The segment-level **Auto App Protection** (`autoAppProtectEnabled`) and **Active Directory Inspection** (`adpEnabled`) settings, and the per-application **Use Untrusted Certificates** option (`trustUntrustedCert`), are supported exclusively here. Enabling Auto App Protection or Active Directory Inspection on a segment in the ZPA Admin Portal converts it into an inspection application segment: if that segment is currently managed by `ApplicationSegment`, import it into this resource and remove it from `ApplicationSegment`. Continuing to manage a converted segment with `ApplicationSegment` is not supported — that resource has no inspection attributes, so any update it applies disables these settings.
+//
 // ## Example Usage
 //
 // ```go
@@ -38,27 +40,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewApplicationSegmentInspection(ctx, "this", &zpa.ApplicationSegmentInspectionArgs{
-//				Name:            pulumi.String("ZPA_Inspection_Example"),
-//				Description:     pulumi.String("ZPA_Inspection_Example"),
-//				Enabled:         pulumi.Bool(true),
-//				HealthReporting: pulumi.String("ON_ACCESS"),
-//				BypassType:      pulumi.String("NEVER"),
-//				IsCnameEnabled:  pulumi.Bool(true),
-//				TcpPortRanges: pulumi.StringArray{
-//					pulumi.String("443"),
-//					pulumi.String("443"),
-//				},
-//				DomainNames: pulumi.StringArray{
-//					pulumi.String("jenkins.example.com"),
-//				},
-//				SegmentGroupId: pulumi.Any(thisZpaSegmentGroup.Id),
-//				ServerGroups: zpa.ApplicationSegmentInspectionServerGroupArray{
-//					&zpa.ApplicationSegmentInspectionServerGroupArgs{
-//						Ids: pulumi.StringArray{
-//							thisZpaServerGroup.Id,
-//						},
-//					},
-//				},
 //				CommonAppsDtos: zpa.ApplicationSegmentInspectionCommonAppsDtoArray{
 //					&zpa.ApplicationSegmentInspectionCommonAppsDtoArgs{
 //						AppsConfigs: zpa.ApplicationSegmentInspectionCommonAppsDtoAppsConfigArray{
@@ -74,6 +55,27 @@ import (
 //						},
 //					},
 //				},
+//				ServerGroups: zpa.ApplicationSegmentInspectionServerGroupArray{
+//					&zpa.ApplicationSegmentInspectionServerGroupArgs{
+//						Ids: pulumi.StringArray{
+//							thisZpaServerGroup.Id,
+//						},
+//					},
+//				},
+//				Name:            pulumi.String("ZPA_Inspection_Example"),
+//				Description:     pulumi.String("ZPA_Inspection_Example"),
+//				Enabled:         pulumi.Bool(true),
+//				HealthReporting: pulumi.String("ON_ACCESS"),
+//				BypassType:      pulumi.String("NEVER"),
+//				IsCnameEnabled:  pulumi.Bool(true),
+//				TcpPortRanges: pulumi.StringArray{
+//					pulumi.String("443"),
+//					pulumi.String("443"),
+//				},
+//				DomainNames: pulumi.StringArray{
+//					pulumi.String("jenkins.example.com"),
+//				},
+//				SegmentGroupId: pulumi.Any(thisZpaSegmentGroup.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -105,7 +107,7 @@ type ApplicationSegmentInspection struct {
 
 	// Indicates if Active Directory Inspection is enabled or not for the application. This allows the application segment's traffic to be inspected by Active Directory (AD) Protection.
 	AdpEnabled pulumi.BoolOutput `pulumi:"adpEnabled"`
-	// If autoAppProtectEnabled is set to true, this field indicates if the application segment’s traffic is inspected by AppProtection.
+	// Enables Auto App Protection, so the application segment's traffic is inspected by AppProtection. When true, the API manages the protocol of every common_apps_dto.apps_config entry itself and reports it as DYNAMIC; applicationProtocol must still be set (the API requires it) and the provider keeps the configured value in state.
 	AutoAppProtectEnabled pulumi.BoolOutput `pulumi:"autoAppProtectEnabled"`
 	BypassOnReauth        pulumi.BoolOutput `pulumi:"bypassOnReauth"`
 	// Indicates whether users can bypass ZPA to access applications. Default: NEVER. Supported values: ALWAYS, NEVER, ON_NET. The value NEVER indicates the use of the client forwarding policy.
@@ -190,7 +192,7 @@ func GetApplicationSegmentInspection(ctx *pulumi.Context,
 type applicationSegmentInspectionState struct {
 	// Indicates if Active Directory Inspection is enabled or not for the application. This allows the application segment's traffic to be inspected by Active Directory (AD) Protection.
 	AdpEnabled *bool `pulumi:"adpEnabled"`
-	// If autoAppProtectEnabled is set to true, this field indicates if the application segment’s traffic is inspected by AppProtection.
+	// Enables Auto App Protection, so the application segment's traffic is inspected by AppProtection. When true, the API manages the protocol of every common_apps_dto.apps_config entry itself and reports it as DYNAMIC; applicationProtocol must still be set (the API requires it) and the provider keeps the configured value in state.
 	AutoAppProtectEnabled *bool `pulumi:"autoAppProtectEnabled"`
 	BypassOnReauth        *bool `pulumi:"bypassOnReauth"`
 	// Indicates whether users can bypass ZPA to access applications. Default: NEVER. Supported values: ALWAYS, NEVER, ON_NET. The value NEVER indicates the use of the client forwarding policy.
@@ -240,7 +242,7 @@ type applicationSegmentInspectionState struct {
 type ApplicationSegmentInspectionState struct {
 	// Indicates if Active Directory Inspection is enabled or not for the application. This allows the application segment's traffic to be inspected by Active Directory (AD) Protection.
 	AdpEnabled pulumi.BoolPtrInput
-	// If autoAppProtectEnabled is set to true, this field indicates if the application segment’s traffic is inspected by AppProtection.
+	// Enables Auto App Protection, so the application segment's traffic is inspected by AppProtection. When true, the API manages the protocol of every common_apps_dto.apps_config entry itself and reports it as DYNAMIC; applicationProtocol must still be set (the API requires it) and the provider keeps the configured value in state.
 	AutoAppProtectEnabled pulumi.BoolPtrInput
 	BypassOnReauth        pulumi.BoolPtrInput
 	// Indicates whether users can bypass ZPA to access applications. Default: NEVER. Supported values: ALWAYS, NEVER, ON_NET. The value NEVER indicates the use of the client forwarding policy.
@@ -291,10 +293,16 @@ func (ApplicationSegmentInspectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationSegmentInspectionState)(nil)).Elem()
 }
 
+// ApplicationSegmentInspectionExists checks whether an existing ApplicationSegmentInspection resource with the given ID exists.
+func ApplicationSegmentInspectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationSegmentInspectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/applicationSegmentInspection:ApplicationSegmentInspection", id, state, "", opts...)
+}
+
 type applicationSegmentInspectionArgs struct {
 	// Indicates if Active Directory Inspection is enabled or not for the application. This allows the application segment's traffic to be inspected by Active Directory (AD) Protection.
 	AdpEnabled *bool `pulumi:"adpEnabled"`
-	// If autoAppProtectEnabled is set to true, this field indicates if the application segment’s traffic is inspected by AppProtection.
+	// Enables Auto App Protection, so the application segment's traffic is inspected by AppProtection. When true, the API manages the protocol of every common_apps_dto.apps_config entry itself and reports it as DYNAMIC; applicationProtocol must still be set (the API requires it) and the provider keeps the configured value in state.
 	AutoAppProtectEnabled *bool `pulumi:"autoAppProtectEnabled"`
 	BypassOnReauth        *bool `pulumi:"bypassOnReauth"`
 	// Indicates whether users can bypass ZPA to access applications. Default: NEVER. Supported values: ALWAYS, NEVER, ON_NET. The value NEVER indicates the use of the client forwarding policy.
@@ -345,7 +353,7 @@ type applicationSegmentInspectionArgs struct {
 type ApplicationSegmentInspectionArgs struct {
 	// Indicates if Active Directory Inspection is enabled or not for the application. This allows the application segment's traffic to be inspected by Active Directory (AD) Protection.
 	AdpEnabled pulumi.BoolPtrInput
-	// If autoAppProtectEnabled is set to true, this field indicates if the application segment’s traffic is inspected by AppProtection.
+	// Enables Auto App Protection, so the application segment's traffic is inspected by AppProtection. When true, the API manages the protocol of every common_apps_dto.apps_config entry itself and reports it as DYNAMIC; applicationProtocol must still be set (the API requires it) and the provider keeps the configured value in state.
 	AutoAppProtectEnabled pulumi.BoolPtrInput
 	BypassOnReauth        pulumi.BoolPtrInput
 	// Indicates whether users can bypass ZPA to access applications. Default: NEVER. Supported values: ALWAYS, NEVER, ON_NET. The value NEVER indicates the use of the client forwarding policy.
@@ -484,7 +492,7 @@ func (o ApplicationSegmentInspectionOutput) AdpEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ApplicationSegmentInspection) pulumi.BoolOutput { return v.AdpEnabled }).(pulumi.BoolOutput)
 }
 
-// If autoAppProtectEnabled is set to true, this field indicates if the application segment’s traffic is inspected by AppProtection.
+// Enables Auto App Protection, so the application segment's traffic is inspected by AppProtection. When true, the API manages the protocol of every common_apps_dto.apps_config entry itself and reports it as DYNAMIC; applicationProtocol must still be set (the API requires it) and the provider keeps the configured value in state.
 func (o ApplicationSegmentInspectionOutput) AutoAppProtectEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ApplicationSegmentInspection) pulumi.BoolOutput { return v.AutoAppProtectEnabled }).(pulumi.BoolOutput)
 }

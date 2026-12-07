@@ -32,30 +32,6 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := zpa.NewApplicationSegmentPRA(ctx, "this", &zpa.ApplicationSegmentPRAArgs{
-//				Name:            pulumi.String("PRA_Example"),
-//				Description:     pulumi.String("PRA_Example"),
-//				Enabled:         pulumi.Bool(true),
-//				HealthReporting: pulumi.String("ON_ACCESS"),
-//				BypassType:      pulumi.String("NEVER"),
-//				IsCnameEnabled:  pulumi.Bool(true),
-//				TcpPortRanges: pulumi.StringArray{
-//					pulumi.String("22"),
-//					pulumi.String("22"),
-//					pulumi.String("3389"),
-//					pulumi.String("3389"),
-//				},
-//				DomainNames: pulumi.StringArray{
-//					pulumi.String("ssh_pra.example.com"),
-//					pulumi.String("rdp_pra.example.com"),
-//				},
-//				SegmentGroupId: pulumi.Any(thisZpaSegmentGroup.Id),
-//				ServerGroups: zpa.ApplicationSegmentPRAServerGroupArray{
-//					&zpa.ApplicationSegmentPRAServerGroupArgs{
-//						Ids: pulumi.StringArray{
-//							thisZpaServerGroup.Id,
-//						},
-//					},
-//				},
 //				CommonAppsDtos: zpa.ApplicationSegmentPRACommonAppsDtoArray{
 //					&zpa.ApplicationSegmentPRACommonAppsDtoArgs{
 //						AppsConfigs: zpa.ApplicationSegmentPRACommonAppsDtoAppsConfigArray{
@@ -81,6 +57,30 @@ import (
 //						},
 //					},
 //				},
+//				ServerGroups: zpa.ApplicationSegmentPRAServerGroupArray{
+//					&zpa.ApplicationSegmentPRAServerGroupArgs{
+//						Ids: pulumi.StringArray{
+//							thisZpaServerGroup.Id,
+//						},
+//					},
+//				},
+//				Name:            pulumi.String("PRA_Example"),
+//				Description:     pulumi.String("PRA_Example"),
+//				Enabled:         pulumi.Bool(true),
+//				HealthReporting: pulumi.String("ON_ACCESS"),
+//				BypassType:      pulumi.String("NEVER"),
+//				IsCnameEnabled:  pulumi.Bool(true),
+//				TcpPortRanges: pulumi.StringArray{
+//					pulumi.String("22"),
+//					pulumi.String("22"),
+//					pulumi.String("3389"),
+//					pulumi.String("3389"),
+//				},
+//				DomainNames: pulumi.StringArray{
+//					pulumi.String("ssh_pra.example.com"),
+//					pulumi.String("rdp_pra.example.com"),
+//				},
+//				SegmentGroupId: pulumi.Any(thisZpaSegmentGroup.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -272,6 +272,12 @@ type ApplicationSegmentPRAState struct {
 
 func (ApplicationSegmentPRAState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationSegmentPRAState)(nil)).Elem()
+}
+
+// ApplicationSegmentPRAExists checks whether an existing ApplicationSegmentPRA resource with the given ID exists.
+func ApplicationSegmentPRAExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationSegmentPRAState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/applicationSegmentPRA:ApplicationSegmentPRA", id, state, "", opts...)
 }
 
 type applicationSegmentPRAArgs struct {

@@ -27,7 +27,7 @@ import (
 // | CONSOLE |   |  | “praConsoleId“
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 //
 // ## Import
 //
@@ -119,6 +119,12 @@ type PolicyAccessCredentialRuleState struct {
 
 func (PolicyAccessCredentialRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessCredentialRuleState)(nil)).Elem()
+}
+
+// PolicyAccessCredentialRuleExists checks whether an existing PolicyAccessCredentialRule resource with the given ID exists.
+func PolicyAccessCredentialRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessCredentialRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessCredentialRule:PolicyAccessCredentialRule", id, state, "", opts...)
 }
 
 type policyAccessCredentialRuleArgs struct {

@@ -217,6 +217,12 @@ func (ApplicationServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationServerState)(nil)).Elem()
 }
 
+// ApplicationServerExists checks whether an existing ApplicationServer resource with the given ID exists.
+func ApplicationServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/applicationServer:ApplicationServer", id, state, "", opts...)
+}
+
 type applicationServerArgs struct {
 	// This field defines the domain or IP address of the server.
 	Address string `pulumi:"address"`

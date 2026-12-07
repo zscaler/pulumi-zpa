@@ -11,7 +11,9 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
-// Use exponential back off strategy for rate limits.
+// Deprecated and ignored. Retry back-off is handled automatically and this attribute has no effect.
+//
+// Deprecated: This attribute has never had any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically by the provider.
 func GetBackoff(ctx *pulumi.Context) bool {
 	return config.GetBool(ctx, "zpa:backoff")
 }
@@ -60,12 +62,14 @@ func GetHttpProxy(ctx *pulumi.Context) string {
 	return config.Get(ctx, "zpa:httpProxy")
 }
 
-// maximum number of retries to attempt before erroring out.
+// Maximum number of times a rate-limited or transiently failing request is retried before the operation fails. Default and maximum: 100. Does not affect request throughput; lowering it only makes runs fail sooner under sustained rate limiting.
 func GetMaxRetries(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "zpa:maxRetries")
 }
 
-// maximum seconds to wait when rate limit is hit. We use exponential backoffs when backoff is enabled.
+// Deprecated and ignored. Previously set the maximum wait between retries of a rate-limited request. Retry back-off is now handled automatically and this attribute has no effect.
+//
+// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically: the provider honours the Retry-After interval returned by the API and grows the wait between retries on its own.
 func GetMaxWaitSeconds(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "zpa:maxWaitSeconds")
 }
@@ -75,12 +79,16 @@ func GetMicrotenantId(ctx *pulumi.Context) string {
 	return config.Get(ctx, "zpa:microtenantId")
 }
 
-// minimum seconds to wait when rate limit is hit. We use exponential backoffs when backoff is enabled.
+// Deprecated and ignored. Previously set the minimum wait between retries of a rate-limited request. Retry back-off is now handled automatically and this attribute has no effect.
+//
+// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. Retry back-off is handled automatically: the provider honours the Retry-After interval returned by the API and grows the wait between retries on its own.
 func GetMinWaitSeconds(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "zpa:minWaitSeconds")
 }
 
-// Number of concurrent requests to make within a resource where bulk operations are not possible. Take note of https://help.zscaler.com/zpa/understanding-rate-limiting.
+// Deprecated and ignored. Previously limited the number of concurrent API requests. Rate limiting is now handled automatically and this attribute has no effect.
+//
+// Deprecated: This attribute no longer has any effect and will be removed in a future major release. Remove it from the provider block. API rate limits are handled automatically: the provider honours the Retry-After header returned on a 429 response and retries transparently.
 func GetParallelism(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "zpa:parallelism")
 }
@@ -98,9 +106,14 @@ func GetPrivateKey(ctx *pulumi.Context) string {
 	return value
 }
 
-// Timeout for single request (in seconds) which is made to Zscaler, the default is `0` (means no limit is set). The maximum value can be `300`.
+// Timeout in seconds for a single HTTP request to the Zscaler API. Default: 240. Accepted values: 0-300, where 0 selects the SDK's built-in 60-second timeout. Does not affect request throughput.
 func GetRequestTimeout(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "zpa:requestTimeout")
+}
+
+// Skip credentials validation and API client initialization entirely. Intended for configurations where every zpa_* resource and data source is conditionally disabled (e.g., count = 0) and no API call will ever be made, such as multi-environment deployments where Zscaler is not present in every environment. Any resource or data source that does attempt an API call will fail with an explanatory error. Can also be sourced from the ZSCALER_SKIP_CREDENTIALS_VALIDATION environment variable.
+func GetSkipCredentialsValidation(ctx *pulumi.Context) bool {
+	return config.GetBool(ctx, "zpa:skipCredentialsValidation")
 }
 
 // Enables interaction with the ZPA legacy API framework

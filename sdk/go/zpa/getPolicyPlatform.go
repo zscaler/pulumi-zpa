@@ -67,10 +67,8 @@ type GetPolicyPlatformResult struct {
 }
 
 func GetPolicyPlatformOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetPolicyPlatformResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetPolicyPlatformResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("zpa:index/getPolicyPlatform:getPolicyPlatform", nil, GetPolicyPlatformResultOutput{}, options).(GetPolicyPlatformResultOutput), nil
-	}).(GetPolicyPlatformResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPolicyPlatform:getPolicyPlatform", nil, GetPolicyPlatformResultOutput{}, options).(GetPolicyPlatformResultOutput)
 }
 
 // A collection of values returned by getPolicyPlatform.

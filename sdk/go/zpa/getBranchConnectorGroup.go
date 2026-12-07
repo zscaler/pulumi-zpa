@@ -89,12 +89,8 @@ type GetBranchConnectorGroupResult struct {
 }
 
 func GetBranchConnectorGroupOutput(ctx *pulumi.Context, args GetBranchConnectorGroupOutputArgs, opts ...pulumi.InvokeOption) GetBranchConnectorGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetBranchConnectorGroupResultOutput, error) {
-			args := v.(GetBranchConnectorGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getBranchConnectorGroup:getBranchConnectorGroup", args, GetBranchConnectorGroupResultOutput{}, options).(GetBranchConnectorGroupResultOutput), nil
-		}).(GetBranchConnectorGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getBranchConnectorGroup:getBranchConnectorGroup", args, GetBranchConnectorGroupResultOutput{}, options).(GetBranchConnectorGroupResultOutput)
 }
 
 // A collection of arguments for invoking getBranchConnectorGroup.

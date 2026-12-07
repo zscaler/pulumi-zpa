@@ -116,6 +116,12 @@ func (EmergencyAccessUserState) ElementType() reflect.Type {
 	return reflect.TypeOf((*emergencyAccessUserState)(nil)).Elem()
 }
 
+// EmergencyAccessUserExists checks whether an existing EmergencyAccessUser resource with the given ID exists.
+func EmergencyAccessUserExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EmergencyAccessUserState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/emergencyAccessUser:EmergencyAccessUser", id, state, "", opts...)
+}
+
 type emergencyAccessUserArgs struct {
 	// The email address of the emergency access user, as provided by the admin
 	EmailId *string `pulumi:"emailId"`

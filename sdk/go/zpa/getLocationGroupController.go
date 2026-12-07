@@ -70,12 +70,8 @@ type GetLocationGroupControllerResult struct {
 }
 
 func GetLocationGroupControllerOutput(ctx *pulumi.Context, args GetLocationGroupControllerOutputArgs, opts ...pulumi.InvokeOption) GetLocationGroupControllerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetLocationGroupControllerResultOutput, error) {
-			args := v.(GetLocationGroupControllerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getLocationGroupController:getLocationGroupController", args, GetLocationGroupControllerResultOutput{}, options).(GetLocationGroupControllerResultOutput), nil
-		}).(GetLocationGroupControllerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getLocationGroupController:getLocationGroupController", args, GetLocationGroupControllerResultOutput{}, options).(GetLocationGroupControllerResultOutput)
 }
 
 // A collection of arguments for invoking getLocationGroupController.

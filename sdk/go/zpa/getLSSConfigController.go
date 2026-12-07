@@ -32,6 +32,31 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Retrieve Log Streaming Information by Name
+//			_, err := zpa.GetLSSConfigController(ctx, &zpa.LookupLSSConfigControllerArgs{
+//				Name: pulumi.StringRef("testAcc-lss-server"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Retrieve Log Streaming Information by ID
 //			_, err := zpa.GetLSSConfigController(ctx, &zpa.LookupLSSConfigControllerArgs{
 //				Id: pulumi.StringRef("1234567890"),
@@ -58,6 +83,7 @@ func LookupLSSConfigController(ctx *pulumi.Context, args *LookupLSSConfigControl
 type LookupLSSConfigControllerArgs struct {
 	Configs []GetLSSConfigControllerConfig `pulumi:"configs"`
 	Id      *string                        `pulumi:"id"`
+	Name    *string                        `pulumi:"name"`
 }
 
 // A collection of values returned by getLSSConfigController.
@@ -65,22 +91,20 @@ type LookupLSSConfigControllerResult struct {
 	Configs         []GetLSSConfigControllerConfig         `pulumi:"configs"`
 	ConnectorGroups []GetLSSConfigControllerConnectorGroup `pulumi:"connectorGroups"`
 	Id              *string                                `pulumi:"id"`
+	Name            string                                 `pulumi:"name"`
 	PolicyRules     []GetLSSConfigControllerPolicyRule     `pulumi:"policyRules"`
 }
 
 func LookupLSSConfigControllerOutput(ctx *pulumi.Context, args LookupLSSConfigControllerOutputArgs, opts ...pulumi.InvokeOption) LookupLSSConfigControllerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupLSSConfigControllerResultOutput, error) {
-			args := v.(LookupLSSConfigControllerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getLSSConfigController:getLSSConfigController", args, LookupLSSConfigControllerResultOutput{}, options).(LookupLSSConfigControllerResultOutput), nil
-		}).(LookupLSSConfigControllerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getLSSConfigController:getLSSConfigController", args, LookupLSSConfigControllerResultOutput{}, options).(LookupLSSConfigControllerResultOutput)
 }
 
 // A collection of arguments for invoking getLSSConfigController.
 type LookupLSSConfigControllerOutputArgs struct {
 	Configs GetLSSConfigControllerConfigArrayInput `pulumi:"configs"`
 	Id      pulumi.StringPtrInput                  `pulumi:"id"`
+	Name    pulumi.StringPtrInput                  `pulumi:"name"`
 }
 
 func (LookupLSSConfigControllerOutputArgs) ElementType() reflect.Type {
@@ -114,6 +138,10 @@ func (o LookupLSSConfigControllerResultOutput) ConnectorGroups() GetLSSConfigCon
 
 func (o LookupLSSConfigControllerResultOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupLSSConfigControllerResult) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o LookupLSSConfigControllerResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupLSSConfigControllerResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
 func (o LookupLSSConfigControllerResultOutput) PolicyRules() GetLSSConfigControllerPolicyRuleArrayOutput {

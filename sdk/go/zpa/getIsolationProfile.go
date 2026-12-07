@@ -76,12 +76,8 @@ type GetIsolationProfileResult struct {
 }
 
 func GetIsolationProfileOutput(ctx *pulumi.Context, args GetIsolationProfileOutputArgs, opts ...pulumi.InvokeOption) GetIsolationProfileResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetIsolationProfileResultOutput, error) {
-			args := v.(GetIsolationProfileArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getIsolationProfile:getIsolationProfile", args, GetIsolationProfileResultOutput{}, options).(GetIsolationProfileResultOutput), nil
-		}).(GetIsolationProfileResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getIsolationProfile:getIsolationProfile", args, GetIsolationProfileResultOutput{}, options).(GetIsolationProfileResultOutput)
 }
 
 // A collection of arguments for invoking getIsolationProfile.

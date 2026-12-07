@@ -105,12 +105,8 @@ type LookupInspectionCustomControlsResult struct {
 }
 
 func LookupInspectionCustomControlsOutput(ctx *pulumi.Context, args LookupInspectionCustomControlsOutputArgs, opts ...pulumi.InvokeOption) LookupInspectionCustomControlsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupInspectionCustomControlsResultOutput, error) {
-			args := v.(LookupInspectionCustomControlsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getInspectionCustomControls:getInspectionCustomControls", args, LookupInspectionCustomControlsResultOutput{}, options).(LookupInspectionCustomControlsResultOutput), nil
-		}).(LookupInspectionCustomControlsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getInspectionCustomControls:getInspectionCustomControls", args, LookupInspectionCustomControlsResultOutput{}, options).(LookupInspectionCustomControlsResultOutput)
 }
 
 // A collection of arguments for invoking getInspectionCustomControls.

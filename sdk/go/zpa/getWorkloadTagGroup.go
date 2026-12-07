@@ -39,12 +39,8 @@ type GetWorkloadTagGroupResult struct {
 }
 
 func GetWorkloadTagGroupOutput(ctx *pulumi.Context, args GetWorkloadTagGroupOutputArgs, opts ...pulumi.InvokeOption) GetWorkloadTagGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetWorkloadTagGroupResultOutput, error) {
-			args := v.(GetWorkloadTagGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getWorkloadTagGroup:getWorkloadTagGroup", args, GetWorkloadTagGroupResultOutput{}, options).(GetWorkloadTagGroupResultOutput), nil
-		}).(GetWorkloadTagGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getWorkloadTagGroup:getWorkloadTagGroup", args, GetWorkloadTagGroupResultOutput{}, options).(GetWorkloadTagGroupResultOutput)
 }
 
 // A collection of arguments for invoking getWorkloadTagGroup.

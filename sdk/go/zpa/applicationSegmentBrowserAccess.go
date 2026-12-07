@@ -59,10 +59,6 @@ import (
 //			}
 //			// ZPA Server Group resource
 //			exampleServerGroup, err := zpa.NewServerGroup(ctx, "example", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(true),
 //				AppConnectorGroups: zpa.ServerGroupAppConnectorGroupArray{
 //					&zpa.ServerGroupAppConnectorGroupArgs{
 //						Ids: pulumi.StringArray{
@@ -70,25 +66,16 @@ import (
 //						},
 //					},
 //				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			// Create Browser Access Application
 //			_, err = zpa.NewApplicationSegmentBrowserAccess(ctx, "browser_access_apps", &zpa.ApplicationSegmentBrowserAccessArgs{
-//				Name:            pulumi.String("Browser Access Apps"),
-//				Description:     pulumi.String("Browser Access Apps"),
-//				Enabled:         pulumi.Bool(true),
-//				HealthReporting: pulumi.String("ON_ACCESS"),
-//				BypassType:      pulumi.String("NEVER"),
-//				TcpPortRanges: pulumi.StringArray{
-//					pulumi.String("80"),
-//					pulumi.String("80"),
-//				},
-//				DomainNames: pulumi.StringArray{
-//					pulumi.String("sales.acme.com"),
-//				},
-//				SegmentGroupId: exampleSegmentGroup.ID(),
 //				ClientlessApps: zpa.ApplicationSegmentBrowserAccessClientlessAppArray{
 //					&zpa.ApplicationSegmentBrowserAccessClientlessAppArgs{
 //						Name:                pulumi.String("sales.acme.com"),
@@ -107,6 +94,19 @@ import (
 //						},
 //					},
 //				},
+//				Name:            pulumi.String("Browser Access Apps"),
+//				Description:     pulumi.String("Browser Access Apps"),
+//				Enabled:         pulumi.Bool(true),
+//				HealthReporting: pulumi.String("ON_ACCESS"),
+//				BypassType:      pulumi.String("NEVER"),
+//				TcpPortRanges: pulumi.StringArray{
+//					pulumi.String("80"),
+//					pulumi.String("80"),
+//				},
+//				DomainNames: pulumi.StringArray{
+//					pulumi.String("sales.acme.com"),
+//				},
+//				SegmentGroupId: exampleSegmentGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -156,10 +156,6 @@ import (
 //			}
 //			// ZPA Server Group resource
 //			exampleServerGroup, err := zpa.NewServerGroup(ctx, "example", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(true),
 //				AppConnectorGroups: zpa.ServerGroupAppConnectorGroupArray{
 //					&zpa.ServerGroupAppConnectorGroupArgs{
 //						Ids: pulumi.StringArray{
@@ -167,25 +163,16 @@ import (
 //						},
 //					},
 //				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			// Create Browser Access Application
 //			_, err = zpa.NewApplicationSegmentBrowserAccess(ctx, "browser_access_apps", &zpa.ApplicationSegmentBrowserAccessArgs{
-//				Name:            pulumi.String("Browser Access Apps"),
-//				Description:     pulumi.String("Browser Access Apps"),
-//				Enabled:         pulumi.Bool(true),
-//				HealthReporting: pulumi.String("ON_ACCESS"),
-//				BypassType:      pulumi.String("NEVER"),
-//				TcpPortRanges: pulumi.StringArray{
-//					pulumi.String("443"),
-//					pulumi.String("443"),
-//				},
-//				DomainNames: pulumi.StringArray{
-//					pulumi.String("sales.acme.com"),
-//				},
-//				SegmentGroupId: exampleSegmentGroup.ID(),
 //				ClientlessApps: zpa.ApplicationSegmentBrowserAccessClientlessAppArray{
 //					&zpa.ApplicationSegmentBrowserAccessClientlessAppArgs{
 //						Name:                pulumi.String("app-ba01.acme.com"),
@@ -205,6 +192,19 @@ import (
 //						},
 //					},
 //				},
+//				Name:            pulumi.String("Browser Access Apps"),
+//				Description:     pulumi.String("Browser Access Apps"),
+//				Enabled:         pulumi.Bool(true),
+//				HealthReporting: pulumi.String("ON_ACCESS"),
+//				BypassType:      pulumi.String("NEVER"),
+//				TcpPortRanges: pulumi.StringArray{
+//					pulumi.String("443"),
+//					pulumi.String("443"),
+//				},
+//				DomainNames: pulumi.StringArray{
+//					pulumi.String("sales.acme.com"),
+//				},
+//				SegmentGroupId: exampleSegmentGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -401,6 +401,12 @@ type ApplicationSegmentBrowserAccessState struct {
 
 func (ApplicationSegmentBrowserAccessState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationSegmentBrowserAccessState)(nil)).Elem()
+}
+
+// ApplicationSegmentBrowserAccessExists checks whether an existing ApplicationSegmentBrowserAccess resource with the given ID exists.
+func ApplicationSegmentBrowserAccessExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationSegmentBrowserAccessState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/applicationSegmentBrowserAccess:ApplicationSegmentBrowserAccess", id, state, "", opts...)
 }
 
 type applicationSegmentBrowserAccessArgs struct {

@@ -101,12 +101,8 @@ type GetCustomerVersionProfileResult struct {
 }
 
 func GetCustomerVersionProfileOutput(ctx *pulumi.Context, args GetCustomerVersionProfileOutputArgs, opts ...pulumi.InvokeOption) GetCustomerVersionProfileResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetCustomerVersionProfileResultOutput, error) {
-			args := v.(GetCustomerVersionProfileArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getCustomerVersionProfile:getCustomerVersionProfile", args, GetCustomerVersionProfileResultOutput{}, options).(GetCustomerVersionProfileResultOutput), nil
-		}).(GetCustomerVersionProfileResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getCustomerVersionProfile:getCustomerVersionProfile", args, GetCustomerVersionProfileResultOutput{}, options).(GetCustomerVersionProfileResultOutput)
 }
 
 // A collection of arguments for invoking getCustomerVersionProfile.

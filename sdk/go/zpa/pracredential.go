@@ -211,6 +211,12 @@ func (PRACredentialState) ElementType() reflect.Type {
 	return reflect.TypeOf((*pracredentialState)(nil)).Elem()
 }
 
+// PRACredentialExists checks whether an existing PRACredential resource with the given ID exists.
+func PRACredentialExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PRACredentialState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/pRACredential:PRACredential", id, state, "", opts...)
+}
+
 type pracredentialArgs struct {
 	// The protocol type that was designated for that particular privileged credential. The protocol type options are SSH, RDP, and VNC. Each protocol type has its own credential requirements.
 	CredentialType *string `pulumi:"credentialType"`

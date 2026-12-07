@@ -102,12 +102,8 @@ type GetMachineGroupResult struct {
 }
 
 func GetMachineGroupOutput(ctx *pulumi.Context, args GetMachineGroupOutputArgs, opts ...pulumi.InvokeOption) GetMachineGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetMachineGroupResultOutput, error) {
-			args := v.(GetMachineGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getMachineGroup:getMachineGroup", args, GetMachineGroupResultOutput{}, options).(GetMachineGroupResultOutput), nil
-		}).(GetMachineGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getMachineGroup:getMachineGroup", args, GetMachineGroupResultOutput{}, options).(GetMachineGroupResultOutput)
 }
 
 // A collection of arguments for invoking getMachineGroup.

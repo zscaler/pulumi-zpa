@@ -73,12 +73,8 @@ type GetManagedBrowserProfileResult struct {
 }
 
 func GetManagedBrowserProfileOutput(ctx *pulumi.Context, args GetManagedBrowserProfileOutputArgs, opts ...pulumi.InvokeOption) GetManagedBrowserProfileResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetManagedBrowserProfileResultOutput, error) {
-			args := v.(GetManagedBrowserProfileArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getManagedBrowserProfile:getManagedBrowserProfile", args, GetManagedBrowserProfileResultOutput{}, options).(GetManagedBrowserProfileResultOutput), nil
-		}).(GetManagedBrowserProfileResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getManagedBrowserProfile:getManagedBrowserProfile", args, GetManagedBrowserProfileResultOutput{}, options).(GetManagedBrowserProfileResultOutput)
 }
 
 // A collection of arguments for invoking getManagedBrowserProfile.

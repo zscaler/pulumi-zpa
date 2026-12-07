@@ -125,12 +125,8 @@ type LookupApplicationSegmentBrowserAccessResult struct {
 }
 
 func LookupApplicationSegmentBrowserAccessOutput(ctx *pulumi.Context, args LookupApplicationSegmentBrowserAccessOutputArgs, opts ...pulumi.InvokeOption) LookupApplicationSegmentBrowserAccessResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupApplicationSegmentBrowserAccessResultOutput, error) {
-			args := v.(LookupApplicationSegmentBrowserAccessArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationSegmentBrowserAccess:getApplicationSegmentBrowserAccess", args, LookupApplicationSegmentBrowserAccessResultOutput{}, options).(LookupApplicationSegmentBrowserAccessResultOutput), nil
-		}).(LookupApplicationSegmentBrowserAccessResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationSegmentBrowserAccess:getApplicationSegmentBrowserAccess", args, LookupApplicationSegmentBrowserAccessResultOutput{}, options).(LookupApplicationSegmentBrowserAccessResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationSegmentBrowserAccess.

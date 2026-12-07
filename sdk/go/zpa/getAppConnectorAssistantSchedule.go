@@ -44,12 +44,8 @@ type LookupAppConnectorAssistantScheduleResult struct {
 }
 
 func LookupAppConnectorAssistantScheduleOutput(ctx *pulumi.Context, args LookupAppConnectorAssistantScheduleOutputArgs, opts ...pulumi.InvokeOption) LookupAppConnectorAssistantScheduleResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupAppConnectorAssistantScheduleResultOutput, error) {
-			args := v.(LookupAppConnectorAssistantScheduleArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getAppConnectorAssistantSchedule:getAppConnectorAssistantSchedule", args, LookupAppConnectorAssistantScheduleResultOutput{}, options).(LookupAppConnectorAssistantScheduleResultOutput), nil
-		}).(LookupAppConnectorAssistantScheduleResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getAppConnectorAssistantSchedule:getAppConnectorAssistantSchedule", args, LookupAppConnectorAssistantScheduleResultOutput{}, options).(LookupAppConnectorAssistantScheduleResultOutput)
 }
 
 // A collection of arguments for invoking getAppConnectorAssistantSchedule.

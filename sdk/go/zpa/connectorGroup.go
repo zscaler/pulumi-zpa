@@ -523,6 +523,12 @@ func (ConnectorGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*connectorGroupState)(nil)).Elem()
 }
 
+// ConnectorGroupExists checks whether an existing ConnectorGroup resource with the given ID exists.
+func ConnectorGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ConnectorGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/connectorGroup:ConnectorGroup", id, state, "", opts...)
+}
+
 type connectorGroupArgs struct {
 	CityCountry *string `pulumi:"cityCountry"`
 	CountryCode *string `pulumi:"countryCode"`

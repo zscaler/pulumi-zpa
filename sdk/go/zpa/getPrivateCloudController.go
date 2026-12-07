@@ -150,12 +150,8 @@ type GetPrivateCloudControllerResult struct {
 }
 
 func GetPrivateCloudControllerOutput(ctx *pulumi.Context, args GetPrivateCloudControllerOutputArgs, opts ...pulumi.InvokeOption) GetPrivateCloudControllerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetPrivateCloudControllerResultOutput, error) {
-			args := v.(GetPrivateCloudControllerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getPrivateCloudController:getPrivateCloudController", args, GetPrivateCloudControllerResultOutput{}, options).(GetPrivateCloudControllerResultOutput), nil
-		}).(GetPrivateCloudControllerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPrivateCloudController:getPrivateCloudController", args, GetPrivateCloudControllerResultOutput{}, options).(GetPrivateCloudControllerResultOutput)
 }
 
 // A collection of arguments for invoking getPrivateCloudController.

@@ -49,12 +49,8 @@ type GetApplicationSegmentByTypeResult struct {
 }
 
 func GetApplicationSegmentByTypeOutput(ctx *pulumi.Context, args GetApplicationSegmentByTypeOutputArgs, opts ...pulumi.InvokeOption) GetApplicationSegmentByTypeResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetApplicationSegmentByTypeResultOutput, error) {
-			args := v.(GetApplicationSegmentByTypeArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationSegmentByType:getApplicationSegmentByType", args, GetApplicationSegmentByTypeResultOutput{}, options).(GetApplicationSegmentByTypeResultOutput), nil
-		}).(GetApplicationSegmentByTypeResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationSegmentByType:getApplicationSegmentByType", args, GetApplicationSegmentByTypeResultOutput{}, options).(GetApplicationSegmentByTypeResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationSegmentByType.

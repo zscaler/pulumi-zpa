@@ -127,12 +127,8 @@ type LookupServiceEdgeGroupResult struct {
 }
 
 func LookupServiceEdgeGroupOutput(ctx *pulumi.Context, args LookupServiceEdgeGroupOutputArgs, opts ...pulumi.InvokeOption) LookupServiceEdgeGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupServiceEdgeGroupResultOutput, error) {
-			args := v.(LookupServiceEdgeGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getServiceEdgeGroup:getServiceEdgeGroup", args, LookupServiceEdgeGroupResultOutput{}, options).(LookupServiceEdgeGroupResultOutput), nil
-		}).(LookupServiceEdgeGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getServiceEdgeGroup:getServiceEdgeGroup", args, LookupServiceEdgeGroupResultOutput{}, options).(LookupServiceEdgeGroupResultOutput)
 }
 
 // A collection of arguments for invoking getServiceEdgeGroup.

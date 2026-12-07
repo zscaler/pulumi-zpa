@@ -244,6 +244,13 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// ZPA Service Edge Group resource - Trusted Network
 //			_, err := zpa.NewServiceEdgeGroup(ctx, "service_edge_group_sjc", &zpa.ServiceEdgeGroupArgs{
+//				TrustedNetworks: zpa.ServiceEdgeGroupTrustedNetworkArray{
+//					&zpa.ServiceEdgeGroupTrustedNetworkArgs{
+//						Ids: pulumi.StringArray{
+//							example.Id,
+//						},
+//					},
+//				},
 //				Name:               pulumi.String("Service Edge Group San Jose"),
 //				Description:        pulumi.String("Service Edge Group in San Jose"),
 //				Enabled:            pulumi.Bool(true),
@@ -254,13 +261,6 @@ import (
 //				Longitude:          pulumi.String("-121.8863286"),
 //				Location:           pulumi.String("San Jose, CA, USA"),
 //				VersionProfileName: pulumi.String("New Release"),
-//				TrustedNetworks: zpa.ServiceEdgeGroupTrustedNetworkArray{
-//					&zpa.ServiceEdgeGroupTrustedNetworkArgs{
-//						Ids: pulumi.StringArray{
-//							example.Id,
-//						},
-//					},
-//				},
 //			})
 //			if err != nil {
 //				return err
@@ -526,6 +526,12 @@ type ServiceEdgeGroupState struct {
 
 func (ServiceEdgeGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceEdgeGroupState)(nil)).Elem()
+}
+
+// ServiceEdgeGroupExists checks whether an existing ServiceEdgeGroup resource with the given ID exists.
+func ServiceEdgeGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceEdgeGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/serviceEdgeGroup:ServiceEdgeGroup", id, state, "", opts...)
 }
 
 type serviceEdgeGroupArgs struct {

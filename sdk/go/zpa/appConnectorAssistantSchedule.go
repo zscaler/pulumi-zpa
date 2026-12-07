@@ -141,6 +141,12 @@ func (AppConnectorAssistantScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*appConnectorAssistantScheduleState)(nil)).Elem()
 }
 
+// AppConnectorAssistantScheduleExists checks whether an existing AppConnectorAssistantSchedule resource with the given ID exists.
+func AppConnectorAssistantScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AppConnectorAssistantScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/appConnectorAssistantSchedule:AppConnectorAssistantSchedule", id, state, "", opts...)
+}
+
 type appConnectorAssistantScheduleArgs struct {
 	CustomerId        *string `pulumi:"customerId"`
 	DeleteDisabled    *bool   `pulumi:"deleteDisabled"`

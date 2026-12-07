@@ -42,20 +42,6 @@ import (
 //			}
 //			// Creates Privileged Remote Access Application Segment"
 //			_, err = zpa.NewApplicationSegmentPRA(ctx, "this", &zpa.ApplicationSegmentPRAArgs{
-//				Name:            pulumi.String("Example"),
-//				Description:     pulumi.String("Example"),
-//				Enabled:         pulumi.Bool(true),
-//				HealthReporting: pulumi.String("ON_ACCESS"),
-//				BypassType:      pulumi.String("NEVER"),
-//				IsCnameEnabled:  pulumi.Bool(true),
-//				TcpPortRanges: pulumi.StringArray{
-//					pulumi.String("3389"),
-//					pulumi.String("3389"),
-//				},
-//				DomainNames: pulumi.StringArray{
-//					pulumi.String("rdp_pra.example.com"),
-//				},
-//				SegmentGroupId: thisSegmentGroup.ID(),
 //				CommonAppsDtos: zpa.ApplicationSegmentPRACommonAppsDtoArray{
 //					&zpa.ApplicationSegmentPRACommonAppsDtoArgs{
 //						AppsConfigs: zpa.ApplicationSegmentPRACommonAppsDtoAppsConfigArray{
@@ -73,6 +59,20 @@ import (
 //						},
 //					},
 //				},
+//				Name:            pulumi.String("Example"),
+//				Description:     pulumi.String("Example"),
+//				Enabled:         pulumi.Bool(true),
+//				HealthReporting: pulumi.String("ON_ACCESS"),
+//				BypassType:      pulumi.String("NEVER"),
+//				IsCnameEnabled:  pulumi.Bool(true),
+//				TcpPortRanges: pulumi.StringArray{
+//					pulumi.String("3389"),
+//					pulumi.String("3389"),
+//				},
+//				DomainNames: pulumi.StringArray{
+//					pulumi.String("rdp_pra.example.com"),
+//				},
+//				SegmentGroupId: thisSegmentGroup.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -105,9 +105,6 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPRAConsole(ctx, "ssh_pra", &zpa.PRAConsoleArgs{
-//				Name:        pulumi.String("ssh_console"),
-//				Description: pulumi.String("Created with Terraform"),
-//				Enabled:     pulumi.Bool(true),
 //				PraApplications: zpa.PRAConsolePraApplicationArray{
 //					&zpa.PRAConsolePraApplicationArgs{
 //						Id: pulumi.String(this.Id),
@@ -120,6 +117,9 @@ import (
 //						},
 //					},
 //				},
+//				Name:        pulumi.String("ssh_console"),
+//				Description: pulumi.String("Created with Terraform"),
+//				Enabled:     pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -232,6 +232,12 @@ type PRAConsoleState struct {
 
 func (PRAConsoleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*praconsoleState)(nil)).Elem()
+}
+
+// PRAConsoleExists checks whether an existing PRAConsole resource with the given ID exists.
+func PRAConsoleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PRAConsoleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/pRAConsole:PRAConsole", id, state, "", opts...)
 }
 
 type praconsoleArgs struct {

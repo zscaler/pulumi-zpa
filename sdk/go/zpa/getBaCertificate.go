@@ -108,12 +108,8 @@ type GetBaCertificateResult struct {
 }
 
 func GetBaCertificateOutput(ctx *pulumi.Context, args GetBaCertificateOutputArgs, opts ...pulumi.InvokeOption) GetBaCertificateResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetBaCertificateResultOutput, error) {
-			args := v.(GetBaCertificateArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getBaCertificate:getBaCertificate", args, GetBaCertificateResultOutput{}, options).(GetBaCertificateResultOutput), nil
-		}).(GetBaCertificateResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getBaCertificate:getBaCertificate", args, GetBaCertificateResultOutput{}, options).(GetBaCertificateResultOutput)
 }
 
 // A collection of arguments for invoking getBaCertificate.

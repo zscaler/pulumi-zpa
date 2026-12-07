@@ -109,12 +109,8 @@ type LookupC2CIPRangesResult struct {
 }
 
 func LookupC2CIPRangesOutput(ctx *pulumi.Context, args LookupC2CIPRangesOutputArgs, opts ...pulumi.InvokeOption) LookupC2CIPRangesResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupC2CIPRangesResultOutput, error) {
-			args := v.(LookupC2CIPRangesArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getC2CIPRanges:getC2CIPRanges", args, LookupC2CIPRangesResultOutput{}, options).(LookupC2CIPRangesResultOutput), nil
-		}).(LookupC2CIPRangesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getC2CIPRanges:getC2CIPRanges", args, LookupC2CIPRangesResultOutput{}, options).(LookupC2CIPRangesResultOutput)
 }
 
 // A collection of arguments for invoking getC2CIPRanges.

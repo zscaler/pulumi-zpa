@@ -70,12 +70,8 @@ type GetBrowserProtectionResult struct {
 }
 
 func GetBrowserProtectionOutput(ctx *pulumi.Context, args GetBrowserProtectionOutputArgs, opts ...pulumi.InvokeOption) GetBrowserProtectionResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetBrowserProtectionResultOutput, error) {
-			args := v.(GetBrowserProtectionArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getBrowserProtection:getBrowserProtection", args, GetBrowserProtectionResultOutput{}, options).(GetBrowserProtectionResultOutput), nil
-		}).(GetBrowserProtectionResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getBrowserProtection:getBrowserProtection", args, GetBrowserProtectionResultOutput{}, options).(GetBrowserProtectionResultOutput)
 }
 
 // A collection of arguments for invoking getBrowserProtection.

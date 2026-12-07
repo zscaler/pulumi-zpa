@@ -170,6 +170,12 @@ func (ZIACloudConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ziacloudConfigState)(nil)).Elem()
 }
 
+// ZIACloudConfigExists checks whether an existing ZIACloudConfig resource with the given ID exists.
+func ZIACloudConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ZIACloudConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/zIACloudConfig:ZIACloudConfig", id, state, "", opts...)
+}
+
 type ziacloudConfigArgs struct {
 	// - (String) The supported ZIA cloud name. Supported values are:
 	ZiaCloudDomain string `pulumi:"ziaCloudDomain"`

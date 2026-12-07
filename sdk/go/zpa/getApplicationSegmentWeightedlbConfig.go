@@ -67,12 +67,8 @@ type LookupApplicationSegmentWeightedlbConfigResult struct {
 }
 
 func LookupApplicationSegmentWeightedlbConfigOutput(ctx *pulumi.Context, args LookupApplicationSegmentWeightedlbConfigOutputArgs, opts ...pulumi.InvokeOption) LookupApplicationSegmentWeightedlbConfigResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupApplicationSegmentWeightedlbConfigResultOutput, error) {
-			args := v.(LookupApplicationSegmentWeightedlbConfigArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationSegmentWeightedlbConfig:getApplicationSegmentWeightedlbConfig", args, LookupApplicationSegmentWeightedlbConfigResultOutput{}, options).(LookupApplicationSegmentWeightedlbConfigResultOutput), nil
-		}).(LookupApplicationSegmentWeightedlbConfigResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationSegmentWeightedlbConfig:getApplicationSegmentWeightedlbConfig", args, LookupApplicationSegmentWeightedlbConfigResultOutput{}, options).(LookupApplicationSegmentWeightedlbConfigResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationSegmentWeightedlbConfig.

@@ -79,10 +79,8 @@ type GetPolicyClientTypeResult struct {
 }
 
 func GetPolicyClientTypeOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetPolicyClientTypeResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetPolicyClientTypeResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("zpa:index/getPolicyClientType:getPolicyClientType", nil, GetPolicyClientTypeResultOutput{}, options).(GetPolicyClientTypeResultOutput), nil
-	}).(GetPolicyClientTypeResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPolicyClientType:getPolicyClientType", nil, GetPolicyClientTypeResultOutput{}, options).(GetPolicyClientTypeResultOutput)
 }
 
 // A collection of values returned by getPolicyClientType.

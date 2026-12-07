@@ -64,6 +64,12 @@ func (CloudBrowserIsolationCertificateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cloudBrowserIsolationCertificateState)(nil)).Elem()
 }
 
+// CloudBrowserIsolationCertificateExists checks whether an existing CloudBrowserIsolationCertificate resource with the given ID exists.
+func CloudBrowserIsolationCertificateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CloudBrowserIsolationCertificateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/cloudBrowserIsolationCertificate:CloudBrowserIsolationCertificate", id, state, "", opts...)
+}
+
 type cloudBrowserIsolationCertificateArgs struct {
 	Name *string `pulumi:"name"`
 	Pem  *string `pulumi:"pem"`

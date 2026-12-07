@@ -121,6 +121,12 @@ func (MicrotenantState) ElementType() reflect.Type {
 	return reflect.TypeOf((*microtenantState)(nil)).Elem()
 }
 
+// MicrotenantExists checks whether an existing Microtenant resource with the given ID exists.
+func MicrotenantExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MicrotenantState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/microtenant:Microtenant", id, state, "", opts...)
+}
+
 type microtenantArgs struct {
 	// - (Required) Type of authentication criteria for the microtenant
 	CriteriaAttribute *string `pulumi:"criteriaAttribute"`

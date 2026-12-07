@@ -102,12 +102,8 @@ type GetSAMLAttributeResult struct {
 }
 
 func GetSAMLAttributeOutput(ctx *pulumi.Context, args GetSAMLAttributeOutputArgs, opts ...pulumi.InvokeOption) GetSAMLAttributeResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetSAMLAttributeResultOutput, error) {
-			args := v.(GetSAMLAttributeArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getSAMLAttribute:getSAMLAttribute", args, GetSAMLAttributeResultOutput{}, options).(GetSAMLAttributeResultOutput), nil
-		}).(GetSAMLAttributeResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getSAMLAttribute:getSAMLAttribute", args, GetSAMLAttributeResultOutput{}, options).(GetSAMLAttributeResultOutput)
 }
 
 // A collection of arguments for invoking getSAMLAttribute.

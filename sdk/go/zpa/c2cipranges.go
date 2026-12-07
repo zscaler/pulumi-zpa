@@ -223,6 +223,12 @@ func (C2CIPRangesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*c2ciprangesState)(nil)).Elem()
 }
 
+// C2CIPRangesExists checks whether an existing C2CIPRanges resource with the given ID exists.
+func C2CIPRangesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *C2CIPRangesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/c2CIPRanges:C2CIPRanges", id, state, "", opts...)
+}
+
 type c2ciprangesArgs struct {
 	// - Country code for the C2C IP Ranges
 	CountryCode *string `pulumi:"countryCode"`

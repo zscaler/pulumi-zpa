@@ -68,12 +68,8 @@ type LookupApplicationSegmentMultimatchBulkResult struct {
 }
 
 func LookupApplicationSegmentMultimatchBulkOutput(ctx *pulumi.Context, args LookupApplicationSegmentMultimatchBulkOutputArgs, opts ...pulumi.InvokeOption) LookupApplicationSegmentMultimatchBulkResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupApplicationSegmentMultimatchBulkResultOutput, error) {
-			args := v.(LookupApplicationSegmentMultimatchBulkArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationSegmentMultimatchBulk:getApplicationSegmentMultimatchBulk", args, LookupApplicationSegmentMultimatchBulkResultOutput{}, options).(LookupApplicationSegmentMultimatchBulkResultOutput), nil
-		}).(LookupApplicationSegmentMultimatchBulkResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationSegmentMultimatchBulk:getApplicationSegmentMultimatchBulk", args, LookupApplicationSegmentMultimatchBulkResultOutput{}, options).(LookupApplicationSegmentMultimatchBulkResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationSegmentMultimatchBulk.

@@ -28,14 +28,14 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := zpa.NewApplicationSegmentWeightedlbConfig(ctx, "this", &zpa.ApplicationSegmentWeightedlbConfigArgs{
-//				ApplicationName:       pulumi.String("app02"),
-//				WeightedLoadBalancing: pulumi.Bool(true),
 //				ApplicationToServerGroupMappings: zpa.ApplicationSegmentWeightedlbConfigApplicationToServerGroupMappingArray{
 //					&zpa.ApplicationSegmentWeightedlbConfigApplicationToServerGroupMappingArgs{
 //						Name:   pulumi.String("Example100"),
 //						Weight: pulumi.String("100"),
 //					},
 //				},
+//				ApplicationName:       pulumi.String("app02"),
+//				WeightedLoadBalancing: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -117,6 +117,12 @@ type ApplicationSegmentWeightedlbConfigState struct {
 
 func (ApplicationSegmentWeightedlbConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationSegmentWeightedlbConfigState)(nil)).Elem()
+}
+
+// ApplicationSegmentWeightedlbConfigExists checks whether an existing ApplicationSegmentWeightedlbConfig resource with the given ID exists.
+func ApplicationSegmentWeightedlbConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationSegmentWeightedlbConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/applicationSegmentWeightedlbConfig:ApplicationSegmentWeightedlbConfig", id, state, "", opts...)
 }
 
 type applicationSegmentWeightedlbConfigArgs struct {

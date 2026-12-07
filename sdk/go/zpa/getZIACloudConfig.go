@@ -57,10 +57,8 @@ type LookupZIACloudConfigResult struct {
 }
 
 func LookupZIACloudConfigOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) LookupZIACloudConfigResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (LookupZIACloudConfigResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("zpa:index/getZIACloudConfig:getZIACloudConfig", nil, LookupZIACloudConfigResultOutput{}, options).(LookupZIACloudConfigResultOutput), nil
-	}).(LookupZIACloudConfigResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getZIACloudConfig:getZIACloudConfig", nil, LookupZIACloudConfigResultOutput{}, options).(LookupZIACloudConfigResultOutput)
 }
 
 // A collection of values returned by getZIACloudConfig.

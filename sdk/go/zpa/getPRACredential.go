@@ -53,12 +53,8 @@ type LookupPRACredentialResult struct {
 }
 
 func LookupPRACredentialOutput(ctx *pulumi.Context, args LookupPRACredentialOutputArgs, opts ...pulumi.InvokeOption) LookupPRACredentialResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupPRACredentialResultOutput, error) {
-			args := v.(LookupPRACredentialArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getPRACredential:getPRACredential", args, LookupPRACredentialResultOutput{}, options).(LookupPRACredentialResultOutput), nil
-		}).(LookupPRACredentialResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPRACredential:getPRACredential", args, LookupPRACredentialResultOutput{}, options).(LookupPRACredentialResultOutput)
 }
 
 // A collection of arguments for invoking getPRACredential.

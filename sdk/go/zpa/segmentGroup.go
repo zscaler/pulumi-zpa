@@ -16,6 +16,12 @@ import (
 //
 // The **zpa_segment_group** resource creates a segment group in the Zscaler Private Access cloud. This resource can then be referenced in an access policy rule or application segment resource.
 //
+// > **NOTE: The `applications` attribute is deprecated and will be removed in a future major release.** An application segment always belongs to exactly one segment group, and that association can only be changed through the application segment. Manage membership with the `segmentGroupId` attribute of `ApplicationSegment` (see Associating Application Segments below), not from the segment group:
+//
+// * Updating a segment group (for example its name or description) never changes its applications.
+// * Adding or removing applications in the `applications` block of an existing segment group is rejected at plan time.
+// * Configurations that list the segment group's current applications keep working, but show a deprecation warning. Remove the `applications` block to clear it.
+//
 // ## Zenith Community - ZPA Segment Group
 //
 // ![ZPA Terraform provider Video Series Ep6 - Segment Group](https://community.zscaler.com/zenith/s/question/0D54u00009evlEfCAI/video-zpa-terraform-provider-video-series-ep6-zpa-segment-group)
@@ -49,6 +55,65 @@ import (
 //
 // ```
 //
+// ### Associating Application Segments
+//
+// Application segments are added to a segment group by referencing the segment group in the application segment, using `segmentGroupId`. Do not list them in the segment group's `applications` block. To move an application segment to another segment group, change its `segmentGroupId`; the application segment is updated in place.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/zscaler/pulumi-zpa/sdk/go/zpa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			thisSegmentGroup, err := zpa.NewSegmentGroup(ctx, "this", &zpa.SegmentGroupArgs{
+//				Name:        pulumi.String("Example Segment Group"),
+//				Description: pulumi.String("Example Segment Group"),
+//				Enabled:     pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			this, err := zpa.GetServerGroup(ctx, &zpa.LookupServerGroupArgs{
+//				Name: pulumi.StringRef("Example Server Group"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = zpa.NewApplicationSegment(ctx, "this", &zpa.ApplicationSegmentArgs{
+//				ServerGroups: zpa.ApplicationSegmentServerGroupArray{
+//					&zpa.ApplicationSegmentServerGroupArgs{
+//						Ids: pulumi.StringArray{
+//							pulumi.String(this.Id),
+//						},
+//					},
+//				},
+//				Name:        pulumi.String("Example Application Segment"),
+//				Description: pulumi.String("Example Application Segment"),
+//				Enabled:     pulumi.Bool(true),
+//				DomainNames: pulumi.StringArray{
+//					pulumi.String("app.example.com"),
+//				},
+//				SegmentGroupId: thisSegmentGroup.ID(),
+//				TcpPortRanges: pulumi.StringArray{
+//					pulumi.String("443"),
+//					pulumi.String("443"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Zscaler offers a dedicated tool called Zscaler-Terraformer to allow the automated import of ZPA configurations into Terraform-compliant HashiCorp Configuration Language.
@@ -70,6 +135,9 @@ import (
 type SegmentGroup struct {
 	pulumi.CustomResourceState
 
+	// Deprecated. The application segments in this segment group. Membership is managed through segmentGroupId on zpa_application_segment.
+	//
+	// Deprecated: Application segment membership is managed through the segmentGroupId attribute of zpa_application_segment. This attribute cannot change membership and will be removed in a future major release; remove it from the configuration.
 	Applications SegmentGroupApplicationArrayOutput `pulumi:"applications"`
 	// Description of the app group.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -110,6 +178,9 @@ func GetSegmentGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SegmentGroup resources.
 type segmentGroupState struct {
+	// Deprecated. The application segments in this segment group. Membership is managed through segmentGroupId on zpa_application_segment.
+	//
+	// Deprecated: Application segment membership is managed through the segmentGroupId attribute of zpa_application_segment. This attribute cannot change membership and will be removed in a future major release; remove it from the configuration.
 	Applications []SegmentGroupApplication `pulumi:"applications"`
 	// Description of the app group.
 	Description *string `pulumi:"description"`
@@ -121,6 +192,9 @@ type segmentGroupState struct {
 }
 
 type SegmentGroupState struct {
+	// Deprecated. The application segments in this segment group. Membership is managed through segmentGroupId on zpa_application_segment.
+	//
+	// Deprecated: Application segment membership is managed through the segmentGroupId attribute of zpa_application_segment. This attribute cannot change membership and will be removed in a future major release; remove it from the configuration.
 	Applications SegmentGroupApplicationArrayInput
 	// Description of the app group.
 	Description pulumi.StringPtrInput
@@ -135,7 +209,16 @@ func (SegmentGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*segmentGroupState)(nil)).Elem()
 }
 
+// SegmentGroupExists checks whether an existing SegmentGroup resource with the given ID exists.
+func SegmentGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SegmentGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/segmentGroup:SegmentGroup", id, state, "", opts...)
+}
+
 type segmentGroupArgs struct {
+	// Deprecated. The application segments in this segment group. Membership is managed through segmentGroupId on zpa_application_segment.
+	//
+	// Deprecated: Application segment membership is managed through the segmentGroupId attribute of zpa_application_segment. This attribute cannot change membership and will be removed in a future major release; remove it from the configuration.
 	Applications []SegmentGroupApplication `pulumi:"applications"`
 	// Description of the app group.
 	Description *string `pulumi:"description"`
@@ -148,6 +231,9 @@ type segmentGroupArgs struct {
 
 // The set of arguments for constructing a SegmentGroup resource.
 type SegmentGroupArgs struct {
+	// Deprecated. The application segments in this segment group. Membership is managed through segmentGroupId on zpa_application_segment.
+	//
+	// Deprecated: Application segment membership is managed through the segmentGroupId attribute of zpa_application_segment. This attribute cannot change membership and will be removed in a future major release; remove it from the configuration.
 	Applications SegmentGroupApplicationArrayInput
 	// Description of the app group.
 	Description pulumi.StringPtrInput
@@ -245,6 +331,9 @@ func (o SegmentGroupOutput) ToSegmentGroupOutputWithContext(ctx context.Context)
 	return o
 }
 
+// Deprecated. The application segments in this segment group. Membership is managed through segmentGroupId on zpa_application_segment.
+//
+// Deprecated: Application segment membership is managed through the segmentGroupId attribute of zpa_application_segment. This attribute cannot change membership and will be removed in a future major release; remove it from the configuration.
 func (o SegmentGroupOutput) Applications() SegmentGroupApplicationArrayOutput {
 	return o.ApplyT(func(v *SegmentGroup) SegmentGroupApplicationArrayOutput { return v.Applications }).(SegmentGroupApplicationArrayOutput)
 }

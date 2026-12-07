@@ -73,12 +73,8 @@ type LookupCloudBrowserIsolationBannerResult struct {
 }
 
 func LookupCloudBrowserIsolationBannerOutput(ctx *pulumi.Context, args LookupCloudBrowserIsolationBannerOutputArgs, opts ...pulumi.InvokeOption) LookupCloudBrowserIsolationBannerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupCloudBrowserIsolationBannerResultOutput, error) {
-			args := v.(LookupCloudBrowserIsolationBannerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationBanner:getCloudBrowserIsolationBanner", args, LookupCloudBrowserIsolationBannerResultOutput{}, options).(LookupCloudBrowserIsolationBannerResultOutput), nil
-		}).(LookupCloudBrowserIsolationBannerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getCloudBrowserIsolationBanner:getCloudBrowserIsolationBanner", args, LookupCloudBrowserIsolationBannerResultOutput{}, options).(LookupCloudBrowserIsolationBannerResultOutput)
 }
 
 // A collection of arguments for invoking getCloudBrowserIsolationBanner.

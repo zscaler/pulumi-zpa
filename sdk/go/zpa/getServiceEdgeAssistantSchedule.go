@@ -44,12 +44,8 @@ type LookupServiceEdgeAssistantScheduleResult struct {
 }
 
 func LookupServiceEdgeAssistantScheduleOutput(ctx *pulumi.Context, args LookupServiceEdgeAssistantScheduleOutputArgs, opts ...pulumi.InvokeOption) LookupServiceEdgeAssistantScheduleResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupServiceEdgeAssistantScheduleResultOutput, error) {
-			args := v.(LookupServiceEdgeAssistantScheduleArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getServiceEdgeAssistantSchedule:getServiceEdgeAssistantSchedule", args, LookupServiceEdgeAssistantScheduleResultOutput{}, options).(LookupServiceEdgeAssistantScheduleResultOutput), nil
-		}).(LookupServiceEdgeAssistantScheduleResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getServiceEdgeAssistantSchedule:getServiceEdgeAssistantSchedule", args, LookupServiceEdgeAssistantScheduleResultOutput{}, options).(LookupServiceEdgeAssistantScheduleResultOutput)
 }
 
 // A collection of arguments for invoking getServiceEdgeAssistantSchedule.

@@ -114,12 +114,8 @@ type LookupApplicationSegmentInspectionResult struct {
 }
 
 func LookupApplicationSegmentInspectionOutput(ctx *pulumi.Context, args LookupApplicationSegmentInspectionOutputArgs, opts ...pulumi.InvokeOption) LookupApplicationSegmentInspectionResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupApplicationSegmentInspectionResultOutput, error) {
-			args := v.(LookupApplicationSegmentInspectionArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationSegmentInspection:getApplicationSegmentInspection", args, LookupApplicationSegmentInspectionResultOutput{}, options).(LookupApplicationSegmentInspectionResultOutput), nil
-		}).(LookupApplicationSegmentInspectionResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationSegmentInspection:getApplicationSegmentInspection", args, LookupApplicationSegmentInspectionResultOutput{}, options).(LookupApplicationSegmentInspectionResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationSegmentInspection.

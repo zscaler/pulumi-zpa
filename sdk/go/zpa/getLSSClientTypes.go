@@ -77,10 +77,8 @@ type GetLSSClientTypesResult struct {
 }
 
 func GetLSSClientTypesOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetLSSClientTypesResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetLSSClientTypesResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("zpa:index/getLSSClientTypes:getLSSClientTypes", nil, GetLSSClientTypesResultOutput{}, options).(GetLSSClientTypesResultOutput), nil
-	}).(GetLSSClientTypesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getLSSClientTypes:getLSSClientTypes", nil, GetLSSClientTypesResultOutput{}, options).(GetLSSClientTypesResultOutput)
 }
 
 // A collection of values returned by getLSSClientTypes.

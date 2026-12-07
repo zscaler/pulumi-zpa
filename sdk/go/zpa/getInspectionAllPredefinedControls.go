@@ -68,12 +68,8 @@ type GetInspectionAllPredefinedControlsResult struct {
 }
 
 func GetInspectionAllPredefinedControlsOutput(ctx *pulumi.Context, args GetInspectionAllPredefinedControlsOutputArgs, opts ...pulumi.InvokeOption) GetInspectionAllPredefinedControlsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetInspectionAllPredefinedControlsResultOutput, error) {
-			args := v.(GetInspectionAllPredefinedControlsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getInspectionAllPredefinedControls:getInspectionAllPredefinedControls", args, GetInspectionAllPredefinedControlsResultOutput{}, options).(GetInspectionAllPredefinedControlsResultOutput), nil
-		}).(GetInspectionAllPredefinedControlsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getInspectionAllPredefinedControls:getInspectionAllPredefinedControls", args, GetInspectionAllPredefinedControlsResultOutput{}, options).(GetInspectionAllPredefinedControlsResultOutput)
 }
 
 // A collection of arguments for invoking getInspectionAllPredefinedControls.

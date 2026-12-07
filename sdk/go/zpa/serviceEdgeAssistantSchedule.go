@@ -141,6 +141,12 @@ func (ServiceEdgeAssistantScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceEdgeAssistantScheduleState)(nil)).Elem()
 }
 
+// ServiceEdgeAssistantScheduleExists checks whether an existing ServiceEdgeAssistantSchedule resource with the given ID exists.
+func ServiceEdgeAssistantScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceEdgeAssistantScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/serviceEdgeAssistantSchedule:ServiceEdgeAssistantSchedule", id, state, "", opts...)
+}
+
 type serviceEdgeAssistantScheduleArgs struct {
 	CustomerId        *string `pulumi:"customerId"`
 	DeleteDisabled    *bool   `pulumi:"deleteDisabled"`

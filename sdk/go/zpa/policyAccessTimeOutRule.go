@@ -30,7 +30,7 @@ import (
 // | IDP | “"id"“ | “identityProviderId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ / “"false"“ |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 //
@@ -61,9 +61,11 @@ type PolicyAccessTimeOutRule struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolOutput `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrOutput `pulumi:"description"`
-	LssDefaultRule pulumi.BoolPtrOutput   `pulumi:"lssDefaultRule"`
-	MicrotenantId  pulumi.StringOutput    `pulumi:"microtenantId"`
+	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrOutput `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          pulumi.BoolPtrOutput `pulumi:"lssDefaultRule"`
+	MicrotenantId                           pulumi.StringOutput  `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              pulumi.StringOutput    `pulumi:"name"`
 	Operator          pulumi.StringOutput    `pulumi:"operator"`
@@ -122,9 +124,11 @@ type policyAccessTimeOutRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              *string `pulumi:"name"`
 	Operator          *string `pulumi:"operator"`
@@ -154,9 +158,11 @@ type PolicyAccessTimeOutRuleState struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy.
 	Name              pulumi.StringPtrInput
 	Operator          pulumi.StringPtrInput
@@ -177,6 +183,12 @@ func (PolicyAccessTimeOutRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyAccessTimeOutRuleState)(nil)).Elem()
 }
 
+// PolicyAccessTimeOutRuleExists checks whether an existing PolicyAccessTimeOutRule resource with the given ID exists.
+func PolicyAccessTimeOutRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyAccessTimeOutRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyAccessTimeOutRule:PolicyAccessTimeOutRule", id, state, "", opts...)
+}
+
 type policyAccessTimeOutRuleArgs struct {
 	// This is for providing the rule action.
 	Action *string `pulumi:"action"`
@@ -190,9 +202,11 @@ type policyAccessTimeOutRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule *bool `pulumi:"defaultRule"`
 	// This is the description of the access policy.
-	Description    *string `pulumi:"description"`
-	LssDefaultRule *bool   `pulumi:"lssDefaultRule"`
-	MicrotenantId  *string `pulumi:"microtenantId"`
+	Description *string `pulumi:"description"`
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled *bool   `pulumi:"devicePostureFailureNotificationEnabled"`
+	LssDefaultRule                          *bool   `pulumi:"lssDefaultRule"`
+	MicrotenantId                           *string `pulumi:"microtenantId"`
 	// This is the name of the policy.
 	Name              *string `pulumi:"name"`
 	Operator          *string `pulumi:"operator"`
@@ -223,9 +237,11 @@ type PolicyAccessTimeOutRuleArgs struct {
 	// This is for providing a customer message for the user.
 	DefaultRule pulumi.BoolPtrInput
 	// This is the description of the access policy.
-	Description    pulumi.StringPtrInput
-	LssDefaultRule pulumi.BoolPtrInput
-	MicrotenantId  pulumi.StringPtrInput
+	Description pulumi.StringPtrInput
+	// This is for enabling device posture failure notification.
+	DevicePostureFailureNotificationEnabled pulumi.BoolPtrInput
+	LssDefaultRule                          pulumi.BoolPtrInput
+	MicrotenantId                           pulumi.StringPtrInput
 	// This is the name of the policy.
 	Name              pulumi.StringPtrInput
 	Operator          pulumi.StringPtrInput
@@ -361,6 +377,13 @@ func (o PolicyAccessTimeOutRuleOutput) DefaultRule() pulumi.BoolOutput {
 // This is the description of the access policy.
 func (o PolicyAccessTimeOutRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PolicyAccessTimeOutRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// This is for enabling device posture failure notification.
+func (o PolicyAccessTimeOutRuleOutput) DevicePostureFailureNotificationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyAccessTimeOutRule) pulumi.BoolPtrOutput {
+		return v.DevicePostureFailureNotificationEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 func (o PolicyAccessTimeOutRuleOutput) LssDefaultRule() pulumi.BoolPtrOutput {

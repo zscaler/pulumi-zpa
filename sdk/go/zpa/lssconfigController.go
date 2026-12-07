@@ -154,6 +154,12 @@ func (LSSConfigControllerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*lssconfigControllerState)(nil)).Elem()
 }
 
+// LSSConfigControllerExists checks whether an existing LSSConfigController resource with the given ID exists.
+func LSSConfigControllerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LSSConfigControllerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/lSSConfigController:LSSConfigController", id, state, "", opts...)
+}
+
 type lssconfigControllerArgs struct {
 	Config *LSSConfigControllerConfig `pulumi:"config"`
 	// App Connector Group(s) to be added to the LSS configuration

@@ -127,12 +127,8 @@ type GetIdPControllerResult struct {
 }
 
 func GetIdPControllerOutput(ctx *pulumi.Context, args GetIdPControllerOutputArgs, opts ...pulumi.InvokeOption) GetIdPControllerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetIdPControllerResultOutput, error) {
-			args := v.(GetIdPControllerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getIdPController:getIdPController", args, GetIdPControllerResultOutput{}, options).(GetIdPControllerResultOutput), nil
-		}).(GetIdPControllerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getIdPController:getIdPController", args, GetIdPControllerResultOutput{}, options).(GetIdPControllerResultOutput)
 }
 
 // A collection of arguments for invoking getIdPController.

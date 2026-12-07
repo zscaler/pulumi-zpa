@@ -87,12 +87,8 @@ import (
 //			}
 //			// Create Policy Access Rule V2
 //			_, err = zpa.NewPolicyBrowserProtectionRule(ctx, "this", &zpa.PolicyBrowserProtectionRuleArgs{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("MONITOR"),
 //				Conditions: zpa.PolicyBrowserProtectionRuleConditionArray{
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("APP_GROUP"),
@@ -101,12 +97,11 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@acme.com"),
@@ -117,9 +112,9 @@ import (
 //										Lhs: pulumi.String(groupUser.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -130,11 +125,12 @@ import (
 //										Lhs: pulumi.String(this.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("USER_PORTAL"),
@@ -143,9 +139,9 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("CLIENT_TYPE"),
@@ -154,8 +150,12 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("MONITOR"),
 //			})
 //			if err != nil {
 //				return err
@@ -231,12 +231,8 @@ import (
 //			}
 //			// Create Policy Access Rule V2
 //			_, err = zpa.NewPolicyBrowserProtectionRule(ctx, "this", &zpa.PolicyBrowserProtectionRuleArgs{
-//				Name:        pulumi.String("Example"),
-//				Description: pulumi.String("Example"),
-//				Action:      pulumi.String("DO_NOT_MONITOR"),
 //				Conditions: zpa.PolicyBrowserProtectionRuleConditionArray{
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("APP_GROUP"),
@@ -245,12 +241,11 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SAML"),
 //								EntryValues: zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String("user1@acme.com"),
@@ -261,9 +256,9 @@ import (
 //										Lhs: pulumi.String(groupUser.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SAML"),
 //							},
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
-//								ObjectType: pulumi.String("SCIM_GROUP"),
 //								EntryValues: zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArray{
 //									&zpa.PolicyBrowserProtectionRuleConditionOperandEntryValueArgs{
 //										Rhs: pulumi.String(a000.Id),
@@ -274,11 +269,12 @@ import (
 //										Lhs: pulumi.String(this.Id),
 //									},
 //								},
+//								ObjectType: pulumi.String("SCIM_GROUP"),
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("USER_PORTAL"),
@@ -287,9 +283,9 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //					&zpa.PolicyBrowserProtectionRuleConditionArgs{
-//						Operator: pulumi.String("OR"),
 //						Operands: zpa.PolicyBrowserProtectionRuleConditionOperandArray{
 //							&zpa.PolicyBrowserProtectionRuleConditionOperandArgs{
 //								ObjectType: pulumi.String("CLIENT_TYPE"),
@@ -298,8 +294,12 @@ import (
 //								},
 //							},
 //						},
+//						Operator: pulumi.String("OR"),
 //					},
 //				},
+//				Name:        pulumi.String("Example"),
+//				Description: pulumi.String("Example"),
+//				Action:      pulumi.String("DO_NOT_MONITOR"),
 //			})
 //			if err != nil {
 //				return err
@@ -323,7 +323,7 @@ import (
 // | MACHINE_GRP   |   |  | “machineGroupId“ |
 // | SAML | “samlAttributeId“  | “attributeValueToMatch“ |
 // | SCIM | “scimAttributeId“  | “attributeValueToMatch“  |
-// | SCIM_GROUP | “scimGroupAttributeId“  | “attributeValueToMatch“  |
+// | SCIM_GROUP | “idpId“  | “scimGroupId“  |
 // | PLATFORM | “mac“, “ios“, “windows“, “android“, “linux“ | “"true"“ / “"false"“ |
 // | POSTURE | “postureUdid“  | “"true"“ / “"false"“ |
 // | TRUSTED_NETWORK | “networkId“  | “"true"“ |
@@ -415,6 +415,12 @@ type PolicyBrowserProtectionRuleState struct {
 
 func (PolicyBrowserProtectionRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyBrowserProtectionRuleState)(nil)).Elem()
+}
+
+// PolicyBrowserProtectionRuleExists checks whether an existing PolicyBrowserProtectionRule resource with the given ID exists.
+func PolicyBrowserProtectionRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyBrowserProtectionRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/policyBrowserProtectionRule:PolicyBrowserProtectionRule", id, state, "", opts...)
 }
 
 type policyBrowserProtectionRuleArgs struct {

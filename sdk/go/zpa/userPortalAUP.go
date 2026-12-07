@@ -148,6 +148,12 @@ func (UserPortalAUPState) ElementType() reflect.Type {
 	return reflect.TypeOf((*userPortalAUPState)(nil)).Elem()
 }
 
+// UserPortalAUPExists checks whether an existing UserPortalAUP resource with the given ID exists.
+func UserPortalAUPExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *UserPortalAUPState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/userPortalAUP:UserPortalAUP", id, state, "", opts...)
+}
+
 type userPortalAUPArgs struct {
 	// - (String)
 	Aup *string `pulumi:"aup"`

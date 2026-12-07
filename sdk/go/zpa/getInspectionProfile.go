@@ -81,12 +81,8 @@ type LookupInspectionProfileResult struct {
 }
 
 func LookupInspectionProfileOutput(ctx *pulumi.Context, args LookupInspectionProfileOutputArgs, opts ...pulumi.InvokeOption) LookupInspectionProfileResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupInspectionProfileResultOutput, error) {
-			args := v.(LookupInspectionProfileArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getInspectionProfile:getInspectionProfile", args, LookupInspectionProfileResultOutput{}, options).(LookupInspectionProfileResultOutput), nil
-		}).(LookupInspectionProfileResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getInspectionProfile:getInspectionProfile", args, LookupInspectionProfileResultOutput{}, options).(LookupInspectionProfileResultOutput)
 }
 
 // A collection of arguments for invoking getInspectionProfile.

@@ -99,6 +99,12 @@ func (CloudBrowserIsolationBannerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cloudBrowserIsolationBannerState)(nil)).Elem()
 }
 
+// CloudBrowserIsolationBannerExists checks whether an existing CloudBrowserIsolationBanner resource with the given ID exists.
+func CloudBrowserIsolationBannerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CloudBrowserIsolationBannerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/cloudBrowserIsolationBanner:CloudBrowserIsolationBanner", id, state, "", opts...)
+}
+
 type cloudBrowserIsolationBannerArgs struct {
 	Banner            *bool   `pulumi:"banner"`
 	Logo              *string `pulumi:"logo"`

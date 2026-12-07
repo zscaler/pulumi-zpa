@@ -226,6 +226,12 @@ func (UserPortalControllerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*userPortalControllerState)(nil)).Elem()
 }
 
+// UserPortalControllerExists checks whether an existing UserPortalController resource with the given ID exists.
+func UserPortalControllerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *UserPortalControllerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/userPortalController:UserPortalController", id, state, "", opts...)
+}
+
 type userPortalControllerArgs struct {
 	// - Certificate ID for the User Portal Controller
 	CertificateId *string `pulumi:"certificateId"`

@@ -78,12 +78,8 @@ type LookupUserPortalLinkResult struct {
 }
 
 func LookupUserPortalLinkOutput(ctx *pulumi.Context, args LookupUserPortalLinkOutputArgs, opts ...pulumi.InvokeOption) LookupUserPortalLinkResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupUserPortalLinkResultOutput, error) {
-			args := v.(LookupUserPortalLinkArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getUserPortalLink:getUserPortalLink", args, LookupUserPortalLinkResultOutput{}, options).(LookupUserPortalLinkResultOutput), nil
-		}).(LookupUserPortalLinkResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getUserPortalLink:getUserPortalLink", args, LookupUserPortalLinkResultOutput{}, options).(LookupUserPortalLinkResultOutput)
 }
 
 // A collection of arguments for invoking getUserPortalLink.

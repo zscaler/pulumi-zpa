@@ -110,12 +110,8 @@ type LookupApplicationServerResult struct {
 }
 
 func LookupApplicationServerOutput(ctx *pulumi.Context, args LookupApplicationServerOutputArgs, opts ...pulumi.InvokeOption) LookupApplicationServerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupApplicationServerResultOutput, error) {
-			args := v.(LookupApplicationServerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationServer:getApplicationServer", args, LookupApplicationServerResultOutput{}, options).(LookupApplicationServerResultOutput), nil
-		}).(LookupApplicationServerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationServer:getApplicationServer", args, LookupApplicationServerResultOutput{}, options).(LookupApplicationServerResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationServer.

@@ -39,12 +39,8 @@ type GetExtranetResourcePartnerResult struct {
 }
 
 func GetExtranetResourcePartnerOutput(ctx *pulumi.Context, args GetExtranetResourcePartnerOutputArgs, opts ...pulumi.InvokeOption) GetExtranetResourcePartnerResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetExtranetResourcePartnerResultOutput, error) {
-			args := v.(GetExtranetResourcePartnerArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getExtranetResourcePartner:getExtranetResourcePartner", args, GetExtranetResourcePartnerResultOutput{}, options).(GetExtranetResourcePartnerResultOutput), nil
-		}).(GetExtranetResourcePartnerResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getExtranetResourcePartner:getExtranetResourcePartner", args, GetExtranetResourcePartnerResultOutput{}, options).(GetExtranetResourcePartnerResultOutput)
 }
 
 // A collection of arguments for invoking getExtranetResourcePartner.

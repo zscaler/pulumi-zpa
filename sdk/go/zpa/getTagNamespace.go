@@ -106,12 +106,8 @@ type LookupTagNamespaceResult struct {
 }
 
 func LookupTagNamespaceOutput(ctx *pulumi.Context, args LookupTagNamespaceOutputArgs, opts ...pulumi.InvokeOption) LookupTagNamespaceResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupTagNamespaceResultOutput, error) {
-			args := v.(LookupTagNamespaceArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getTagNamespace:getTagNamespace", args, LookupTagNamespaceResultOutput{}, options).(LookupTagNamespaceResultOutput), nil
-		}).(LookupTagNamespaceResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getTagNamespace:getTagNamespace", args, LookupTagNamespaceResultOutput{}, options).(LookupTagNamespaceResultOutput)
 }
 
 // A collection of arguments for invoking getTagNamespace.

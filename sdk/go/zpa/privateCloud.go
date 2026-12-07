@@ -51,6 +51,11 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPrivateCloud(ctx, "this", &zpa.PrivateCloudArgs{
+//				SiteControllerGroupIds: &zpa.PrivateCloudSiteControllerGroupIdsArgs{
+//					Ids: pulumi.StringArray{
+//						thisPrivateCloudGroup.ID(),
+//					},
+//				},
 //				Name:             pulumi.String("PrivateCloud01"),
 //				Description:      pulumi.String("Example private cloud"),
 //				Enabled:          pulumi.Bool(true),
@@ -58,11 +63,6 @@ import (
 //				FireDrillEnabled: pulumi.Bool(false),
 //				SitecPreferred:   pulumi.Bool(false),
 //				RemoteLss:        pulumi.Bool(false),
-//				SiteControllerGroupIds: &zpa.PrivateCloudSiteControllerGroupIdsArgs{
-//					Ids: pulumi.StringArray{
-//						thisPrivateCloudGroup.ID(),
-//					},
-//				},
 //			})
 //			if err != nil {
 //				return err
@@ -107,6 +107,11 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPrivateCloud(ctx, "this", &zpa.PrivateCloudArgs{
+//				AssistantGroupsIds: &zpa.PrivateCloudAssistantGroupsIdsArgs{
+//					Ids: pulumi.StringArray{
+//						thisConnectorGroup.ID(),
+//					},
+//				},
 //				Name:             pulumi.String("PrivateCloud01"),
 //				Description:      pulumi.String("Example private cloud"),
 //				Enabled:          pulumi.Bool(true),
@@ -114,11 +119,6 @@ import (
 //				FireDrillEnabled: pulumi.Bool(false),
 //				SitecPreferred:   pulumi.Bool(false),
 //				RemoteLss:        pulumi.Bool(false),
-//				AssistantGroupsIds: &zpa.PrivateCloudAssistantGroupsIdsArgs{
-//					Ids: pulumi.StringArray{
-//						thisConnectorGroup.ID(),
-//					},
-//				},
 //			})
 //			if err != nil {
 //				return err
@@ -162,6 +162,11 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPrivateCloud(ctx, "this", &zpa.PrivateCloudArgs{
+//				PrivateBrokerGroupIds: &zpa.PrivateCloudPrivateBrokerGroupIdsArgs{
+//					Ids: pulumi.StringArray{
+//						thisServiceEdgeGroup.ID(),
+//					},
+//				},
 //				Name:             pulumi.String("PrivateCloud01"),
 //				Description:      pulumi.String("Example private cloud"),
 //				Enabled:          pulumi.Bool(true),
@@ -169,11 +174,6 @@ import (
 //				FireDrillEnabled: pulumi.Bool(false),
 //				SitecPreferred:   pulumi.Bool(false),
 //				RemoteLss:        pulumi.Bool(false),
-//				PrivateBrokerGroupIds: &zpa.PrivateCloudPrivateBrokerGroupIdsArgs{
-//					Ids: pulumi.StringArray{
-//						thisServiceEdgeGroup.ID(),
-//					},
-//				},
 //			})
 //			if err != nil {
 //				return err
@@ -217,23 +217,23 @@ import (
 //				return err
 //			}
 //			_, err = zpa.NewPrivateCloud(ctx, "this", &zpa.PrivateCloudArgs{
-//				Name:             pulumi.String("PrivateCloud01"),
-//				Description:      pulumi.String("Example private cloud"),
-//				Enabled:          pulumi.Bool(true),
-//				ReEnrollPeriod:   pulumi.String("86400"),
-//				FireDrillEnabled: pulumi.Bool(true),
-//				SitecPreferred:   pulumi.Bool(true),
+//				SiteControllerGroupIds: &zpa.PrivateCloudSiteControllerGroupIdsArgs{
+//					Ids: pulumi.StringArray{
+//						thisPrivateCloudGroup.ID(),
+//					},
+//				},
 //				ZpnFireDrillSites: zpa.PrivateCloudZpnFireDrillSiteArray{
 //					&zpa.PrivateCloudZpnFireDrillSiteArgs{
 //						FireDrillInterval:         pulumi.String("7"),
 //						FireDrillIntervalTimeUnit: pulumi.String("DAYS"),
 //					},
 //				},
-//				SiteControllerGroupIds: &zpa.PrivateCloudSiteControllerGroupIdsArgs{
-//					Ids: pulumi.StringArray{
-//						thisPrivateCloudGroup.ID(),
-//					},
-//				},
+//				Name:             pulumi.String("PrivateCloud01"),
+//				Description:      pulumi.String("Example private cloud"),
+//				Enabled:          pulumi.Bool(true),
+//				ReEnrollPeriod:   pulumi.String("86400"),
+//				FireDrillEnabled: pulumi.Bool(true),
+//				SitecPreferred:   pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -380,6 +380,12 @@ type PrivateCloudState struct {
 
 func (PrivateCloudState) ElementType() reflect.Type {
 	return reflect.TypeOf((*privateCloudState)(nil)).Elem()
+}
+
+// PrivateCloudExists checks whether an existing PrivateCloud resource with the given ID exists.
+func PrivateCloudExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PrivateCloudState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/privateCloud:PrivateCloud", id, state, "", opts...)
 }
 
 type privateCloudArgs struct {

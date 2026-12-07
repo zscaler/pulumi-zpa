@@ -104,12 +104,8 @@ type LookupTagGroupResult struct {
 }
 
 func LookupTagGroupOutput(ctx *pulumi.Context, args LookupTagGroupOutputArgs, opts ...pulumi.InvokeOption) LookupTagGroupResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupTagGroupResultOutput, error) {
-			args := v.(LookupTagGroupArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getTagGroup:getTagGroup", args, LookupTagGroupResultOutput{}, options).(LookupTagGroupResultOutput), nil
-		}).(LookupTagGroupResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getTagGroup:getTagGroup", args, LookupTagGroupResultOutput{}, options).(LookupTagGroupResultOutput)
 }
 
 // A collection of arguments for invoking getTagGroup.

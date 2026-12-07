@@ -25,8 +25,15 @@ import (
 //
 // * “ACCESS_POLICY/GLOBAL_POLICY“
 // * “TIMEOUT_POLICY/REAUTH_POLICY“
-// * “BYPASS_POLICY/CLIENT_FORWARDING_POLICY“
-// * “INSPECTION_POLICY“
+// * “SIEM_POLICY“
+// * “CLIENT_FORWARDING_POLICY/BYPASS_POLICY“
+// * “INSPECTION_POLICY, CREDENTIAL_POLICY“
+// * “CAPABILITIES_POLICY“
+// * “ISOLATION_POLICY“
+// * “CLIENTLESS_SESSION_PROTECTION_POLICY“
+// * “REDIRECTION_POLICY“
+// * “PRIVILEGED_PORTAL_POLICY“
+// * “VPN_TUNNEL_POLICY“
 //
 // ## Example Usage
 //
@@ -220,12 +227,8 @@ type GetPolicyTypeResult struct {
 }
 
 func GetPolicyTypeOutput(ctx *pulumi.Context, args GetPolicyTypeOutputArgs, opts ...pulumi.InvokeOption) GetPolicyTypeResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetPolicyTypeResultOutput, error) {
-			args := v.(GetPolicyTypeArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getPolicyType:getPolicyType", args, GetPolicyTypeResultOutput{}, options).(GetPolicyTypeResultOutput), nil
-		}).(GetPolicyTypeResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getPolicyType:getPolicyType", args, GetPolicyTypeResultOutput{}, options).(GetPolicyTypeResultOutput)
 }
 
 // A collection of arguments for invoking getPolicyType.

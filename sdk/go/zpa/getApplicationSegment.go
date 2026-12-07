@@ -122,6 +122,7 @@ type LookupApplicationSegmentResult struct {
 	SegmentGroupName          string                              `pulumi:"segmentGroupName"`
 	SelectConnectorCloseToApp bool                                `pulumi:"selectConnectorCloseToApp"`
 	ServerGroups              []GetApplicationSegmentServerGroup  `pulumi:"serverGroups"`
+	Tags                      []GetApplicationSegmentTag          `pulumi:"tags"`
 	TcpPortRange              []GetApplicationSegmentTcpPortRange `pulumi:"tcpPortRange"`
 	TcpPortRanges             []string                            `pulumi:"tcpPortRanges"`
 	UdpPortRange              []GetApplicationSegmentUdpPortRange `pulumi:"udpPortRange"`
@@ -130,12 +131,8 @@ type LookupApplicationSegmentResult struct {
 }
 
 func LookupApplicationSegmentOutput(ctx *pulumi.Context, args LookupApplicationSegmentOutputArgs, opts ...pulumi.InvokeOption) LookupApplicationSegmentResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupApplicationSegmentResultOutput, error) {
-			args := v.(LookupApplicationSegmentArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getApplicationSegment:getApplicationSegment", args, LookupApplicationSegmentResultOutput{}, options).(LookupApplicationSegmentResultOutput), nil
-		}).(LookupApplicationSegmentResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getApplicationSegment:getApplicationSegment", args, LookupApplicationSegmentResultOutput{}, options).(LookupApplicationSegmentResultOutput)
 }
 
 // A collection of arguments for invoking getApplicationSegment.
@@ -270,6 +267,10 @@ func (o LookupApplicationSegmentResultOutput) SelectConnectorCloseToApp() pulumi
 
 func (o LookupApplicationSegmentResultOutput) ServerGroups() GetApplicationSegmentServerGroupArrayOutput {
 	return o.ApplyT(func(v LookupApplicationSegmentResult) []GetApplicationSegmentServerGroup { return v.ServerGroups }).(GetApplicationSegmentServerGroupArrayOutput)
+}
+
+func (o LookupApplicationSegmentResultOutput) Tags() GetApplicationSegmentTagArrayOutput {
+	return o.ApplyT(func(v LookupApplicationSegmentResult) []GetApplicationSegmentTag { return v.Tags }).(GetApplicationSegmentTagArrayOutput)
 }
 
 func (o LookupApplicationSegmentResultOutput) TcpPortRange() GetApplicationSegmentTcpPortRangeArrayOutput {

@@ -108,6 +108,12 @@ func (ApplicationSegmentMultimatchBulkState) ElementType() reflect.Type {
 	return reflect.TypeOf((*applicationSegmentMultimatchBulkState)(nil)).Elem()
 }
 
+// ApplicationSegmentMultimatchBulkExists checks whether an existing ApplicationSegmentMultimatchBulk resource with the given ID exists.
+func ApplicationSegmentMultimatchBulkExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApplicationSegmentMultimatchBulkState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/applicationSegmentMultimatchBulk:ApplicationSegmentMultimatchBulk", id, state, "", opts...)
+}
+
 type applicationSegmentMultimatchBulkArgs struct {
 	// The list of Application Segment IDs
 	ApplicationIds []string `pulumi:"applicationIds"`

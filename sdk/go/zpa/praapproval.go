@@ -61,10 +61,6 @@ import (
 //			}
 //			// ZPA Server Group resource
 //			thisServerGroup, err := zpa.NewServerGroup(ctx, "this", &zpa.ServerGroupArgs{
-//				Name:             pulumi.String("Example"),
-//				Description:      pulumi.String("Example"),
-//				Enabled:          pulumi.Bool(true),
-//				DynamicDiscovery: pulumi.Bool(false),
 //				AppConnectorGroups: zpa.ServerGroupAppConnectorGroupArray{
 //					&zpa.ServerGroupAppConnectorGroupArgs{
 //						Ids: pulumi.StringArray{
@@ -72,6 +68,10 @@ import (
 //						},
 //					},
 //				},
+//				Name:             pulumi.String("Example"),
+//				Description:      pulumi.String("Example"),
+//				Enabled:          pulumi.Bool(true),
+//				DynamicDiscovery: pulumi.Bool(false),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				thisConnectorGroup,
 //			}))
@@ -80,6 +80,13 @@ import (
 //			}
 //			// ZPA Application Segment resource
 //			this, err := zpa.NewApplicationSegment(ctx, "this", &zpa.ApplicationSegmentArgs{
+//				ServerGroups: zpa.ApplicationSegmentServerGroupArray{
+//					&zpa.ApplicationSegmentServerGroupArgs{
+//						Ids: pulumi.StringArray{
+//							thisServerGroup.ID(),
+//						},
+//					},
+//				},
 //				Name:            pulumi.String("Example"),
 //				Description:     pulumi.String("Example"),
 //				Enabled:         pulumi.Bool(true),
@@ -94,13 +101,6 @@ import (
 //					pulumi.String("server.acme.com"),
 //				},
 //				SegmentGroupId: thisSegmentGroup.ID(),
-//				ServerGroups: zpa.ApplicationSegmentServerGroupArray{
-//					&zpa.ApplicationSegmentServerGroupArgs{
-//						Ids: pulumi.StringArray{
-//							thisServerGroup.ID(),
-//						},
-//					},
-//				},
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				thisServerGroup,
 //				thisSegmentGroup,
@@ -110,12 +110,6 @@ import (
 //			}
 //			// Create PRA Approval Controller
 //			_, err = zpa.NewPRAApproval(ctx, "this", &zpa.PRAApprovalArgs{
-//				EmailIds: pulumi.StringArray{
-//					pulumi.String("jdoe@acme.com"),
-//				},
-//				StartTime: pulumi.String("Tue, 07 Mar 2024 11:05:30 PST"),
-//				EndTime:   pulumi.String("Tue, 07 Jun 2024 11:05:30 PST"),
-//				Status:    pulumi.String("FUTURE"),
 //				Applications: zpa.PRAApprovalApplicationArray{
 //					&zpa.PRAApprovalApplicationArgs{
 //						Ids: pulumi.StringArray{
@@ -141,6 +135,12 @@ import (
 //						Timezone:      pulumi.String("America/Vancouver"),
 //					},
 //				},
+//				EmailIds: pulumi.StringArray{
+//					pulumi.String("jdoe@acme.com"),
+//				},
+//				StartTime: pulumi.String("Tue, 07 Mar 2024 11:05:30 PST"),
+//				EndTime:   pulumi.String("Tue, 07 Jun 2024 11:05:30 PST"),
+//				Status:    pulumi.String("FUTURE"),
 //			})
 //			if err != nil {
 //				return err
@@ -250,6 +250,12 @@ type PRAApprovalState struct {
 
 func (PRAApprovalState) ElementType() reflect.Type {
 	return reflect.TypeOf((*praapprovalState)(nil)).Elem()
+}
+
+// PRAApprovalExists checks whether an existing PRAApproval resource with the given ID exists.
+func PRAApprovalExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PRAApprovalState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("zpa:index/pRAApproval:PRAApproval", id, state, "", opts...)
 }
 
 type praapprovalArgs struct {

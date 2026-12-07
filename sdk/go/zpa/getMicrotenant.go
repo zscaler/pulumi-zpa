@@ -83,12 +83,8 @@ type LookupMicrotenantResult struct {
 }
 
 func LookupMicrotenantOutput(ctx *pulumi.Context, args LookupMicrotenantOutputArgs, opts ...pulumi.InvokeOption) LookupMicrotenantResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupMicrotenantResultOutput, error) {
-			args := v.(LookupMicrotenantArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("zpa:index/getMicrotenant:getMicrotenant", args, LookupMicrotenantResultOutput{}, options).(LookupMicrotenantResultOutput), nil
-		}).(LookupMicrotenantResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("zpa:index/getMicrotenant:getMicrotenant", args, LookupMicrotenantResultOutput{}, options).(LookupMicrotenantResultOutput)
 }
 
 // A collection of arguments for invoking getMicrotenant.
